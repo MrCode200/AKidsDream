@@ -11,7 +11,7 @@ namespace AKidsDream.Abilities.Effects;
 
 [GlobalClass]
 [Tool]
-public partial class SummonUnitEffect : EffectData
+public partial class SummonUnitEffect : Effect
 {
     [Export] public required PackedScene SummonedUnit;
     [Export] public UnitStatsData? SummonedUnitStats;

@@ -14,7 +14,7 @@ using AKidsDream.Core.Content;
 using AKidsDream.Core.Systems.ModLoader;
 using AKidsDream.Managers.SaveSystems;
 using AKidsDream.Util.Identifiers;
-using AKidsDream.Utilities.Registry;
+using AKidsDream.Utilities;
 using Godot;
 using Serilog;
 

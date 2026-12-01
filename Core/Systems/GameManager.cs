@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -11,6 +12,7 @@ using AKidsDream.Util.Identifiers;
 using AKidsDream.Util.Identifiers.Commands;
 using AKidsDream.Managers;
 using AKidsDream.Commands;
+using AKidsDream.Core.Managers.Audio;
 using AKidsDream.Utilities;
 using AKidsDream.Core.Managers.GameModeManager;
 using AKidsDream.Core.Managers.ModManager;
@@ -189,6 +191,7 @@ public partial class GameManager : Node2D
     [Export] public Board GameBoard;
     [Export] public CommandExecutor CommandExecutor;
     [Export] public AbilityVisualizer AbilityVisualizer;
+    [Export] public NodePath AudioManagerNodePath;
     [Export] public ConsoleManager ConsoleManager;
     [Export] public Node EntityLayer;
     [Export] public GameLoopManager GameLoopManager;
@@ -196,8 +199,9 @@ public partial class GameManager : Node2D
     [Export] public PlayerHand PlayerHand;
     [Export] public GameModeLoader GameModeLoader;
 
-
     private readonly ILogger _log = GameLogger.For<GameManager>();
+    
+    public AudioManager AudioManager { get; private set; }
     public PlayerTeamRegistry PlayerTeamRegistry { get; set; }
     public readonly TeamRelationResolver TeamRelationResolver = new();
     public PlayerId LocalPlayerId { get; private set; }
@@ -211,6 +215,10 @@ public partial class GameManager : Node2D
         _log.Here().Info("GameManager _Ready starting initialization");
 
         // Create the unified GameContext once
+        AudioManager = GetNode<AudioManager>(AudioManagerNodePath);
+        if (AudioManager == null)
+            throw new InvalidOperationException("AudioManager node not found at path: " + AudioManagerNodePath);
+        
         PlayerTeamRegistry = new PlayerTeamRegistry(TeamRelationResolver);
 
         _gameContext = new GameContext(
@@ -221,6 +229,7 @@ public partial class GameManager : Node2D
             EventBus.Instance,
             GameLoopManager,
             AbilityVisualizer,
+            AudioManager,
             EntityLayer,
             CommandExecutor,
             PlayerHand

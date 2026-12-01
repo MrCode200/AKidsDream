@@ -26,7 +26,7 @@ public class OnAbilitySelectedState(PlayerInteractionController pic) : IState
 {
 	public Action<IState, string, bool> ChangeState { get; set; } = null!;
 
-	private AbilityData _ability = null!;
+	private Ability _ability = null!;
 	private Unit _caster = null!;
 	private AbilityContext _abilityContext = null!;
 	private AbilityPayload _abilityPayload = null!;

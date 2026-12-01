@@ -12,7 +12,7 @@ public partial class AbilityButton : Control
     [Export] public Control ContentContainer;
     [Export] public Label AbilityName;
     [Export] public Button Button;
-    public AbilityData Ability;
+    public Ability Ability;
     public Unit Unit;
 
     private bool _cannotAfford;
@@ -40,7 +40,7 @@ public partial class AbilityButton : Control
             Ability.AbilityCast -= CheckCanAffordCast;
     }
 
-    public void DisplayAbility(Unit unit, AbilityData ability)
+    public void DisplayAbility(Unit unit, Ability ability)
     {
         // TODO: Display-switching tween animation
         Unit = unit;
@@ -64,7 +64,7 @@ public partial class AbilityButton : Control
         EventBus.Instance.EmitSignal(EventBus.SignalName.AbilityBtnPressed, Unit, Ability);
     }
 
-    private void CheckCanAffordCast(AbilityData ability)
+    private void CheckCanAffordCast(Ability ability)
     {
         if (!ability.CanReplenishPool() &&
             Unit.AbilityComp.TryCanAffordBaseCost(ability.Name, out var canAfford) &&

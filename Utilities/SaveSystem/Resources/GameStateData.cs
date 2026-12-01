@@ -1,7 +1,7 @@
 ﻿using System.Linq;
 using AKidsDream.Core.Teams;
 using AKidsDream.Util.Identifiers;
-using AKidsDream.Utilities.Registry.TypeExtensions;
+using AKidsDream.Utilities.TypeExtensions;
 using AKidsDream.Utilities;
 using Godot;
 using Godot.Collections;

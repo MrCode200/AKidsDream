@@ -5,6 +5,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using AKidsDream.Abilities;
 using AKidsDream.Abilities.Effects;
+using AKidsDream.Core.Teams;
 using TweenComp.Resources.Blueprint;
 using AKidsDream.GameBoard;
 using AKidsDream.Managers.SaveSystems;
@@ -22,10 +23,8 @@ namespace AKidsDream.Utilities;
 [Icon("res://Entities/Units/Components/AbilityComponent/star.svg")]
 public partial class AbilityComponent : Node
 {
-	private ILogger _log = GameLogger.For<AbilityComponent>();
+	[Export] public required Unit Unit;
 	
-	public Unit Unit => (Unit)GetParent();
-
 	/// <summary>
 	/// Contains the pool data for each ability pool.
 	/// Where the key is the pool name and the value is the PoolData resource.
@@ -34,23 +33,26 @@ public partial class AbilityComponent : Node
 
 	public readonly System.Collections.Generic.Dictionary<StringName, PoolData> Pools = new();
 
-	[Export] public Array<AbilityData> InitialAbilityDatas = [];
-	public readonly System.Collections.Generic.Dictionary<StringName, AbilityData> Abilities = new();
+	[Export] public Array<Ability> InitialAbilityDatas = [];
+	public readonly System.Collections.Generic.Dictionary<StringName, Ability> Abilities = new();
 	public readonly System.Collections.Generic.Dictionary<StringName, AbilityState> AbilityStates = new();
-
+	
+	[Export] public bool ResetPoolOnTurnStart = true;
+	
 	public bool IsCasting { get; private set; }
+	
+	private ILogger _log = GameLogger.For<AbilityComponent>();
 
 	[Signal]
-	public delegate void AbilityCastStartEventHandler(Unit unit, AbilityData ability);
+	public delegate void AbilityCastStartEventHandler(Unit unit, Ability ability);
 
 	[Signal]
-	public delegate void AbilityCastEndEventHandler(Unit unit, AbilityData ability);
+	public delegate void AbilityCastEndEventHandler(Unit unit, Ability ability);
 
 	public override void _Ready()
 	{
-		_log = _log.ForContext("UnitNameTag", Unit?.UnitTypeName)
-			.ForContext("UnitIdTag", Unit?.UnitId);
-		if (Unit is null) _log.Here().Warn("Unit for AbilityComponent is null, couldn't set Context");
+		_log = _log.ForContext("UnitNameTag", Unit.UnitTypeName)
+			.ForContext("UnitIdTag", Unit.UnitId);
 
 		foreach (var poolData in InitialPoolDatas)
 		{
@@ -72,6 +74,10 @@ public partial class AbilityComponent : Node
 		InitialAbilityDatas.Clear();
 
 		ResetPool();
+		
+		if (ResetPoolOnTurnStart)
+			EventBus.Instance.TurnStarted += OnTurnStarted;
+		
 	}
 
 	// -- Pool Management --
@@ -251,5 +257,12 @@ public partial class AbilityComponent : Node
 			EmitSignal(SignalName.AbilityCastEnd, Unit, ability);
 			EventBus.Instance.EmitSignal(EventBus.SignalName.AbilityCastEnd, Unit, ability);
 		}
+	}
+	
+	// --- Signal Handling ---
+	private void OnTurnStarted(PlayerData player, int round)
+	{
+		if (Unit.OwnerId == player.PlayerId)
+			ResetPool();
 	}
 }

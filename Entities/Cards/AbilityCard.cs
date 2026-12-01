@@ -10,7 +10,7 @@ using AKidsDream.Utilities.Logging;
 using AKidsDream.Utilities.Results;
 using AKidsDream.Core.Managers.Audio;
 using AKidsDream.Core.Teams;
-using AKidsDream.Utilities.Registry.TypeExtensions;
+using AKidsDream.Utilities.TypeExtensions;
 using Godot;
 using Serilog;
 

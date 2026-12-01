@@ -3,7 +3,7 @@ using AKidsDream.Util.Identifiers;
 using AKidsDream.Common.Registry;
 using Serilog;
 
-namespace AKidsDream.Utilities.Registry;
+namespace AKidsDream.Utilities.Registries;
 
 public interface IScopedRegistry<T>
 {

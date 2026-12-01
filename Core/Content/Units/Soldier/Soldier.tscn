@@ -9,12 +9,12 @@
 [ext_resource type="Texture2D" uid="uid://c0tndvnn4btk1" path="res://Core/Content/Units/Soldier/Assets/BlueSoldier/Warrior_Attack1.png" id="4_ravdk"]
 [ext_resource type="Resource" uid="uid://bav7k5klltty6" path="res://Core/Content/Units/Soldier/Abilities/SoldierMovePool.tres" id="5_0x67l"]
 [ext_resource type="Texture2D" uid="uid://bl0kjlyecdhol" path="res://Core/Content/Units/Soldier/Assets/BlueSoldier/Warrior_Idle.png" id="5_6jrt0"]
-[ext_resource type="Script" uid="uid://bc2xq8b7msrkv" path="res://Entities/Units/Abilities/AbilityData.cs" id="6_ebvun"]
+[ext_resource type="Script" uid="uid://bc2xq8b7msrkv" path="res://Entities/Units/Abilities/Ability.cs" id="6_ebvun"]
 [ext_resource type="Texture2D" uid="uid://caiwykggikuff" path="res://Core/Content/Units/Soldier/Assets/RedSoldier/Warrior_Attack1.png" id="7_07yln"]
 [ext_resource type="Resource" uid="uid://dwt54bx28ktgy" path="res://Core/Content/Units/Soldier/Abilities/SoldierMoveAbility.tres" id="7_frho2"]
 [ext_resource type="Resource" uid="uid://disl4r0w0w27p" path="res://Core/Content/Units/Soldier/Abilities/SoldierAttackAbility.tres" id="8_xrwcg"]
 
-[sub_resource type="Resource" id="Resource_4rl8u"]
+[sub_resource type="Resource" id="Resource_0e3ej"]
 resource_local_to_scene = true
 script = ExtResource("2_35v56")
 MaxHealth = 2
@@ -220,7 +220,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="Shader" id="Shader_qifp8"]
+[sub_resource type="Shader" id="Shader_cg4ql"]
 resource_local_to_scene = true
 code = "shader_type canvas_item;
 
@@ -270,9 +270,9 @@ void fragment() {
 }
 "
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_lit6g"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0x67l"]
 resource_local_to_scene = true
-shader = SubResource("Shader_qifp8")
+shader = SubResource("Shader_cg4ql")
 shader_parameter/get_hit = false
 shader_parameter/hit_effect = 0.53600002546
 shader_parameter/shake_intensity = 2.70000004023324
@@ -281,7 +281,7 @@ shader_parameter/flash_color = Color(1, 0, 0, 1)
 
 [node name="Soldier" unique_id=1080513067 instance=ExtResource("1_jxj1f")]
 UnitTypeName = &"Soldier"
-UnitStats = SubResource("Resource_4rl8u")
+UnitStats = SubResource("Resource_0e3ej")
 
 [node name="SelectableComponent" parent="." index="1" unique_id=1872887520 node_paths=PackedStringArray("HoverIndicator")]
 HoverIndicator = NodePath("SelectionIndicatorSprite")
@@ -297,11 +297,10 @@ InitialAbilityDatas = Array[ExtResource("6_ebvun")]([ExtResource("7_frho2"), Ext
 material = SubResource("ShaderMaterial_3pasa")
 scale = Vector2(0.7, 0.7)
 sprite_frames = SubResource("SpriteFrames_jo37d")
-animation = &"RedAttack"
-autoplay = "BlueIdle"
+animation = &"BlueIdle"
 
 [node name="HealthComponent" parent="." index="7" unique_id=1411632328]
-OnDamageShader = SubResource("ShaderMaterial_lit6g")
+OnDamageShader = SubResource("ShaderMaterial_0x67l")
 
 [node name="FloatingText" parent="." index="8" unique_id=1135333433]
 offset_left = -39.5

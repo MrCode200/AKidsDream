@@ -4,7 +4,7 @@ using AKidsDream.Utilities.Logging;
 using AKidsDream.Core.Content;
 using AKidsDream.Core.Teams;
 using AKidsDream.Managers.SaveSystems;
-using AKidsDream.Utilities.Registry;
+using AKidsDream.Utilities;
 using Godot;
 using Serilog;
 using Vector2 = Godot.Vector2;

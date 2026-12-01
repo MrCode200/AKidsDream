@@ -2,7 +2,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace AKidsDream.Utilities.Registry.TypeExtensions;
+namespace AKidsDream.Utilities.ArgumentUtils;
 
 public static class ArgValidator
 {

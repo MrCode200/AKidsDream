@@ -30,7 +30,7 @@ public static class CoreContentInitializer
         ));
 
         // Register core cards
-        var soldierCardData = ResourceLoader.Load<AbilityCardData>("res://Core/Content/Units/Soldier/SoldierCardData.tres");
+        var soldierCardData = ResourceLoader.Load<AbilityCardData>("res://Core/Content/Units/Soldier/SummonCard/SoldierCardData.tres");
         if (soldierCardData != null)
         {
             registrar.RegisterCard("spawn_soldier", new CardDefinition(

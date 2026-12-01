@@ -1,4 +1,5 @@
 #nullable enable
+using System;
 using System.Collections.Generic;
 using AKidsDream.Abilities;
 using AKidsDream.Abilities.Effects;
@@ -25,7 +26,7 @@ public partial class AbilityContext : Resource
 {
     public required IAbilityCaster Caster { get; init; }
     public required Node CasterNode { get; init; }
-    public required AbilityData Ability { get; init; }
+    public required Ability Ability { get; init; }
     public PlayerId PlayerCasterId => Caster.OwnerId;
     public required GameContext GameContext { get; init; }
 }
@@ -36,9 +37,10 @@ public partial class AbilityContext : Resource
 /// </summary>
 public partial class AbilityPayload : Resource
 {
+    public Guid CastProcessId { get; } = Guid.NewGuid();
     /// <summary>
     /// Accumulated targets from incremental selection (e.g., during AddAbilityTargetCommand).
-    /// Cost modifiers can use this to calculate cost based on all tiles selected so far.
+    /// Cost modifiers can use to calculate cost based on al tiles selected so far.
     /// </summary>
     public List<Vector2I> AccumulatedTargets = [];
     public List<Vector2I> ProcessingTiles = [];

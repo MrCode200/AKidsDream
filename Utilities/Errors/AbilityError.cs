@@ -1,5 +1,7 @@
-﻿using AKidsDream.Util.Identifiers;
+﻿using AKidsDream.Abilities.Effects;
+using AKidsDream.Util.Identifiers;
 using Godot;
+using TweenComp.Resources.Blueprint;
 
 namespace AKidsDream.Utilities.Errors;
 
@@ -10,6 +12,18 @@ public abstract record AbilityError(
     string AbilityName
 ) : GameError(Code, Message)
 {
+    public sealed record AbilityCastCancelled(
+        IIdTag CasterId,
+        string AbilityName,
+        CompositeOutcome PartialOutcome,
+        AbilityPayload PartialPayload
+    ) : AbilityError(
+        "ABILITY.CAST_CANCELLED",
+        "Ability cast was cancelled.",
+        CasterId,
+        AbilityName
+    );
+    
     public sealed record InvalidTargetCount(
         IIdTag CasterId,
         string AbilityName,

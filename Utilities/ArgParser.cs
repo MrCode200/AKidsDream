@@ -2,7 +2,7 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
 
-namespace AKidsDream.Util.Identifiers;
+namespace AKidsDream.Utilities.ArgumentUtils;
 
 public static class ArgParser
 {

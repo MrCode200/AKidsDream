@@ -1,22 +1,26 @@
 #nullable enable
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using AKidsDream.Abilities.CostModifiers;
 using AKidsDream.Abilities.Effects;
 using TweenComp.Resources.Blueprint;
 using AKidsDream.Utilities.Errors;
+using AKidsDream.Utilities.Logging;
 using AKidsDream.Utilities.Results;
 using AKidsDream.Core.Managers.Audio;
 using AKidsDream.Managers.SaveSystems;
 using Godot;
+using Serilog;
 
 namespace AKidsDream.Abilities;
 
 [GlobalClass]
 [Tool]
-public partial class AbilityData : Resource
+public partial class Ability : Resource
 {
     [Export] public Texture2D? Icon;
     [Export] public StringName Name = "AbilityName";
@@ -32,7 +36,7 @@ public partial class AbilityData : Resource
     /// <summary>
     /// Contains the effects to apply to the selected tiles in insertion order.
     /// </summary>
-    [Export] public EffectData[] Effects = [];
+    [Export] public Effect[] Effects = [];
 
     [ExportGroup("Cost Settings")]
     [Export] public int BaseCost = 1;
@@ -95,9 +99,14 @@ public partial class AbilityData : Resource
         }
     }
 
+    private protected static readonly ILogger Log = GameLogger.For(typeof(Effect));
+    
     [Signal]
-    public delegate void AbilityCastEventHandler(AbilityData ability);
+    public delegate void AbilityCastEventHandler(Ability ability);
 
+    [Signal]
+    public delegate void AbilityCastingStartedEventHandler(Ability ability);
+    
     // -- LOGIC --
     /// <summary>
     /// Updates the payload by calling all effects' UpdatePayload in insertion order.
@@ -119,13 +128,18 @@ public partial class AbilityData : Resource
     /// <param name="context">The context, containing unmodifiable classes</param>
     /// <param name="targetedTiles">The tiles the User selected in insertion order</param>
     /// <param name="state">The state of the ability (Counters etc.)</param>
+    /// <param name="cancellationToken">A token passed to cancel this async operation</param>
     /// <returns>Returns a Result containing the composite outcome and payload, or CastError.</returns>
     public async Task<Result<(CompositeOutcome Outcomes, AbilityPayload Payload), GameError>> CastAsync(
         AbilityContext context,
         List<Vector2I> targetedTiles,
-        AbilityState? state
+        AbilityState? state, 
+        CancellationToken cancellationToken = default
     )
     {
+        Result<(CompositeOutcome, AbilityPayload), GameError> Fail(GameError e) =>
+            Result<(CompositeOutcome, AbilityPayload), GameError>.Fail(e);
+        
         state ??= new AbilityState();
         var payload = new AbilityPayload
         {
@@ -134,19 +148,31 @@ public partial class AbilityData : Resource
         };
 
         var outcomes = new List<EffectOutcome>(Effects.Length);
-
-        foreach (var effect in Effects)
+        
+        EmitSignal(SignalName.AbilityCastingStarted, this);
+        
+        Log.Here().Verbose("Ability Cast Started for Ability {AbilityName}", Name);
+        try
         {
-            var effectResult = await effect.ExecuteAsync(context, targetedTiles, payload);
-            if (effectResult.IsFailure)
-                return Result.Fail<(CompositeOutcome, AbilityPayload), GameError>(effectResult.Error);
+            foreach (var effect in Effects)
+            {
+                var effectResult = await effect.ApplyAsync(context, targetedTiles, payload, cancellationToken);
+                if (effectResult.IsFailure)
+                    return Fail(effectResult.Error);
 
-            outcomes.Add(effectResult.Value);
+                outcomes.Add(effectResult.Value);
+            }
+
+            var compositeOutcome = new CompositeOutcome(outcomes);
+            EmitSignal(SignalName.AbilityCast, this);
+            return Result.Ok<(CompositeOutcome, AbilityPayload), GameError>((compositeOutcome, payload));
         }
-
-        var compositeOutcome = new CompositeOutcome(outcomes);
-        EmitSignal(SignalName.AbilityCast, this);
-        return Result.Ok<(CompositeOutcome, AbilityPayload), GameError>((compositeOutcome, payload));
+        catch (OperationCanceledException)
+        {
+            Log.Here().Info("Ability Cast Cancelled for Ability {AbilityName}", Name);
+            return Fail(new AbilityError.AbilityCastCancelled(
+                context.Caster.CasterId, Name, new CompositeOutcome(outcomes), payload));
+        }
     }
 
     // -- UTIL METHODS --
@@ -260,7 +286,7 @@ public partial class AbilityData : Resource
     /// processed together in one call, matching EffectData.Execute's non-sequential branch.
     /// </summary>
     public static void UpdatePayloadBatch(
-        EffectData effect,
+        Effect effect,
         AbilityContext context,
         List<Vector2I> targetedTiles,
         AbilityPayload payload)
@@ -275,7 +301,7 @@ public partial class AbilityData : Resource
     /// checking reach for each tile if requested.
     /// </summary>
     public Result<AbilityError> TryUpdatePayloadSequential(
-        EffectData effect,
+        Effect effect,
         AbilityContext context,
         List<Vector2I> targetedTiles,
         AbilityPayload payload

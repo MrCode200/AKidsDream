@@ -1,3 +1,4 @@
+#nullable enable
 using AKidsDream.Abilities;
 using TweenComp.Resources.Blueprint;
 using AKidsDream.Util.Identifiers;
@@ -23,9 +24,6 @@ public partial class Unit : CharacterBody2D, IAbilityCaster
     public IIdTag CasterId => UnitId; // IAbilityCaster interface
     public string CasterName => UnitTypeName.ToString(); // IAbilityCaster interface
 
-    // TODO:
-    // change UnitType to UnitName string, ... so that modders don't have to change Global.UnitType enum, 
-    // Make Global.UnitType enum to CoreContent.UnitType
     [Export] public StringName UnitTypeName;
 
     [Export] public int TeamIdInt;
@@ -47,23 +45,19 @@ public partial class Unit : CharacterBody2D, IAbilityCaster
         }
     }
 
-    [Export] public UnitStatsData UnitStats;
+    [Export] public required UnitStatsData UnitStats;
+    [ExportGroup("Optional Dependencies")]
+    [Export] public AnimationComponent AnimComp;
 
     [Signal]
     public delegate void UnitMovedEventHandler(Unit unit, Vector2I from, Vector2I to);
     [Signal]
     public delegate void UnitInitializedEventHandler();
-
-    /// <summary>
-    /// The components of the unit.
-    /// </summary>
-    public HealthComponent HealthComp { get; private set; }
-    public SelectableComponent SelectableComp { get; private set; }
-    public DeathComponent DeathComp { get; private set; }
+    
     public AbilityComponent AbilityComp { get; private set; }
-    public AnimationComponent AnimComp { get; private set; }
-    public MoveComponent MoveComp { get; private set; }
-    private Board Board { get; set; }
+
+    public SelectableComponent SelectableComp { get; private set; }
+    public Board Board { get; set; }
 
 
     private ILogger _log = GameLogger.For<Unit>();
@@ -78,8 +72,6 @@ public partial class Unit : CharacterBody2D, IAbilityCaster
         {
             await ToSignal(this, SignalName.UnitInitialized);
         }
-
-        AnimComp!.PlayAnimation(AnimComp.DefaultAnimation);
     }
     
     public override void _ExitTree()
@@ -130,26 +122,10 @@ public partial class Unit : CharacterBody2D, IAbilityCaster
 
     private void _initializeDependencies(Global.UnitColor unitColor)
     {
-        DeathComp = GetNode<DeathComponent>("DeathComponent");
         SelectableComp = GetNode<SelectableComponent>("SelectableComponent");
-        AbilityComp = GetNode<AbilityComponent>("AbilityComponent");
         
-        AnimComp = GetNode<AnimationComponent>("AnimationComponent");
-        AnimComp!.Init(this, unitColor);
-
-        HealthComp = GetNode<HealthComponent>("HealthComponent");
-        HealthComp.Init(UnitStats);
-        
-        MoveComp = GetNode<MoveComponent>("MoveComponent");
-        MoveComp.Init(this, Board);
-    }
-    
-    // -- Signal Handlers --
-    private void OnTurnStarted(PlayerData player, int round)
-    {
-        if (OwnerId == player.PlayerId)
-        {
-            AbilityComp.ResetPool();
-        }
+        GD.Print(unitColor.ToString());
+        GD.Print("Unit initialized: " + Initialized);
+        AnimComp?.Init(unitColor.ToString(), UnitTypeName, UnitId.ToString());
     }
 }

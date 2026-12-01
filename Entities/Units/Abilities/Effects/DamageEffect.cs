@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using TweenComp.Resources.Blueprint;
 using AKidsDream.Utilities.Errors;
+using AKidsDream.Utilities.Logging;
+using AKidsDream.Utilities.TypeExtensions;
 using AKidsDream.Utilities.Results;
 using Godot;
 
@@ -9,9 +11,10 @@ namespace AKidsDream.Abilities.Effects;
 
 [GlobalClass]
 [Tool]
-public partial class DamageEffect : EffectData
+public partial class DamageEffect : Effect
 {
     [Export] public int Amount = 1;
+    [Export] public bool RecursiveSearchForHealthComponent = false;
 
     public override Result<EffectOutcome, EffectError> ApplyEffect(
         AbilityContext context,
@@ -24,7 +27,15 @@ public partial class DamageEffect : EffectData
         {
             if (!context.GameContext.Board.TryGetUnitAt(tile, out var target)) continue;
 
-            target.HealthComp.Damage(Amount);
+            if (!target.TryGetNodeByType<HealthComponent>(out var healthComp, 
+                    recursive: RecursiveSearchForHealthComponent))
+            {
+                Log.Here().Warn("HealthComponent Not Found for {target}; recursive search: {recursive}", 
+                    target, RecursiveSearchForHealthComponent);
+                continue;
+            };
+            
+            healthComp.Damage(Amount);
             outcomes.Add(new DamageOutcome
             {
                 Target = target,

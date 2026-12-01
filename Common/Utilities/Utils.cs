@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using AKidsDream.Managers.SaveSystems;
 using Godot;
 
-namespace AKidsDream.Utilities.Registry;
+namespace AKidsDream.Utilities;
 
 [Tool]
 public static class Utils
@@ -65,5 +65,4 @@ public static class Utils
             );
         }
     }
-    
 }

@@ -12,5 +12,4 @@ public sealed class CardCaster(IIdTag casterId, PlayerId ownerId, string casterN
     public string CasterName { get; } = casterName;
     public PlayerId OwnerId { get; } = ownerId;
     public Vector2I? OriginTile { get; set; } = originTile;
-    public AnimationComponent? AnimComp { get; } = null;
 }

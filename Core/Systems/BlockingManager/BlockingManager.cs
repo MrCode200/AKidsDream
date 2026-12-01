@@ -73,27 +73,27 @@ public partial class BlockingManager : Node
 		EventBus.Instance.EffectApplyEnd -= OnEffectApplyEnd;
 	}
 
-	private void OnAbilityCastStart(Unit _, AbilityData __) => SetBlocking(BlockingStrategy.BlockOnAbilityCast, true);
+	private void OnAbilityCastStart(Unit _, Ability __) => SetBlocking(BlockingStrategy.BlockOnAbilityCast, true);
 
-	private void OnAbilityCastEnd(Unit _, AbilityData __) =>
+	private void OnAbilityCastEnd(Unit _, Ability __) =>
 		SetBlocking(BlockingStrategy.BlockOnAbilityCast, false);
 
-	private void OnEffectTriggerStart(Node _, AbilityData __, EffectData effectData)
+	private void OnEffectTriggerStart(Node _, Ability __, Effect effect)
 	{
-		if (effectData.BlockOnTrigger)
+		if (effect.BlockOnTrigger)
 			SetBlocking(BlockingStrategy.BlockOnBlockingTrigger, true);
 	}
 
-	private void OnEffectTriggerEnd(Node _, AbilityData __, EffectData effectData)
+	private void OnEffectTriggerEnd(Node _, Ability __, Effect effect)
 	{
-		if (effectData.BlockOnTrigger)
+		if (effect.BlockOnTrigger)
 			SetBlocking(BlockingStrategy.BlockOnBlockingTrigger, false);
 	}
 
-	private void OnEffectApplyStart(Node _, AbilityData __, EffectData ___) =>
+	private void OnEffectApplyStart(Node _, Ability __, Effect ___) =>
 		SetBlocking(BlockingStrategy.BlockOnEffectApply, true);
 
-	private void OnEffectApplyEnd(Node _, AbilityData __, EffectData ___) =>
+	private void OnEffectApplyEnd(Node _, Ability __, Effect ___) =>
 		SetBlocking(BlockingStrategy.BlockOnEffectApply, false);
 
 	// -- REGISTRATION LOGIC --

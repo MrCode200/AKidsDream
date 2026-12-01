@@ -1,27 +1,49 @@
-[gd_resource type="Resource" script_class="AbilityData" format=3 uid="uid://disl4r0w0w27p"]
+[gd_resource type="Resource" script_class="Ability" format=3 uid="uid://disl4r0w0w27p"]
 
 [ext_resource type="Script" uid="uid://dqpieu0uvgg8d" path="res://Entities/Units/Abilities/Patterns/OneTilePattern.cs" id="1_376yn"]
 [ext_resource type="Script" uid="uid://ccpad80gncajp" path="res://Entities/Units/Abilities/Effects/DamageEffect.cs" id="2_63ouf"]
+[ext_resource type="Script" uid="uid://dhvd240usb7uu" path="res://Entities/Units/Abilities/EffectTriggers/AnimatedSprite2DTrigger.cs" id="2_mjj6s"]
+[ext_resource type="Script" uid="uid://jao32lju3uac" path="res://Entities/Units/Abilities/EffectActions/PlayAudioAction.cs" id="3_sua4p"]
 [ext_resource type="Texture2D" uid="uid://drcdhjji3p528" path="res://Entities/Units/Abilities/Assets/AbilityIcons/Icon_05.png" id="3_tblf1"]
 [ext_resource type="Script" uid="uid://thbe6n87osxo" path="res://Entities/Units/Abilities/Patterns/AdjacentPattern.cs" id="4_f1dca"]
-[ext_resource type="Script" uid="uid://bc2xq8b7msrkv" path="res://Entities/Units/Abilities/AbilityData.cs" id="5_qeuyp"]
+[ext_resource type="Script" uid="uid://bbj2wmdqpo8ay" path="res://Entities/Units/Abilities/EffectActions/PlaySpriteAnimationAction.cs" id="4_sua4p"]
+[ext_resource type="Script" uid="uid://bc2xq8b7msrkv" path="res://Entities/Units/Abilities/Ability.cs" id="5_qeuyp"]
 
 [sub_resource type="Resource" id="Resource_h4qxv"]
 script = ExtResource("1_376yn")
 AllowedTargets = 13
 metadata/_custom_type_script = "uid://dqpieu0uvgg8d"
 
+[sub_resource type="Resource" id="Resource_drq1c"]
+resource_local_to_scene = true
+script = ExtResource("2_mjj6s")
+AnimationComponentPath = NodePath("AnimationComponent")
+TriggerValue = 2
+metadata/_custom_type_script = "uid://dhvd240usb7uu"
+
+[sub_resource type="Resource" id="Resource_uewhv"]
+script = ExtResource("3_sua4p")
+AudioType = 5
+PlaySound2D = true
+ThrowIfCannotPlaySound2D = true
+metadata/_custom_type_script = "uid://jao32lju3uac"
+
+[sub_resource type="Resource" id="Resource_mjj6s"]
+resource_local_to_scene = true
+script = ExtResource("4_sua4p")
+AnimationComponentPath = NodePath("AnimationComponent")
+AnimationName = &"Attack"
+ReplayIfAlreadyPlaying = true
+metadata/_custom_type_script = "uid://bbj2wmdqpo8ay"
+
 [sub_resource type="Resource" id="Resource_7sj13"]
+resource_local_to_scene = true
 script = ExtResource("2_63ouf")
 EffectPattern = SubResource("Resource_h4qxv")
 EffectAtlasCoords = 4
-AnimationName = &"Attack"
-AudioType = 5
-PlaySound2D = true
-AudioTrigger = 4
-TriggerValueAudio = 2
-EffectTrigger = 4
-TriggerValueEffect = 2
+PreTriggerActions = [SubResource("Resource_mjj6s")]
+PreEffectActions = [SubResource("Resource_uewhv")]
+EffectTrigger = SubResource("Resource_drq1c")
 metadata/_custom_type_script = "uid://ccpad80gncajp"
 
 [sub_resource type="Resource" id="Resource_qf1xv"]
@@ -30,6 +52,7 @@ AllowedTargets = 8
 metadata/_custom_type_script = "uid://thbe6n87osxo"
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("5_qeuyp")
 Icon = ExtResource("3_tblf1")
 Name = &"Attack"

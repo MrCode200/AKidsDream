@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dkdijr34wk24t"]
+
+[ext_resource type="Script" uid="uid://drosyxppepk0d" path="res://Entities/Units/Components/MoveComponent/MoveComponent.cs" id="1_j1bs5"]
+
+[node name="MoveComponent" type="Node" unique_id=22305473]
+script = ExtResource("1_j1bs5")

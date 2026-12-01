@@ -56,7 +56,7 @@ public partial class PlayerInteractionController : Node2D, IController
 
     public readonly GameContext GCtx = null!;
     public Unit? CurrentSelectedUnit;
-    public AbilityData? CurrentSelectedAbility;
+    public Ability? CurrentSelectedAbility;
     public PlayerData PlayerData;
     public PlayerId PlayerId => PlayerData.PlayerId;
 
@@ -164,7 +164,7 @@ public partial class PlayerInteractionController : Node2D, IController
             DeselectCurrentUnit();
     }
 
-    private void OnAbilityBtnPressed(Unit unit, AbilityData ability)
+    private void OnAbilityBtnPressed(Unit unit, Ability ability)
     {
         if (!_isMyTurn) return;
 

@@ -17,6 +17,7 @@ namespace TweenComp.Resources.Blueprint;
 [Icon("res://Entities/Units/Components/HealthComponent/heart.svg")]
 public partial class HealthComponent : Node
 {
+	[Export] public required Unit Unit;
 	[Export] public required AnimatedSprite2D Animator;
 	[Export] public ShaderMaterial? OnDamageShader;
 	[Export] public FloatingText? FloatingText;
@@ -43,19 +44,33 @@ public partial class HealthComponent : Node
 
 	private Timer? _damageShaderTimer;
 
-	public override void _Ready()
+	public override async void _Ready()
 	{
-		var unit = Owner as Unit;
-		_log = _log.ForContext("UnitNameTag", unit?.UnitTypeName)
-			.ForContext("UnitIdTag", unit?.UnitId);
+		try
+		{
+			if (!Unit.Initialized)
+				await ToSignal(Unit, Unit.SignalName.UnitInitialized);
+			
+			Initialize();
+		}
+		catch (Exception e)
+		{
+			_log.Here().Err(e, "Failed to initialize HealthComponent");
+		}
+	}
 
-		_damageShaderTimer = new Timer() { OneShot = true };
+	private void Initialize()
+	{
+		UnitStats = Unit.UnitStats;
+
+		_damageShaderTimer = new Timer { OneShot = true };
 		_damageShaderTimer.Timeout += StopDamageShader;
 		AddChild(_damageShaderTimer);
-	}		
+		
+		_log = _log.ForContext("UnitNameTag", Unit.UnitTypeName)
+			.ForContext("UnitIdTag", Unit.UnitId);
+	}
 	
-	public void Init(UnitStatsData unitStats) => UnitStats = unitStats;
-
 	/// <summary>
 	/// Sets the maximum health value.
 	/// If the current health exceeds the new maximum, it will be capped to the new max value.

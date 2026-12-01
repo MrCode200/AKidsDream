@@ -28,17 +28,16 @@ public partial class AbilityVisualizer : Node
 		NumberedTilemap.Scale = new Vector2(Global.TileMapScale, Global.TileMapScale);
 	}
 
-	public void ShowReachVisualization(AbilityContext context, AbilityPayload payload, AbilityData ability, bool clearPrevious = true)
+	public void ShowReachVisualization(AbilityContext context, AbilityPayload payload, Ability ability, bool clearPrevious = true)
 	{
 		if (clearPrevious) ClearReachTilemap();
 		if (ability.ReachAtlasCoords == Global.AtlasCoordsSprite.TransparentTile) return;
 		
 		var visualizationData = ability.GetReachVisualizationData(context, payload);
 		ShowVisualization(ReachTilemap, [visualizationData]);
-		_log.Here().Debug("Showing reach visualization for {AbilityNameTag}", ability.Name);
 	}
 	
-	public void ShowEffectVisualization(AbilityContext context, AbilityPayload payload, EffectData[] effects, bool clearPrevious = true)
+	public void ShowEffectVisualization(AbilityContext context, AbilityPayload payload, Effect[] effects, bool clearPrevious = true)
 	{
 		if (clearPrevious) ClearEffectTilemap();
 		
@@ -55,7 +54,6 @@ public partial class AbilityVisualizer : Node
 		
 		if (payload.AccumulatedTargets.Count > 1)
 			ShowNumberedTilemap(payload.AccumulatedTargets);
-		_log.Here().Debug("Showing effect visualization for {AbilityNameTag}", context.Ability.Name);
 	}
 	
 	public void ShowNumberedTilemap(IEnumerable<Vector2I> tiles, bool clearPrevious = true)

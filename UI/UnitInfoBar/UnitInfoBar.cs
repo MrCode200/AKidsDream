@@ -8,7 +8,6 @@ using AKidsDream.Managers.SaveSystems;
 using AKidsDream.Utilities;
 using TweenComp.Resources.Blueprint;
 using AKidsDream.Res.Common.Components.TweenComponent.Resources;
-using AKidsDream.Utilities.Registry;
 using Godot.Collections;
 using Serilog;
 using TweenComp.Source;

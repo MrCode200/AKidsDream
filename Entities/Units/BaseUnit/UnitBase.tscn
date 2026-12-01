@@ -101,11 +101,13 @@ shader_parameter/shake_intensity = 2.70000004023324
 shader_parameter/flash_dur_seconds = 0.3
 shader_parameter/flash_color = Color(1, 0, 0, 1)
 
-[node name="Unit" type="CharacterBody2D" unique_id=1080513067]
+[node name="Unit" type="CharacterBody2D" unique_id=1080513067 node_paths=PackedStringArray("AnimComp")]
 collision_mask = 0
 motion_mode = 1
 script = ExtResource("1_wfjo2")
+UnitTypeName = &""
 UnitStats = SubResource("Resource_kdo1m")
+AnimComp = NodePath("AnimationComponent")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=797591978]
 shape = SubResource("RectangleShape2D_2atpx")
@@ -129,7 +131,8 @@ HealthC = NodePath("../HealthComponent")
 
 [node name="AbilityComponent" parent="." unique_id=509071314 instance=ExtResource("13_mlqjw")]
 
-[node name="MoveComponent" parent="." unique_id=22305473 instance=ExtResource("7_cqabt")]
+[node name="MoveComponent" parent="." unique_id=22305473 node_paths=PackedStringArray("Unit") instance=ExtResource("7_cqabt")]
+Unit = NodePath("..")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=452479933]
 material = SubResource("ShaderMaterial_oeoug")
@@ -141,11 +144,11 @@ TargetNode2D = NodePath("..")
 SelectionMaterial = SubResource("ShaderMaterial_cqabt")
 SelectableC = NodePath("../../SelectableComponent")
 
-[node name="AnimationComponent" parent="." unique_id=1672340263 node_paths=PackedStringArray("Unit", "Animator") instance=ExtResource("9_okks6")]
-Unit = NodePath("..")
+[node name="AnimationComponent" parent="." unique_id=1672340263 node_paths=PackedStringArray("Animator") instance=ExtResource("9_okks6")]
 Animator = NodePath("../AnimatedSprite2D")
 
-[node name="HealthComponent" parent="." unique_id=1411632328 node_paths=PackedStringArray("Animator", "FloatingText") instance=ExtResource("3_4vwke")]
+[node name="HealthComponent" parent="." unique_id=1411632328 node_paths=PackedStringArray("Unit", "Animator", "FloatingText") instance=ExtResource("3_4vwke")]
+Unit = NodePath("..")
 Animator = NodePath("../AnimatedSprite2D")
 OnDamageShader = SubResource("ShaderMaterial_bhfaj")
 FloatingText = NodePath("../FloatingText")

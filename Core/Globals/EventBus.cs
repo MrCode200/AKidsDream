@@ -11,18 +11,6 @@ namespace AKidsDream.Managers.SaveSystems;
 public partial class EventBus : Node
 {
     public static EventBus Instance { get; private set; }
-    
-    [Signal] public delegate void CallDeferredReachedEventHandler();
-
-    public override void _Process(double delta)
-    {
-        CallDeferred(nameof(EmitCallDeferredReached));
-    }
-    
-    private void EmitCallDeferredReached()
-    {
-        EmitSignal(SignalName.CallDeferredReached);
-    }
 
     public override void _EnterTree()
     {
@@ -82,25 +70,25 @@ public partial class EventBus : Node
     // -------------------------------------- Abilities ----------------------------------------
 
     [Signal]
-    public delegate void AbilityCastStartEventHandler(Unit unit, AbilityData abilityData);
+    public delegate void AbilityCastStartEventHandler(Unit unit, Ability ability);
 
     [Signal]
-    public delegate void AbilityCastEndEventHandler(Unit unit, AbilityData ability);
+    public delegate void AbilityCastEndEventHandler(Unit unit, Ability ability);
 
     [Signal]
-    public delegate void AbilityCostUpdatedEventHandler(Unit unit, AbilityData ability, int newCount);
+    public delegate void AbilityCostUpdatedEventHandler(Unit unit, Ability ability, int newCount);
 
     [Signal]
-    public delegate void EffectTriggerStartEventHandler(Node caster, AbilityData ability, EffectData effect);
+    public delegate void EffectTriggerStartEventHandler(Node caster, Ability ability, Effect effect);
 
     [Signal]
-    public delegate void EffectTriggerEndEventHandler(Node caster, AbilityData ability, EffectData effect);
+    public delegate void EffectTriggerEndEventHandler(Node caster, Ability ability, Effect effect);
 
     [Signal]
-    public delegate void EffectApplyStartEventHandler(Node caster, AbilityData ability, EffectData effect);
+    public delegate void EffectApplyStartEventHandler(Node caster, Ability ability, Effect effect);
 
     [Signal]
-    public delegate void EffectApplyEndEventHandler(Node caster, AbilityData ability, EffectData effect);
+    public delegate void EffectApplyEndEventHandler(Node caster, Ability ability, Effect effect);
 
     [Signal]
     public delegate void AbilityDeselectedEventHandler(Unit unit);
@@ -115,7 +103,7 @@ public partial class EventBus : Node
     // -------------------------------------- UI SIGNALS ---------------------------------------
 
     [Signal]
-    public delegate void AbilityBtnPressedEventHandler(Unit unit, AbilityData ability);
+    public delegate void AbilityBtnPressedEventHandler(Unit unit, Ability ability);
 
     [Signal]
     public delegate void EndTurnButtonPressedEventHandler();

@@ -9,6 +9,7 @@ using Serilog;
 
 namespace AKidsDream.Commands;
 
+// CHECK: why does selecvtAbilityCommand exist and Deselect... not
 public class SelectAbilityCommand(
     Unit caster,
     StringName abilityName,

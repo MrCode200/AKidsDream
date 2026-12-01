@@ -1,7 +1,7 @@
 using Godot;
 using Godot.Collections;
 
-namespace AKidsDream.Utilities.Registry.TypeExtensions;
+namespace AKidsDream.Utilities.TypeExtensions;
 
 public static class DictionaryExtensions
 {

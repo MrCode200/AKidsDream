@@ -4,7 +4,8 @@ using AKidsDream.Core.Content;
 using AKidsDream.Entities.Cards;
 using AKidsDream.Managers.SaveSystems;
 using AKidsDream.Util.Identifiers;
-using AKidsDream.Utilities.Registry;
+using AKidsDream.Utilities;
+using AKidsDream.Utilities.Registries;
 using Godot;
 using Serilog;
 

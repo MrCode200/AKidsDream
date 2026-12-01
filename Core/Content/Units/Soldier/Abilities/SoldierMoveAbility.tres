@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="AbilityData" format=3 uid="uid://dwt54bx28ktgy"]
+[gd_resource type="Resource" script_class="Ability" format=3 uid="uid://dwt54bx28ktgy"]
 
 [ext_resource type="Script" uid="uid://dqpieu0uvgg8d" path="res://Entities/Units/Abilities/Patterns/OneTilePattern.cs" id="1_rydec"]
 [ext_resource type="Script" uid="uid://cnajkqpahjyk1" path="res://Entities/Units/Abilities/Effects/MoveSelfEffect.cs" id="2_xm3he"]
-[ext_resource type="Script" uid="uid://bc2xq8b7msrkv" path="res://Entities/Units/Abilities/AbilityData.cs" id="3_647bp"]
+[ext_resource type="Script" uid="uid://bc2xq8b7msrkv" path="res://Entities/Units/Abilities/Ability.cs" id="3_647bp"]
 [ext_resource type="Texture2D" uid="uid://cymg3gkkaputp" path="res://Entities/Units/Abilities/Assets/AbilityIcons/Icon_08.png" id="3_ifx5g"]
 [ext_resource type="Script" uid="uid://thbe6n87osxo" path="res://Entities/Units/Abilities/Patterns/AdjacentPattern.cs" id="4_okmh8"]
 
@@ -14,7 +14,6 @@ metadata/_custom_type_script = "uid://dqpieu0uvgg8d"
 script = ExtResource("2_xm3he")
 EffectPattern = SubResource("Resource_68ei7")
 EffectAtlasCoords = 3
-AnimationName = &""
 metadata/_custom_type_script = "uid://cnajkqpahjyk1"
 
 [sub_resource type="Resource" id="Resource_f4ppk"]

@@ -7,8 +7,7 @@ using AKidsDream.Core.Managers.GameModeManager;
 using AKidsDream.Core.Managers.ModManager;
 using AKidsDream.Entities.Cards;
 using AKidsDream.Util.Identifiers;
-using AKidsDream.Utilities.Registry;
-using AKidsDream.Utilities.Registry.TypeExtensions;
+using AKidsDream.Utilities.TypeExtensions;
 using Godot;
 
 namespace AKidsDream.Managers.SaveSystems;

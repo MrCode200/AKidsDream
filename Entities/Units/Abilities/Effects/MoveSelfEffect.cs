@@ -12,7 +12,7 @@ namespace AKidsDream.Abilities.Effects;
 
 [GlobalClass]
 [Tool]
-public partial class MoveSelfEffect : EffectData
+public partial class MoveSelfEffect : Effect
 {
     private static readonly ILogger Log = GameLogger.For<MoveSelfEffect>();
 

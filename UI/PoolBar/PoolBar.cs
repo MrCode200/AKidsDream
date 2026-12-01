@@ -87,7 +87,7 @@ public partial class PoolBar : Control
         poolItem.UpdatePoolPreview(previewCost);
     }
 
-    private void OnAbilityCostUpdated(Unit unit, AbilityData ability, int newCount)
+    private void OnAbilityCostUpdated(Unit unit, Ability ability, int newCount)
     {
         if (_selectedUnit?.UnitId == unit.UnitId)
         {

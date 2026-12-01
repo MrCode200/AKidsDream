@@ -7,7 +7,6 @@ namespace AKidsDream.Abilities.Effects;
 
 public partial class CompositePattern : AccessFieldPattern
 {
-    // NOTE: Filters apply only to the 
     // TODO: instead of passing arrays and modifying them, rather pass list and return array at the end
     [Export] Array<AccessFieldPattern> Patterns { get; set; }
 

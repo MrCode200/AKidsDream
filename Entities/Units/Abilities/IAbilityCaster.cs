@@ -1,5 +1,4 @@
 ﻿#nullable enable
-using TweenComp.Resources.Blueprint;
 using AKidsDream.Util.Identifiers;
 using Godot;
 
@@ -12,8 +11,4 @@ public interface IAbilityCaster
     
     public PlayerId OwnerId { get; }
     public Vector2I? OriginTile { get; set; }
-    
-    // Components
-    public AnimationComponent? AnimComp { get; }
-    // public AbilityComponent? AbilityC { get; }
 }

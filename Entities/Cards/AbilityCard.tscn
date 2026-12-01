@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dt2i0bugje5e7" path="res://Entities/Cards/AbilityCard.cs" id="1_5scqc"]
 [ext_resource type="Texture2D" uid="uid://bknwtl1exv8ce" path="res://Entities/Cards/Assets/pixcard_border_40x51.png" id="2_e2rsf"]
-[ext_resource type="Resource" uid="uid://bx1sbsbwx45mq" path="res://Core/Content/Units/Soldier/SoldierCardData.tres" id="2_nsx0u"]
+[ext_resource type="Resource" uid="uid://bx1sbsbwx45mq" path="res://Core/Content/Units/Soldier/SummonCard/SoldierCardData.tres" id="2_nsx0u"]
 [ext_resource type="Material" uid="uid://bogcpv1c0qi5q" path="res://Entities/Cards/Assets/CardSelectionShader.tres" id="3_ifk1h"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cgf4g"]
