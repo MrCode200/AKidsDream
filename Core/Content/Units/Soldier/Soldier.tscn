@@ -291,7 +291,7 @@ position = Vector2(-0.421875, 0.25)
 
 [node name="AbilityComponent" parent="." index="3" unique_id=509071314]
 InitialPoolDatas = Array[ExtResource("3_0e3ej")]([ExtResource("4_cg4ql"), ExtResource("5_0x67l")])
-InitialAbilityDatas = Array[ExtResource("6_ebvun")]([ExtResource("7_frho2"), ExtResource("8_xrwcg")])
+InitialAbilityDatas = Array[ExtResource("6_ebvun")]([ExtResource("8_xrwcg"), ExtResource("7_frho2")])
 
 [node name="AnimatedSprite2D" parent="." index="5" unique_id=452479933]
 material = SubResource("ShaderMaterial_3pasa")

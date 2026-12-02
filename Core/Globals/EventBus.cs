@@ -28,7 +28,7 @@ public partial class EventBus : Node
     public delegate void GameInitializedEventHandler();
 
     [Signal]
-    public delegate void NewRoundStartedEventHandler(int playerIdInt, int newRound);
+    public delegate void NewRoundStartedEventHandler(int newRound);
 
     [Signal]
     public delegate void TurnStartedEventHandler(PlayerData player, int round);
@@ -103,7 +103,7 @@ public partial class EventBus : Node
     // -------------------------------------- UI SIGNALS ---------------------------------------
 
     [Signal]
-    public delegate void AbilityBtnPressedEventHandler(Unit unit, Ability ability);
+    public delegate void AbilityBtnPressedEventHandler(AbilityComponent abilityComponent, Ability ability);
 
     [Signal]
     public delegate void EndTurnButtonPressedEventHandler();

@@ -11,7 +11,7 @@ public partial class PoolBar : Control
     [Export] public PackedScene PoolItem = null!;
     [Export] public Node PoolItemsContainer = null!;
 
-    private Unit? _selectedUnit;
+    private AbilityComponent? _selectedAbilityComp;
     private readonly System.Collections.Generic.Dictionary<StringName, PoolItem> _poolItemsMap = new();
 
     // -- LOGIC --
@@ -29,15 +29,15 @@ public partial class PoolBar : Control
         EventBus.Instance.AbilityDeselected -= OnAbilityDeselected;
     }
 
-    public void SetPool(Unit unit)
+    public void SetPool(AbilityComponent abilityComp)
     {
-        if (_selectedUnit?.UnitId == unit.UnitId)
+        if (_selectedAbilityComp?.Unit.UnitId == abilityComp.Unit.UnitId)
         {
             SetPoolItems(setAll: true);
             return;
         }
 
-        _selectedUnit = unit;
+        _selectedAbilityComp = abilityComp;
         _poolItemsMap.Clear();
 
         foreach (var child in PoolItemsContainer.GetChildren())
@@ -45,7 +45,7 @@ public partial class PoolBar : Control
             child.QueueFree();
         }
 
-        foreach (var (_, poolData) in unit.AbilityComp.Pools)
+        foreach (var (_, poolData) in _selectedAbilityComp.Pools)
         {
             var poolItem = PoolItem.Instantiate() as PoolItem;
             PoolItem.ResourceName = poolData.Name;
@@ -57,9 +57,9 @@ public partial class PoolBar : Control
 
     private void SetPoolItems(StringName[]? poolsToSet = null, bool setAll = false)
     {
-        if (_selectedUnit == null) return;
+        if (_selectedAbilityComp == null) return;
 
-        foreach (var (_, poolData) in _selectedUnit.AbilityComp.Pools)
+        foreach (var (_, poolData) in _selectedAbilityComp.Pools)
         {
             if (!setAll && !poolsToSet.Contains(poolData.Name)) continue;
             if (_poolItemsMap.TryGetValue(poolData.Name, out var poolItem))
@@ -73,7 +73,7 @@ public partial class PoolBar : Control
 
     private void OnNewTileHovered(Unit caster, AbilityContext ctx, AbilityPayload payload)
     {
-        if (_selectedUnit?.UnitId != caster.UnitId || 
+        if (_selectedAbilityComp?.Unit.UnitId != caster.UnitId || 
             !_poolItemsMap.TryGetValue(ctx.Ability.PoolName, out var poolItem)) return;
 
         if (payload.AccumulatedTargets.Count == 0)
@@ -89,7 +89,7 @@ public partial class PoolBar : Control
 
     private void OnAbilityCostUpdated(Unit unit, Ability ability, int newCount)
     {
-        if (_selectedUnit?.UnitId == unit.UnitId)
+        if (_selectedAbilityComp?.Unit.UnitId == unit.UnitId)
         {
             SetPoolItems([ability.PoolName]);
         }
@@ -97,7 +97,7 @@ public partial class PoolBar : Control
 
     private void OnAbilityDeselected(Unit unit)
     {
-        if (_selectedUnit?.UnitId == unit.UnitId)
+        if (_selectedAbilityComp?.Unit.UnitId == unit.UnitId)
             ResetPoolPreviews();
     }
 

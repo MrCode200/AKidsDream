@@ -79,6 +79,11 @@ public partial class AbilityComponent : Node
 			EventBus.Instance.TurnStarted += OnTurnStarted;
 		
 	}
+	
+	public override void _ExitTree()
+	{
+		EventBus.Instance.TurnStarted -= OnTurnStarted;
+	}
 
 	// -- Pool Management --
 

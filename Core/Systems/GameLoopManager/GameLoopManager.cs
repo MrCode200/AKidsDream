@@ -58,11 +58,7 @@ public partial class GameLoopManager : Node
                 CurrentRound = 1;
             }
 
-            EventBus.Instance.EmitSignal(EventBus.SignalName.NewRoundStarted,
-                ActivePlayerId.Value,
-                _playerTeamRegistry.GetPlayer(ActivePlayerId).Name,
-                CurrentRound
-            );
+            EventBus.Instance.EmitSignal(EventBus.SignalName.NewRoundStarted, CurrentRound);
 
             Log.Here().Info("GameLoopManager initialized, starting Player is {ActivePlayerId}", ActivePlayerId);
 
@@ -125,8 +121,7 @@ public partial class GameLoopManager : Node
 
             Log.Here().Info("Starting new round {RoundNumber}", CurrentRound);
 
-            EventBus.Instance.EmitSignal(EventBus.SignalName.NewRoundStarted,
-                nextPlayerId.Value, CurrentRound);
+            EventBus.Instance.EmitSignal(EventBus.SignalName.NewRoundStarted, CurrentRound);
         }
     }
 

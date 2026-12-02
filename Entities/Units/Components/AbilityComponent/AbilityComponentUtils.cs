@@ -7,6 +7,7 @@ using AKidsDream.Commands;
 using AKidsDream.Utilities.Errors;
 using AKidsDream.Utilities.Results;
 using AKidsDream.GameBoard;
+using AKidsDream.Utilities;
 using Godot;
 
 namespace TweenComp.Resources.Blueprint;
@@ -26,6 +27,7 @@ public partial class AbilityContext : Resource
 {
     public required IAbilityCaster Caster { get; init; }
     public required Node CasterNode { get; init; }
+    public required AbilityComponent? AbilityComp { get; init; }
     public required Ability Ability { get; init; }
     public PlayerId PlayerCasterId => Caster.OwnerId;
     public required GameContext GameContext { get; init; }

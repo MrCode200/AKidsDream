@@ -96,6 +96,10 @@ public partial class BlockingManager : Node
 	private void OnEffectApplyEnd(Node _, Ability __, Effect ___) =>
 		SetBlocking(BlockingStrategy.BlockOnEffectApply, false);
 
+	// -- API --
+	public bool AreBlocking(BlockingStrategy[] strategies) => strategies.All(IsBlocking);
+	public bool IsBlocking(BlockingStrategy strategy) => _activeCounts.GetValueOrDefault(strategy) > 0;
+	
 	// -- REGISTRATION LOGIC --
 
 	public void Register(IBlockable blockable)

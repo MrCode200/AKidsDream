@@ -33,7 +33,7 @@ MaxHealth = 2
 Health = 2
 metadata/_custom_type_script = "uid://8ujfv88riuka"
 
-[node name="GameManager" type="Node2D" unique_id=402806751 node_paths=PackedStringArray("ControllerFactory", "GameBoard", "CommandExecutor", "AbilityVisualizer", "ConsoleManager", "EntityLayer", "GameLoopManager", "CardManager", "PlayerHand", "GameModeLoader")]
+[node name="GameManager" type="Node2D" unique_id=402806751 node_paths=PackedStringArray("ControllerFactory", "GameBoard", "CommandExecutor", "AbilityVisualizer", "ConsoleManager", "EntityLayer", "GameLoopManager", "BlockingManager", "CardManager", "PlayerHand", "GameModeLoader")]
 script = ExtResource("1_ypqj4")
 LoadFileName = "NewSave.tres"
 SaveOnExit = false
@@ -45,6 +45,7 @@ AudioManagerNodePath = NodePath("/root/AudioManager")
 ConsoleManager = NodePath("SystemsLayer/ConsoleManager")
 EntityLayer = NodePath("EntityLayer")
 GameLoopManager = NodePath("SystemsLayer/GameLoopManager")
+BlockingManager = NodePath("SystemsLayer/BlockingManager")
 CardManager = NodePath("SystemsLayer/CardManager")
 PlayerHand = NodePath("UILayer/PlayerHand")
 GameModeLoader = NodePath("SystemsLayer/GameModeLoader")

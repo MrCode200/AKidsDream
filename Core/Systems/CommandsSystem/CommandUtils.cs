@@ -43,6 +43,7 @@ public sealed class GameContext(
     GameLoopManager gameLoopManager,
     AbilityVisualizer abilityVisualizer,
     AudioManager audioManager,
+    BlockingManager blockingManager,
     Node entityLayer,
     CommandExecutor commandExecutor,
     PlayerHand playerHand
@@ -54,6 +55,7 @@ public sealed class GameContext(
     public GameLoopManager GameLoopManager { get; } = gameLoopManager;
     public AbilityVisualizer AbilityVisualizer { get; } = abilityVisualizer;
     public AudioManager AudioManager { get; } = audioManager;
+    public BlockingManager BlockingManager { get; } = blockingManager;
     public Node EntityLayer { get; } = entityLayer;
     public CommandExecutor CommandExecutor { get; } = commandExecutor;
     public PlayerTeamRegistry PlayerTeamRegistry { get; } = playerTeamRegistry;

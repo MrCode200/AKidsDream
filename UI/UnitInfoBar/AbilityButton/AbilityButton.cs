@@ -1,5 +1,4 @@
 using AKidsDream.Abilities;
-using AKidsDream.Abilities.Effects;
 using Godot;
 using AKidsDream.Managers.SaveSystems;
 using AKidsDream.Utilities;
@@ -13,7 +12,7 @@ public partial class AbilityButton : Control
     [Export] public Label AbilityName;
     [Export] public Button Button;
     public Ability Ability;
-    public Unit Unit;
+    public AbilityComponent AbilityComp;
 
     private bool _cannotAfford;
     private bool _disabled;
@@ -40,10 +39,10 @@ public partial class AbilityButton : Control
             Ability.AbilityCast -= CheckCanAffordCast;
     }
 
-    public void DisplayAbility(Unit unit, Ability ability)
+    public void DisplayAbility(AbilityComponent abilityComp, Ability ability)
     {
         // TODO: Display-switching tween animation
-        Unit = unit;
+        AbilityComp = abilityComp;
 
         if (Ability != null)
             Ability.AbilityCast -= CheckCanAffordCast;
@@ -61,13 +60,13 @@ public partial class AbilityButton : Control
     private void OnAbilityButtonPressed()
     {
         AudioManager.Instance.PlayAudio(SoundEffectType.ButtonClick);
-        EventBus.Instance.EmitSignal(EventBus.SignalName.AbilityBtnPressed, Unit, Ability);
+        EventBus.Instance.EmitSignal(EventBus.SignalName.AbilityBtnPressed, AbilityComp, Ability);
     }
 
     private void CheckCanAffordCast(Ability ability)
     {
-        if (!ability.CanReplenishPool() &&
-            Unit.AbilityComp.TryCanAffordBaseCost(ability.Name, out var canAfford) &&
+        if (!ability.CanReplenishPool() && 
+            AbilityComp.TryCanAffordBaseCost(ability.Name, out var canAfford) &&
             !canAfford)
         {
             _cannotAfford = true;

@@ -315,6 +315,7 @@ public partial class CardManager : Node2D, IBlockable
         {
             Caster = cardCaster,
             CasterNode = SelectedCard,
+            AbilityComp = null,
             Ability = SelectedCard.CardData.Ability,
             GameContext = _gameContext
         };

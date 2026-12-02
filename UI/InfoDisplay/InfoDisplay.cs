@@ -46,7 +46,7 @@ public partial class InfoDisplay : Control
 		FloatingTextFactory.SpawnFloatingText($"{textOperator}{manaChange}");
 	}
 
-	private void OnNewRoundStarted(int playerIdInt, int newRound)
+	private void OnNewRoundStarted(int newRound)
 	{
 		RoundLabel.Text = "Round " + newRound;
 		RoundCounterTweenComp.PlayTween(TweenAnimationIdentifiers.BumpUp);

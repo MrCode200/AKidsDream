@@ -16,3 +16,4 @@ public abstract record GameError(string Code, string Message) : IGameError
 }
 
 public record UnexpectedError(Exception Error) : GameError("UNEXPECTED_ERROR", $"Unexpected error: {Error}");
+public record NodeNotFoundError(string NodeName) : GameError("NODE_NOT_FOUND", $"Node not found: {NodeName}");

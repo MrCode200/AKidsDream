@@ -4,6 +4,7 @@ namespace AKidsDream.Utilities.TypeExtensions;
 
 public static class NodeExtension
 {
+    // TODO: enable caching?
     public static T GetNodeByType<T>(this Node node, bool recursive = false) where T : Node
     {
         foreach (Node child in node.GetChildren())

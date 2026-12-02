@@ -23,11 +23,11 @@ public abstract class BaseAbilityTargetCommand(Vector2I targetedTile, AbilityCon
 
     public Result<GameError> Execute(GameContext context)
     {
-        if (Ctx.Caster is not Unit caster)
-            throw new InvalidOperationException($"The caster is not a unit. Caster type: {Ctx.Caster.GetType().Name}");
+        if (ctx.AbilityComp is null)
+            throw new InvalidOperationException($"The Context carries no AbilityComponent. Caster type: {Ctx.Caster.GetType().Name}");
 
-        if (!caster.AbilityComp.Abilities.TryGetValue(Ctx.Ability.Name, out var ability))
-            return Result<GameError>.Fail(new AbilityError.AbilityNotFound(caster.CasterId, Ctx.Ability.Name));
+        if (!ctx.AbilityComp.Abilities.TryGetValue(Ctx.Ability.Name, out var ability))
+            return Result<GameError>.Fail(new AbilityError.AbilityNotFound(ctx.Caster.CasterId, Ctx.Ability.Name));
 
         var preconditionsResult = ValidatePreconditions();
         if (preconditionsResult.IsFailure)
@@ -35,7 +35,7 @@ public abstract class BaseAbilityTargetCommand(Vector2I targetedTile, AbilityCon
 
         var modifiedTargets = GetModifiedTargets();
 
-        var validationResult = caster.AbilityComp.ValidateCast(
+        var validationResult = ctx.AbilityComp.ValidateCast(
             Ctx.Ability.Name,
             Ctx,
             modifiedTargets,
@@ -64,8 +64,8 @@ public abstract class BaseAbilityTargetCommand(Vector2I targetedTile, AbilityCon
                 pitch: soundEffect.PitchScale + Mathf.Min(0.16f * resimulatedPayload.AccumulatedTargets.Count, 1.4f)
             );
         
-        Log.ForContext("UnitIdTag", caster.UnitId)
-            .ForContext("UnitNameTag", caster.UnitTypeName)
+        Log.ForContext("CasterIdTag", ctx.Caster.CasterId)
+            .ForContext("CasterNameTag", ctx.Caster.CasterName)
             .ForContext("AbilityName", Ctx.Ability.Name)
             .Here().Info(
             "{Action} target {TargetTile}",

@@ -12,6 +12,7 @@ using TweenComp.Resources.Blueprint;
 namespace AKidsDream.Managers;
 
 [GlobalClass]
+// TODO: globalize, such that its a Visualizer with Layers -> tiles pngs... not dependent on abilities 
 public partial class AbilityVisualizer : Node
 {
 	[Export] public Board Board;

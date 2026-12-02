@@ -129,7 +129,8 @@ Unit = NodePath("..")
 OnUnitKilledCallEventBus = &"UnitKilled"
 HealthC = NodePath("../HealthComponent")
 
-[node name="AbilityComponent" parent="." unique_id=509071314 instance=ExtResource("13_mlqjw")]
+[node name="AbilityComponent" parent="." unique_id=509071314 node_paths=PackedStringArray("Unit") instance=ExtResource("13_mlqjw")]
+Unit = NodePath("..")
 
 [node name="MoveComponent" parent="." unique_id=22305473 node_paths=PackedStringArray("Unit") instance=ExtResource("7_cqabt")]
 Unit = NodePath("..")

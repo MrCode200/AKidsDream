@@ -54,31 +54,13 @@ public partial class Unit : CharacterBody2D, IAbilityCaster
     [Signal]
     public delegate void UnitInitializedEventHandler();
     
-    public AbilityComponent AbilityComp { get; private set; }
-
+    // TODO: rmv selectableComponent for what if unit is not selectable...
     public SelectableComponent SelectableComp { get; private set; }
     public Board Board { get; set; }
 
 
     private ILogger _log = GameLogger.For<Unit>();
     public bool Initialized { get; private set; }
-
-    
-    public override async void _Ready()
-    {
-        if (Engine.IsEditorHint()) return;
-
-        if (!Initialized)
-        {
-            await ToSignal(this, SignalName.UnitInitialized);
-        }
-    }
-    
-    public override void _ExitTree()
-    {
-        if (EventBus.Instance != null)
-            EventBus.Instance.TurnStarted -= OnTurnStarted;
-    }
 
     // -- LOGIC --
 
@@ -105,7 +87,6 @@ public partial class Unit : CharacterBody2D, IAbilityCaster
         AddToGroup(nameof(Global.Groups.Units));
         AddToGroup(ownerPlayerData.TeamId.ToString());
         
-        EventBus.Instance.TurnStarted += OnTurnStarted;
         _initializeDependencies(ownerPlayerData.UnitColor);
 
         Initialized = true;

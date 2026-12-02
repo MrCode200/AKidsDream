@@ -2,6 +2,7 @@
 using System.Linq;
 using AKidsDream.Abilities;
 using AKidsDream.Commands;
+using AKidsDream.Core.Managers;
 using AKidsDream.Managers.SaveSystems;
 using AKidsDream.StateMachines;
 using AKidsDream.Utilities;
@@ -164,7 +165,7 @@ public partial class PlayerInteractionController : Node2D, IController
             DeselectCurrentUnit();
     }
 
-    private void OnAbilityBtnPressed(Unit unit, Ability ability)
+    private void OnAbilityBtnPressed(AbilityComponent _, Ability ability)
     {
         if (!_isMyTurn) return;
 
@@ -229,11 +230,10 @@ public partial class PlayerInteractionController : Node2D, IController
         if (CurrentSelectedAbility is null)
             return;
 
-        // Check if any unit is currently casting a blocking ability
-        bool isAnyUnitCasting = GCtx.Board.GetAllUnits().Any(unit => unit.AbilityComp.IsCasting);
-
-        if (!isAnyUnitCasting)
-            GCtx.AbilityVisualizer.ClearTilemaps();
+        if (!GCtx.BlockingManager.AreBlocking(
+                [BlockingStrategy.BlockOnBlockingTrigger, BlockingStrategy.BlockOnEffectApply])
+            )  
+            GCtx.AbilityVisualizer.ClearTilemaps();  
 
         if (CurrentSelectedUnit != null)
             EventBus.Instance.EmitSignal(EventBus.SignalName.AbilityDeselected, CurrentSelectedUnit);

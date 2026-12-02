@@ -195,6 +195,7 @@ public partial class GameManager : Node2D
     [Export] public ConsoleManager ConsoleManager;
     [Export] public Node EntityLayer;
     [Export] public GameLoopManager GameLoopManager;
+    [Export] public BlockingManager BlockingManager;
     [Export] public CardManager CardManager;
     [Export] public PlayerHand PlayerHand;
     [Export] public GameModeLoader GameModeLoader;
@@ -230,6 +231,7 @@ public partial class GameManager : Node2D
             GameLoopManager,
             AbilityVisualizer,
             AudioManager,
+            BlockingManager,
             EntityLayer,
             CommandExecutor,
             PlayerHand

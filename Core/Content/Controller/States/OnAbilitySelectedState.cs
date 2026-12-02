@@ -6,6 +6,7 @@ using AKidsDream.Utilities.Logging;
 using AKidsDream.Managers.SaveSystems;
 using AKidsDream.StateMachines;
 using AKidsDream.Utilities;
+using AKidsDream.Utilities.TypeExtensions;
 using TweenComp.Resources.Blueprint;
 using Godot;
 using Serilog;
@@ -40,16 +41,20 @@ public class OnAbilitySelectedState(PlayerInteractionController pic) : IState
 		_ability = pic.CurrentSelectedAbility!;
 		_caster = pic.CurrentSelectedUnit!;
 
-		_abilityPayload = _caster.AbilityComp.CreatePayload(
+		var abilityComp = _caster.GetNodeByType<AbilityComponent>();
+		
+		_abilityPayload = abilityComp.CreatePayload(
 			_ability.Name,
 			[],
 			pic.GCtx.Board
 		);
+		
 		_abilityContext = new AbilityContext
 		{
 			Caster = _caster,
 			CasterNode = _caster,
 			Ability = _ability,
+			AbilityComp = abilityComp,
 			GameContext = pic.GCtx
 		};
 
@@ -79,9 +84,15 @@ public class OnAbilitySelectedState(PlayerInteractionController pic) : IState
 				break;
 		}
 
-		if (_caster.AbilityComp.IsCasting)
+		// Check needed as can inside its own update change state by calling:
+		// pic.ClearCurrentAbility
+		if (pic.StateMachine.CurrentStateName != nameof(OnAbilitySelectedState))
+			return;
+		
+		if (_abilityContext.AbilityComp!.IsCasting)
 		{
-			// REMOVE HIGHLIGHTS OF ALREADY PROCESSED TILES
+			// TODO:REMOVE HIGHLIGHTS OF ALREADY PROCESSED TILES (is this addition good or bad for the game)
+			// note if you rmv this if statement then rmv the above check
 		}
 	}
 
@@ -109,7 +120,7 @@ public class OnAbilitySelectedState(PlayerInteractionController pic) : IState
 	private void HandleDeselectClick(PlayerInteractionPayload interaction)
 	{
 		// Prevent tile removal while ability is being cast
-		if (_caster.AbilityComp.IsCasting)
+		if (_abilityContext.AbilityComp!.IsCasting)
 		{
 			Log.Here().Debug(
 				"Cannot remove target - ability '{AbilityName}' is currently being cast for unit '{UnitName}' (id: {UnitId})",
@@ -135,7 +146,7 @@ public class OnAbilitySelectedState(PlayerInteractionController pic) : IState
 
 	private void HandleHover(PlayerInteractionPayload interaction)
 	{
-		if (_caster.AbilityComp.IsCasting || _lastHoveredTile == interaction.TileLocationAtMousePos)
+		if (_abilityContext.AbilityComp!.IsCasting || _lastHoveredTile == interaction.TileLocationAtMousePos)
 			return;
 
 		_lastHoveredTile = interaction.TileLocationAtMousePos;
@@ -158,7 +169,7 @@ public class OnAbilitySelectedState(PlayerInteractionController pic) : IState
 			_abilityContext,
 			visualizationPayload,
 			_ability.Effects
-		); // TODO add to the above /* */ to see if its needed there or not... (prob needed xd)
+		);
 
 		// 3. Remove number visualization if only 1 target, if tile is outside reach update visualization
 		if (visualizationPayload.AccumulatedTargets.Count <= 1)
@@ -186,11 +197,6 @@ public class OnAbilitySelectedState(PlayerInteractionController pic) : IState
 
 		if (!result.IsSuccess)
 			return; // logs in command executor
-
-		/* shouldn't be neededa s already done in the command above
-		// Recalculate and update reach visualization after target addition
-		pic.GCtx.AbilityVisualizer.ShowReachVisualization(_abilityContext, _abilityPayload, _ability);
-		*/
 
 		// If reached Max Targets, cast the ability.
 		if (_abilityPayload.AccumulatedTargets.Count >= _ability.MaxTargets)

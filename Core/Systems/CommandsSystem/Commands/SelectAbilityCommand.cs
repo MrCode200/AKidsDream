@@ -1,4 +1,5 @@
 #nullable enable
+using AKidsDream.Abilities;
 using AKidsDream.Utilities;
 using TweenComp.Resources.Blueprint;
 using AKidsDream.Utilities.Errors;
@@ -11,7 +12,7 @@ namespace AKidsDream.Commands;
 
 // CHECK: why does selecvtAbilityCommand exist and Deselect... not
 public class SelectAbilityCommand(
-    Unit caster,
+    IAbilityCaster caster,
     StringName abilityName,
     AbilityContext abilityContext,
     AbilityPayload payload
@@ -21,7 +22,10 @@ public class SelectAbilityCommand(
 
     public Result<GameError> Execute(GameContext context)
     {
-        if (!caster.AbilityComp.Abilities.TryGetValue(abilityName, out var ability))
+        if (abilityContext.AbilityComp is null)
+            return Result<GameError>.Fail(new NodeNotFoundError(nameof(AbilityComponent)));
+
+        if (!abilityContext.AbilityComp.Abilities.TryGetValue(abilityName, out var ability))
             return Result<GameError>.Fail(new AbilityError.AbilityNotFound(caster.CasterId, abilityName));
 
         context.AbilityVisualizer.ShowReachVisualization(
@@ -36,8 +40,8 @@ public class SelectAbilityCommand(
             .Here().Info(
             "Selected ability '{AbilityName}' for unit '{UnitName}' (id: {UnitId})",
             abilityName,
-            caster.UnitTypeName,
-            caster.UnitId
+            caster.CasterName,
+            caster.CasterId
         );
 
         return Result<GameError>.Ok();

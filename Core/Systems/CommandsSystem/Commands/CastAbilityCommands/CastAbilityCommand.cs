@@ -1,5 +1,6 @@
 #nullable enable
 using System.Threading.Tasks;
+using AKidsDream.Abilities;
 using AKidsDream.Utilities;
 using TweenComp.Resources.Blueprint;
 using AKidsDream.Utilities.Errors;
@@ -11,7 +12,7 @@ using Serilog;
 namespace AKidsDream.Commands;
 
 public class CastAbilityBaseCommand(
-    Unit caster,
+    IAbilityCaster caster,
     StringName abilityName,
     AbilityContext abilityContext,
     AbilityPayload payload
@@ -21,15 +22,18 @@ public class CastAbilityBaseCommand(
 
     public async Task<Result<GameError>> ExecuteAsync(GameContext context)
     {
-        var castResult = await caster.AbilityComp.CastAsync(abilityName, abilityContext, payload.AccumulatedTargets);
+        if (abilityContext.AbilityComp is null)
+            return Result<GameError>.Fail(new NodeNotFoundError(nameof(AbilityComponent)));
+        
+        var castResult = await abilityContext.AbilityComp.CastAsync(abilityName, abilityContext, payload.AccumulatedTargets);
 
         if (castResult.IsFailure)
             return castResult.DropValue();
 
         context.AbilityVisualizer.ClearTilemaps();
 
-        Log.ForContext("UnitIdTag", caster.UnitId)
-            .ForContext("UnitNameTag", caster.UnitTypeName)
+        Log.ForContext("UnitIdTag", caster.CasterId)
+            .ForContext("UnitNameTag", caster.CasterName)
             .ForContext("AbilityNameTag", abilityName)
             .Here().Info(
             "Casted ability at {TargetCount} target(s)",

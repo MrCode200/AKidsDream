@@ -8,6 +8,7 @@ using AKidsDream.Managers.SaveSystems;
 using AKidsDream.Utilities;
 using TweenComp.Resources.Blueprint;
 using AKidsDream.Res.Common.Components.TweenComponent.Resources;
+using AKidsDream.Utilities.TypeExtensions;
 using Godot.Collections;
 using Serilog;
 using TweenComp.Source;
@@ -23,6 +24,7 @@ public partial class UnitInfoBar : Control, IBlockable
 		BlockingStrategy.BlockOnEffectApply
 	];
 	[Export] public float ShowDelay = 0.2f;
+	[Export] public int AbilityButtonsCount = 4;
 	
 	[ExportGroup("Dependencies")]
 	[Export] public Label UnitNameLabel = null!;
@@ -34,18 +36,32 @@ public partial class UnitInfoBar : Control, IBlockable
 
 	private readonly ILogger _log = GameLogger.For<UnitInfoBar>();
 	
-	private System.Collections.Generic.Dictionary<StringName, AbilityButton> _abilityButtonsMap = new();
+	private AbilityButton[] _abilityButtons = [];
 	private Unit? _selectedUnit;
 	public bool IsBlocked { get; set; }
 	
 	public override void _Ready()
 	{
 		foreach (Node child in AbilityContainer.GetChildren()) child.QueueFree();
+		InstantiateAbilityButtons();
+		
 		BlockingManager.Instance.Register(this);
 
 		EventBus.Instance.UnitSelected += CreateUnitBar;
 		EventBus.Instance.UnitDeselected += OnUnitDeselected;
 		EventBus.Instance.UnitChanged += UpdateUnitBar;
+	}
+
+	private void InstantiateAbilityButtons()
+	{
+		_abilityButtons = new AbilityButton[AbilityButtonsCount];
+		
+		for (int i = 0; i < AbilityButtonsCount; i++)
+		{
+			var abilityButton = AbilityBtnScene.Instantiate<AbilityButton>();
+			AbilityContainer.AddChild(abilityButton);
+			_abilityButtons[i] = abilityButton;
+		}
 	}
 
 	public override void _ExitTree()
@@ -73,53 +89,40 @@ public partial class UnitInfoBar : Control, IBlockable
 		
 		Visible = true;
 		SpawnTweenComponent.PlayTween(TweenAnimationIdentifiers.FadeInAndBounce);
-		// _abilityButtonsMap.Clear();
-
-		// foreach (Node child in AbilityContainer.GetChildren()) child.QueueFree();
 		
 		UpdateUnitBar(_selectedUnit, unit);
 	}
 	
 	private void UpdateUnitBar(Unit? _, Unit newUnit)
 	{  
-		// TODO: create once 4 buttons, then change if they visible or not, don't destory create each time
-		// TODO: call btn spawn animation then just on show
 		_selectedUnit = newUnit;
-		PoolBar.SetPool(newUnit);
 
 		UnitNameLabel.Text = newUnit.UnitTypeName;
 		UnitHealthLabel.Text = newUnit.UnitStats.Health.ToString();
 
 		// Update ability buttons using ZipLongest to handle additions/removals/updates
-		var newAbilities = newUnit.AbilityComp.Abilities.Values.ToList();
+		var abilityComp = newUnit.GetNodeByType<AbilityComponent>();
+		var newAbilities = abilityComp is null ? [] : abilityComp.Abilities.Values.ToList();
 		
-		foreach (var (abilityButton, newAbility) in Utils.ZipLongest(_abilityButtonsMap.Values.ToList(), newAbilities))
+		if (abilityComp is not null)
+			PoolBar.SetPool(abilityComp);
+		
+		foreach (var (abilityButton, newAbility) in Utils.ZipLongest(_abilityButtons, newAbilities))
 		{
-			if (abilityButton is null && newAbility is not null)
+			if (abilityButton is null)
 			{
-				// Create new ability button
-				var newAbilityBtn = AbilityBtnScene.Instantiate<AbilityButton>();
-				newAbilityBtn.DisplayAbility(newUnit, newAbility);
-				newAbilityBtn.Disabled = true;
-				_abilityButtonsMap.Add(newAbility.Name, newAbilityBtn);
-				AbilityContainer.AddChild(newAbilityBtn);
+				_log.Here().Warn("More Abilities than buttons available for {UnitIdTag}", newUnit.UnitId);
+				continue;
 			}
-			else if (abilityButton is not null && newAbility is null)
+			
+			if (newAbility is not null)
 			{
-				// Remove button
-				_abilityButtonsMap.Remove(abilityButton.Ability.Name);
-				abilityButton.QueueFree();
+				abilityButton.DisplayAbility(abilityComp, newAbility);
+				abilityButton.Visible = true;
 			}
-			else if (abilityButton is not null && newAbility is not null)
-			{
-				// Update existing button and remap if name changed
-				if (abilityButton.Ability.Name != newAbility.Name)
-				{
-					_abilityButtonsMap.Remove(abilityButton.Ability.Name);
-					_abilityButtonsMap.Add(newAbility.Name, abilityButton);
-				}
-				abilityButton.DisplayAbility(newUnit, newAbility);
-			}
+			else
+				abilityButton.Visible = false;
+			
 		}
 
 		_UpdateButtonStates();
@@ -129,7 +132,7 @@ public partial class UnitInfoBar : Control, IBlockable
 
 	private void _UpdateButtonStates(bool enableBtns = true)
 	{
-		foreach (var btn in _abilityButtonsMap.Values)
+		foreach (var btn in _abilityButtons)
 		{
 			if (enableBtns && !IsBlocked && _selectedUnit != null)
 			{
