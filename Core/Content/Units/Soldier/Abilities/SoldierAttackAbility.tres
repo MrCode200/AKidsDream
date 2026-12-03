@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dhvd240usb7uu" path="res://Entities/Units/Abilities/EffectTriggers/AnimatedSprite2DTrigger.cs" id="2_mjj6s"]
 [ext_resource type="Script" uid="uid://jao32lju3uac" path="res://Entities/Units/Abilities/EffectActions/PlayAudioAction.cs" id="3_sua4p"]
 [ext_resource type="Texture2D" uid="uid://drcdhjji3p528" path="res://Entities/Units/Abilities/Assets/AbilityIcons/Icon_05.png" id="3_tblf1"]
+[ext_resource type="Script" uid="uid://dtbmdrjahegx5" path="res://Entities/Units/Abilities/EffectActions/FlipSpriteAction.cs" id="4_4no3g"]
 [ext_resource type="Script" uid="uid://thbe6n87osxo" path="res://Entities/Units/Abilities/Patterns/AdjacentPattern.cs" id="4_f1dca"]
 [ext_resource type="Script" uid="uid://bbj2wmdqpo8ay" path="res://Entities/Units/Abilities/EffectActions/PlaySpriteAnimationAction.cs" id="4_sua4p"]
 [ext_resource type="Script" uid="uid://bc2xq8b7msrkv" path="res://Entities/Units/Abilities/Ability.cs" id="5_qeuyp"]
@@ -28,6 +29,11 @@ PlaySound2D = true
 ThrowIfCannotPlaySound2D = true
 metadata/_custom_type_script = "uid://jao32lju3uac"
 
+[sub_resource type="Resource" id="Resource_ebvun"]
+script = ExtResource("4_4no3g")
+SpritePath = NodePath("AnimatedSprite2D")
+metadata/_custom_type_script = "uid://dtbmdrjahegx5"
+
 [sub_resource type="Resource" id="Resource_mjj6s"]
 resource_local_to_scene = true
 script = ExtResource("4_sua4p")
@@ -41,7 +47,7 @@ resource_local_to_scene = true
 script = ExtResource("2_63ouf")
 EffectPattern = SubResource("Resource_h4qxv")
 EffectAtlasCoords = 4
-PreTriggerActions = [SubResource("Resource_mjj6s")]
+PreTriggerActions = [SubResource("Resource_ebvun"), SubResource("Resource_mjj6s")]
 PreEffectActions = [SubResource("Resource_uewhv")]
 EffectTrigger = SubResource("Resource_drq1c")
 metadata/_custom_type_script = "uid://ccpad80gncajp"

@@ -1,4 +1,5 @@
 ﻿using System;
+using AKidsDream.Abilities.Effects;
 using Godot;
 using TweenComp.Resources.Blueprint;
 
@@ -11,8 +12,8 @@ public partial class PlaySpriteAnimationAction : EffectAction
     [Export] public NodePath AnimationComponentPath;
     [Export] public StringName AnimationName;
     [Export] public bool ReplayIfAlreadyPlaying;
-    
-    public override void ExecuteAsync(AbilityContext ctx, AbilityPayload payload)
+
+    protected override void ApplyAction(AbilityContext ctx, AbilityPayload payload, Effect effect)
     {
         var animComp = ctx.CasterNode.GetNode<AnimationComponent>(AnimationComponentPath);
         if (animComp == null)

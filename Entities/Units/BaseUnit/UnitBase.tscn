@@ -132,8 +132,9 @@ HealthC = NodePath("../HealthComponent")
 [node name="AbilityComponent" parent="." unique_id=509071314 node_paths=PackedStringArray("Unit") instance=ExtResource("13_mlqjw")]
 Unit = NodePath("..")
 
-[node name="MoveComponent" parent="." unique_id=22305473 node_paths=PackedStringArray("Unit") instance=ExtResource("7_cqabt")]
+[node name="MoveComponent" parent="." unique_id=22305473 node_paths=PackedStringArray("Unit", "AnimatedSprite2D") instance=ExtResource("7_cqabt")]
 Unit = NodePath("..")
+AnimatedSprite2D = NodePath("../AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=452479933]
 material = SubResource("ShaderMaterial_oeoug")

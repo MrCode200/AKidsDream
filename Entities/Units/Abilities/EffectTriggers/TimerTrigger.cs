@@ -1,6 +1,9 @@
-﻿using System.Threading.Tasks;
+﻿using System.Threading;
+using System.Threading.Tasks;
+using AKidsDream.Utilities.TypeExtensions;
 using Godot;
 using TweenComp.Resources.Blueprint;
+using Timer = Godot.Timer;
 
 namespace AKidsDream.Abilities.Triggers;
 
@@ -10,10 +13,25 @@ public partial class TimerTrigger : EffectTrigger
 {
     [Export(PropertyHint.Range, "0,1000,0.1,or_greater")] public float TriggerAfterSeconds;
     
-    public override async Task AwaitTrigger(AbilityContext ctx)
+    public override async Task AwaitTrigger(AbilityContext ctx, CancellationToken cancellationToken)
     {
         var timer = ctx.GameContext.GameManager
             .GetTree().CreateTimer(TriggerAfterSeconds);
-        await ToSignal(timer, Timer.SignalName.Timeout);
+        
+        // Delays return to other awaits 1 Frame delayed, thus allows cleanup (here timer.Free).
+        var tcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        
+        void OnTimeout() => tcs.TrySetResult(true);
+        timer.Timeout += OnTimeout;
+
+        try
+        {
+            await tcs.Task.WaitAsync(cancellationToken);
+        }
+        finally
+        {
+            timer.Timeout -= OnTimeout;
+            timer.Free();
+        }
     }
 }

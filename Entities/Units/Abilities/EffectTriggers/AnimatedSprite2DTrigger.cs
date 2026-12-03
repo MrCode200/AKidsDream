@@ -1,5 +1,6 @@
 ﻿#nullable enable
 using System;
+using System.Threading;
 using System.Threading.Tasks;
 using Godot;
 using TweenComp.Resources.Blueprint;
@@ -24,7 +25,7 @@ public partial class AnimatedSprite2DTrigger : EffectTrigger
     
     private AnimationComponent? _animComp;
     
-    public override async Task AwaitTrigger(AbilityContext ctx)
+    public override async Task AwaitTrigger(AbilityContext ctx, CancellationToken cancellationToken)
     {
         _animComp ??= ctx.CasterNode.GetNode<AnimationComponent>(AnimationComponentPath);
         if (_animComp == null)
@@ -35,19 +36,19 @@ public partial class AnimatedSprite2DTrigger : EffectTrigger
             case AnimationTimingMode.CastOnFrame:
                 if (_animComp.HasReachedFrame(TriggerValue))
                     break;
-                await _animComp.WaitForTargetFrame(TriggerValue);
+                await _animComp.WaitForTargetFrame(TriggerValue).WaitAsync(cancellationToken);
                 break;
             
             case AnimationTimingMode.CastAfterLoops:
-                await _animComp.WaitForLoopCount(TriggerValue);
+                await _animComp.WaitForLoopCount(TriggerValue).WaitAsync(cancellationToken);
                 break;
             
             case AnimationTimingMode.CastAfterFrames:
-                await _animComp.WaitForFrames(TriggerValue);
+                await _animComp.WaitForFrames(TriggerValue).WaitAsync(cancellationToken);
                 break;
             
             case AnimationTimingMode.CastOnLoop:
-                await _animComp.WaitForTargetLoop(TriggerValue);
+                await _animComp.WaitForTargetLoop(TriggerValue).WaitAsync(cancellationToken);
                 break;
             
             default:

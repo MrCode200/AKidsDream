@@ -137,6 +137,10 @@ public abstract partial class Effect : Resource
     {
         cancellationToken.ThrowIfCancellationRequested();
         
+        // Payload Prep
+        UpdatePayload(ctx, payload);
+        var affectedTiles = GetAffectedTiles(ctx, payload);
+        payload.AffectedTiles = affectedTiles;
         
         // Post-Process Action Executions
         Log.Here().Verbose("Executing PreTriggerActions {EffectName} for Ability {AbilityName}", ResourceName, ctx.Ability.Name);
@@ -152,10 +156,8 @@ public abstract partial class Effect : Resource
             try
             {
                 Log.Here().Verbose("Awaiting Trigger {EffectName} for Ability {AbilityName}", ResourceName, ctx.Ability.Name);
-                var waitTask = EffectTrigger.AwaitTrigger(ctx);
-                UpdatePayload(ctx, payload);
-                await waitTask;
-
+                
+                await EffectTrigger.AwaitTrigger(ctx, cancellationToken);
                 cancellationToken.ThrowIfCancellationRequested();
             }
             finally
@@ -163,13 +165,6 @@ public abstract partial class Effect : Resource
                 EventBus.Instance.EmitSignal(EventBus.SignalName.EffectTriggerEnd, ctx.CasterNode, ctx.Ability, this);
             }
         }
-        else
-        {
-            UpdatePayload(ctx, payload);
-        }
-
-        // Effect Application
-        var affectedTiles = GetAffectedTiles(ctx, payload);
         
         // Pre-Apply Action Executions
         Log.Here().Verbose("Executing PreEffectActions {EffectName} for Ability {AbilityName}", ResourceName, ctx.Ability.Name);
@@ -195,7 +190,7 @@ public abstract partial class Effect : Resource
         }
     }
 
-    private static void ExecuteActions(
+    private void ExecuteActions(
         EffectAction[] actions, 
         AbilityContext ctx,
         AbilityPayload payload,
@@ -206,7 +201,7 @@ public abstract partial class Effect : Resource
             cancellationToken.ThrowIfCancellationRequested();
             try
             {
-                action.ExecuteAsync(ctx, payload);
+                action.Execute(ctx, payload, this);
             }
             catch (Exception e)
             {

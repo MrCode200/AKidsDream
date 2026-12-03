@@ -1,4 +1,5 @@
 ﻿using System;
+using AKidsDream.Abilities.Effects;
 using AKidsDream.Core.Managers.Audio;
 using Godot;
 using Serilog;
@@ -14,7 +15,7 @@ public partial class PlayAudioAction : EffectAction
     [Export] public bool PlaySound2D = false;
     [Export] public bool ThrowIfCannotPlaySound2D = false;
 
-    public override void ExecuteAsync(AbilityContext ctx, AbilityPayload payload)
+    protected override void ApplyAction(AbilityContext ctx, AbilityPayload payload, Effect effect)
     {
         if (AudioType == SoundEffectType.UnassignedSound) return;
         

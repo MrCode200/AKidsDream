@@ -46,6 +46,7 @@ public partial class AbilityPayload : Resource
     /// </summary>
     public List<Vector2I> AccumulatedTargets = [];
     public List<Vector2I> ProcessingTiles = [];
+    public Vector2I[] AffectedTiles = [];
     // public Vector2I[] AdditionalReachTiles = [];
     public required AbilityState State = new();
     public Vector2I? CurrentOrigin { get; set; }
