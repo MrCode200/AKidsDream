@@ -2,7 +2,7 @@
 using System.Threading.Tasks;
 using AKidsDream.Utilities.TypeExtensions;
 using Godot;
-using TweenComp.Resources.Blueprint;
+using Addons.TweenComp.Resources.Blueprint;
 using Timer = Godot.Timer;
 
 namespace AKidsDream.Abilities.Triggers;

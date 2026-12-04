@@ -15,12 +15,12 @@ public partial class KingSlayerGameMode : Node, IGameMode
 {
     private PlayerTeamRegistry _playerTeamRegistry;
     private int _remainingPlayers;
-    
+
     public override void _Ready()
     {
         EventBus.Instance.UnitKilled += OnUnitKilled;
     }
-    
+
     public override void _ExitTree()
     {
         EventBus.Instance.UnitKilled -= OnUnitKilled;
@@ -30,10 +30,14 @@ public partial class KingSlayerGameMode : Node, IGameMode
     {
         _playerTeamRegistry = ctx.PlayerTeamRegistry;
         _remainingPlayers = _playerTeamRegistry.PlayerCount;
-        
-        SetupPlayers(ctx.Board.State);
     }
-    
+
+    public void OnNewGame(GameContext ctx)
+    {
+        SetupPlayers(ctx.Board.State);
+        SpawnKings(ctx.Board, ctx.EntityLayer);
+    }
+
     private void SetupPlayers(BoardState boardState)
     {
         var i = 0;
@@ -41,11 +45,11 @@ public partial class KingSlayerGameMode : Node, IGameMode
         {
             var spawnPattern = new RectPattern();
             spawnPattern.FromCenter = true;
-            
+
             switch (i)
             {
                 case 0:
-                    player.OwnedOriginTile = new Vector2I((boardState.Width - 1 ) / 2, boardState.Height - 1);
+                    player.OwnedOriginTile = new Vector2I((boardState.Width - 1) / 2, boardState.Height - 1);
                     spawnPattern.Size = new Vector2I(boardState.Width, 2);
                     break;
                 case 1:
@@ -63,22 +67,35 @@ public partial class KingSlayerGameMode : Node, IGameMode
                 default:
                     throw new NotSupportedException("Player's count above 4 is not Support for this game Mode");
             }
-            
+
             player.OwnedAreaPatter = spawnPattern;
             i++;
         }
     }
-    
+
+    private void SpawnKings(Board board, Node entityLayer)
+    {
+        foreach (var player in _playerTeamRegistry.GetAllPlayers())
+        {
+            var newKing = Units.KingScene.Instantiate<Unit>();
+            newKing.Init(
+                player,
+                player.OwnedOriginTile,
+                board
+            );
+            entityLayer.AddChild(newKing);
+        }
+    }
     // ----------------------------------------------- SIGNAL HANDLERS -----------------------------------------------
 
     private void OnUnitKilled(Unit unit)
     {
         if (unit.UnitTypeName != nameof(UnitTypeName.King))
             return;
-        
+
         _playerTeamRegistry.GetPlayer(unit.OwnerId).Defeated = true;
         _remainingPlayers--;
- 
+
         // run check at the end so that when damaging unit, it can still draw, on after all abilities have ended
         if (_remainingPlayers == 1)
         {

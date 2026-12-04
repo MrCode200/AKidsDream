@@ -2,7 +2,7 @@ using AKidsDream.Abilities.Effects;
 using AKidsDream.Utilities.Logging;
 using Godot;
 using Serilog;
-using TweenComp.Resources.Blueprint;
+using Addons.TweenComp.Resources.Blueprint;
 
 namespace AKidsDream.Abilities.EffectActions;
 

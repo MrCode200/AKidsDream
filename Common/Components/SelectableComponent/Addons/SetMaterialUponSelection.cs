@@ -1,4 +1,4 @@
-using TweenComp.Resources.Blueprint;
+using Addons.TweenComp.Resources.Blueprint;
 using Godot;
 
 namespace AKidsDream.Shaders;

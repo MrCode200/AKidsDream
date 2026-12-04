@@ -7,7 +7,7 @@ using AKidsDream.Managers.SaveSystems;
 using AKidsDream.StateMachines;
 using AKidsDream.Utilities;
 using AKidsDream.Utilities.TypeExtensions;
-using TweenComp.Resources.Blueprint;
+using Addons.TweenComp.Resources.Blueprint;
 using Godot;
 using Serilog;
 

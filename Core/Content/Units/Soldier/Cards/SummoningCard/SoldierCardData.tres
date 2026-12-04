@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AbilityCardData" format=3 uid="uid://bx1sbsbwx45mq"]
+
+[ext_resource type="Resource" uid="uid://bsayqwuesdgqq" path="res://Core/Content/Units/Soldier/SummonCard/SummonCardData.tres" id="1_hjiqp"]
+[ext_resource type="Script" uid="uid://cwvfcr5urb3ha" path="res://Entities/Cards/AbilityCardData.cs" id="7_qie04"]
+
+[resource]
+script = ExtResource("7_qie04")
+OverrideDisplayName = "Summon Soldier"
+Ability = ExtResource("1_hjiqp")
+metadata/_custom_type_script = "uid://cwvfcr5urb3ha"

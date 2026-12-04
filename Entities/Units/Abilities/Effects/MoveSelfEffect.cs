@@ -1,7 +1,7 @@
 #nullable enable
 using System;
 using AKidsDream.Utilities;
-using TweenComp.Resources.Blueprint;
+using Addons.TweenComp.Resources.Blueprint;
 using AKidsDream.Utilities.Errors;
 using AKidsDream.Utilities.Logging;
 using AKidsDream.Utilities.Results;

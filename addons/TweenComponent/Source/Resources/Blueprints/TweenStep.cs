@@ -2,7 +2,7 @@
 using Godot;
 using Godot.Collections;
 
-namespace TweenComp.Resources.Blueprint;
+namespace Addons.TweenComp.Resources.Blueprint;
 
 public enum TreeOrderAction
 {

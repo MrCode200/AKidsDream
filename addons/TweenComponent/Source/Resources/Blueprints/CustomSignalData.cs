@@ -1,7 +1,7 @@
 ﻿#nullable enable
 using Godot;
 
-namespace TweenComp.Resources.Blueprint;
+namespace Addons.TweenComp.Resources.Blueprint;
 
 [GlobalClass]
 public partial class CustomSignalData : Resource

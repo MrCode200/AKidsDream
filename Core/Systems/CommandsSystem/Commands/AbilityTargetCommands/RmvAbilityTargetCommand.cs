@@ -1,7 +1,7 @@
 #nullable enable
 using System.Collections.Generic;
 using System.Linq;
-using TweenComp.Resources.Blueprint;
+using Addons.TweenComp.Resources.Blueprint;
 using AKidsDream.Utilities.Errors;
 using AKidsDream.Utilities.Results;
 using AKidsDream.Managers.SaveSystems;

@@ -1,7 +1,7 @@
 using AKidsDream.Abilities;
 using AKidsDream.Abilities.Effects;
 using AKidsDream.Utilities;
-using TweenComp.Resources.Blueprint;
+using Addons.TweenComp.Resources.Blueprint;
 using AKidsDream.Core.Teams;
 using AKidsDream.Entities.Cards;
 using Godot;

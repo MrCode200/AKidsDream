@@ -38,7 +38,7 @@ project/assembly_name="AKidsDream"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/TweenComponent/plugin.cfg", "res://addons/console/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg")
+enabled=PackedStringArray("res://addons/TemplateCreator/plugin.cfg", "res://addons/TweenComponent/plugin.cfg", "res://addons/console/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg")
 
 [input]
 

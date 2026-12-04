@@ -1,7 +1,9 @@
 ﻿#if TOOLS
 using Godot;
 using System;
-using TweenComp.Source;
+using Addons.TweenComp.Source;
+
+namespace Addons.TweenComp;
 
 [Tool]
 public partial class TweenComponentPlugin : EditorPlugin

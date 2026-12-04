@@ -39,11 +39,9 @@ public static class Global
 	public enum Groups
 	{
 		Board,
-		Units,
-		EnemyUnits,
-		PlayerUnits
+		Units
 	}
-
+	
 	public enum CollisionMasks
 	{
 		[FieldValue<uint>(1)] // Mask 2 ^0 = 1

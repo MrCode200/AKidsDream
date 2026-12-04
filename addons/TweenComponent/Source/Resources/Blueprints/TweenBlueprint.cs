@@ -1,11 +1,11 @@
 ﻿#nullable enable
 using System;
 using System.Linq;
+using Addons.TweenComp.Resources.Overrides;
 using Godot;
 using Godot.Collections;
-using TweenComp.Resources.Overrides;
 
-namespace TweenComp.Resources.Blueprint;
+namespace Addons.TweenComp.Resources.Blueprint;
 
 public enum TweenTrigger
 {

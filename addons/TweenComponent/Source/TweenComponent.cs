@@ -3,12 +3,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
-using TweenComp.Resources.Blueprint;
+using Addons.TweenComp.Resources.Blueprint;
+using Addons.TweenComp.Resources.Overrides;
 using Godot;
 using Godot.Collections;
-using TweenComp.Resources.Overrides;
 
-namespace TweenComp.Source;
+namespace Addons.TweenComp.Source;
 // CHECK: should Tween return Result Type upon failure why ... upon success the tween
 // ANSWER: no need,as long as i dont need it , don't implement
 [GlobalClass]

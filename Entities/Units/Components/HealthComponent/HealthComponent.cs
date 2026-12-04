@@ -7,7 +7,7 @@ using AKidsDream.Utilities.VFX;
 using Serilog;
 using Timer = Godot.Timer;
 
-namespace TweenComp.Resources.Blueprint;
+namespace Addons.TweenComp.Resources.Blueprint;
 
 /// <summary>
 /// Manages health-related functionality for a game entity.

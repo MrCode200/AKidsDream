@@ -2,6 +2,7 @@
 using System;
 using Godot;
 
+// TODO: make this file creation happen elsewhere
 namespace AKidsDream.Res.Common.Components.TweenComponent.Resources;
 public static class TweenAnimationIdentifiers
 {

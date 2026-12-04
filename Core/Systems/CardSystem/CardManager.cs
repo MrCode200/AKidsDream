@@ -2,7 +2,7 @@
 using System;
 using AKidsDream.Commands;
 using AKidsDream.Utilities;
-using TweenComp.Resources.Blueprint;
+using Addons.TweenComp.Resources.Blueprint;
 using AKidsDream.Utilities.Logging;
 using AKidsDream.Entities.Cards;
 using AKidsDream.GameBoard;

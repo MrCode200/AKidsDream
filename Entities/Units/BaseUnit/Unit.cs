@@ -1,6 +1,6 @@
 #nullable enable
 using AKidsDream.Abilities;
-using TweenComp.Resources.Blueprint;
+using Addons.TweenComp.Resources.Blueprint;
 using AKidsDream.Util.Identifiers;
 using AKidsDream.Core.Teams;
 using AKidsDream.GameBoard;

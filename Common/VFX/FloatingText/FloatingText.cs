@@ -1,9 +1,9 @@
 using Godot;
 using System;
 using System.Threading.Tasks;
-using TweenComp.Resources.Blueprint;
+using Addons.TweenComp.Resources.Blueprint;
 using AKidsDream.Res.Common.Components.TweenComponent.Resources;
-using TweenComp.Source;
+using Addons.TweenComp.Source;
 
 namespace AKidsDream.Utilities.VFX;
 

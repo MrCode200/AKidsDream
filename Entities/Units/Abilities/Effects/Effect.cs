@@ -11,7 +11,7 @@ using AKidsDream.Utilities.Logging;
 using AKidsDream.Utilities.Results;
 using AKidsDream.Managers.SaveSystems;
 using Godot;
-using TweenComp.Resources.Blueprint;
+using Addons.TweenComp.Resources.Blueprint;
 using AKidsDream.Core.Managers.Audio;
 using Godot.Collections;
 using Serilog;

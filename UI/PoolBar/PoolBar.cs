@@ -4,7 +4,7 @@ using System;
 using AKidsDream.Abilities;
 using AKidsDream.Managers.SaveSystems;
 using AKidsDream.Utilities;
-using TweenComp.Resources.Blueprint;
+using Addons.TweenComp.Resources.Blueprint;
 
 public partial class PoolBar : Control
 {

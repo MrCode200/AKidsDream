@@ -10,6 +10,7 @@ namespace AKidsDream.Core.Managers.GameModeManager;
 public interface IGameMode
 {
     public void Init(GameContext ctx);
+    public void OnNewGame(GameContext ctx);
 }
 
 public partial class GameModeLoader : Node

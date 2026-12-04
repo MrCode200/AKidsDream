@@ -1,5 +1,5 @@
 ﻿using System.Collections.Generic;
-using TweenComp.Resources.Blueprint;
+using Addons.TweenComp.Resources.Blueprint;
 using Godot;
 
 namespace AKidsDream.Commands;

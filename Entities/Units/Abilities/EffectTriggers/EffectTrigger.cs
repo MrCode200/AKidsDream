@@ -3,7 +3,7 @@ using System.Threading.Tasks;
 using AKidsDream.Abilities.Effects;
 using AKidsDream.Commands;
 using Godot;
-using TweenComp.Resources.Blueprint;
+using Addons.TweenComp.Resources.Blueprint;
 
 namespace AKidsDream.Abilities.Triggers;
 

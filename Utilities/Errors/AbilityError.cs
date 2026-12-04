@@ -1,7 +1,7 @@
 ﻿using AKidsDream.Abilities.Effects;
 using AKidsDream.Util.Identifiers;
 using Godot;
-using TweenComp.Resources.Blueprint;
+using Addons.TweenComp.Resources.Blueprint;
 
 namespace AKidsDream.Utilities.Errors;
 

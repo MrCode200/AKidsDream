@@ -1,9 +1,9 @@
 ﻿#nullable enable
 using System.Collections.Generic;
+using Addons.TweenComp.Resources.Blueprint;
 using Godot;
-using TweenComp.Resources.Blueprint;
 
-namespace TweenComp.Resources.Overrides;
+namespace Addons.TweenComp.Resources.Overrides;
 
 // CHECK: be 'readonly record struct' OR 'readonly struct' OR 'readonly record'
 public readonly record struct TweenStepOverride(

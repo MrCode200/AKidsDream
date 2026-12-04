@@ -1,10 +1,10 @@
- using TweenComp.Resources.Blueprint;
+ using Addons.TweenComp.Resources.Blueprint;
 using AKidsDream.Utilities.VFX;
 using AKidsDream.Core.Teams;
 using Godot;
 using AKidsDream.Managers.SaveSystems;
 using AKidsDream.Res.Common.Components.TweenComponent.Resources;
-using TweenComp.Source;
+using Addons.TweenComp.Source;
 
 namespace AKidsDream.UI.RoundCounter;
 

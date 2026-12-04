@@ -7,7 +7,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using AKidsDream.Abilities.CostModifiers;
 using AKidsDream.Abilities.Effects;
-using TweenComp.Resources.Blueprint;
+using Addons.TweenComp.Resources.Blueprint;
 using AKidsDream.Utilities.Errors;
 using AKidsDream.Utilities.Logging;
 using AKidsDream.Utilities.Results;

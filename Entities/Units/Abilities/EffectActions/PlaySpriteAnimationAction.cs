@@ -1,7 +1,7 @@
 ﻿using System;
 using AKidsDream.Abilities.Effects;
 using Godot;
-using TweenComp.Resources.Blueprint;
+using Addons.TweenComp.Resources.Blueprint;
 
 namespace AKidsDream.Abilities.EffectActions;
 

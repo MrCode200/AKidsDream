@@ -1,8 +1,8 @@
 using Godot;
 using System;
-using TweenComp.Resources.Blueprint;
+using Addons.TweenComp.Resources.Blueprint;
 
-namespace TweenComp.Resources.Blueprint;
+namespace Addons.TweenComp.Resources.Blueprint;
 
 [GlobalClass]
 public partial class HealthBarComponent : Node

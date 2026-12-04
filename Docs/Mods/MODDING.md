@@ -1,4 +1,4 @@
-﻿# Modding Guide for A Kid's Dream
+# Modding Guide for A Kid's Dream
 
 ## 1. Overview & Architecture
 
@@ -15,7 +15,7 @@
 
 ## 2. Creating a Mod
 
-Create a directory under `Mods/<YourModId>/` containing a `manifest.json`.
+Create a directory under `user://Mods/<YourModId>/` containing a `manifest.json`.
 
 ### Example `manifest.json`
 ```json
@@ -26,10 +26,53 @@ Create a directory under `Mods/<YourModId>/` containing a `manifest.json`.
   "version": "1.0.0",
   "apiVersion": 1,
   "dependencies": ["core"],
-  "entryPoint": "ChaosModEntry.cs",
+  "entryPoint": "ChaosModEntry.dll",
   "description": "Adds new units, cards, and custom console commands."
 }
 ```
+
+### Project File Configuration
+
+Create a `.csproj` file in your mod directory to configure compilation. The project must reference the main game assembly and GodotSharp.
+
+```xml
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <LangVersion>14.0</LangVersion>
+        <!-- Disables automatic inclusion of all .cs files; requires explicit <Compile Include="..." /> entries -->
+        <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+        <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    </PropertyGroup>
+    
+    <ItemGroup>
+        <!-- Reference the already-built AKidsDream.dll -->
+        <Reference Include="AKidsDream">
+            <HintPath>..\..\.godot\mono\temp\bin\Debug\AKidsDream.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <!-- Reference GodotSharp -->
+        <Reference Include="GodotSharp">
+            <HintPath>..\..\.godot\mono\temp\bin\Debug\GodotSharp.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+    </ItemGroup>
+    
+    <ItemGroup>
+        <!-- Include your mod's C# files -->
+        <Compile Include="*.cs" />
+        <Compile Include="src\**\*.cs" />
+        <!-- ... -->
+    </ItemGroup>
+    
+    <ItemGroup>
+        <Folder Include="Units\" />
+        <!-- ... -->
+    </ItemGroup>
+</Project>
+```
+
+**Note:** Adjust the `HintPath` values to point to your actual AKidsDream project's `.godot/mono/temp/bin/Debug/` directory. The paths shown assume the mod is located in `user://Mods/<YourModId>/`.
 
 ### Implementing `IMod`
 Create an entry point class implementing `IMod`:

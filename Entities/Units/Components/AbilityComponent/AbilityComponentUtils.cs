@@ -10,7 +10,7 @@ using AKidsDream.GameBoard;
 using AKidsDream.Utilities;
 using Godot;
 
-namespace TweenComp.Resources.Blueprint;
+namespace Addons.TweenComp.Resources.Blueprint;
 
 public sealed record CastOutcome(
     IAbilityCaster Caster,

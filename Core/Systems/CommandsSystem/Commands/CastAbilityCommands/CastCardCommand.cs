@@ -1,6 +1,6 @@
 using System.Threading.Tasks;
 using AKidsDream.Commands;
-using TweenComp.Resources.Blueprint;
+using Addons.TweenComp.Resources.Blueprint;
 using AKidsDream.Utilities.Errors;
 using AKidsDream.Utilities.Logging;
 using AKidsDream.Utilities.Results;

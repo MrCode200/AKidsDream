@@ -6,12 +6,12 @@ using AKidsDream.Utilities.Logging;
 using AKidsDream.Core.Managers;
 using AKidsDream.Managers.SaveSystems;
 using AKidsDream.Utilities;
-using TweenComp.Resources.Blueprint;
+using Addons.TweenComp.Resources.Blueprint;
 using AKidsDream.Res.Common.Components.TweenComponent.Resources;
 using AKidsDream.Utilities.TypeExtensions;
 using Godot.Collections;
 using Serilog;
-using TweenComp.Source;
+using Addons.TweenComp.Source;
 
 namespace AKidsDream.UnitInfoBar.UI;
 

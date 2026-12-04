@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bdwxmcn5uc27t"]
+
+[ext_resource type="Script" uid="uid://qxn7xjpl47it" path="res://addons/TemplateCreator/Source/Windows/CreateTemplateWindow.cs" id="1_8o61f"]
+
+[node name="CreateTemplateWindow" type="Window" unique_id=889243016]
+oversampling_override = 1.0
+title = "Create New Template"
+initial_position = 4
+size = Vector2i(400, 300)
+script = ExtResource("1_8o61f")

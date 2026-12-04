@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="Ability" format=3 uid="uid://bsayqwuesdgqq"]
+
+[ext_resource type="Script" uid="uid://dqpieu0uvgg8d" path="res://Entities/Units/Abilities/Patterns/OneTilePattern.cs" id="1_63na2"]
+[ext_resource type="PackedScene" uid="uid://ce8br630nspxi" path="res://Core/Content/Units/Soldier/Soldier.tscn" id="2_mkr1c"]
+[ext_resource type="Resource" uid="uid://cejcwp3udo64y" path="res://Core/Content/Units/Soldier/SoldierStats.tres" id="3_0y36g"]
+[ext_resource type="Script" uid="uid://c5p6dks07705g" path="res://Entities/Units/Abilities/Effects/SummonUnitEffect.cs" id="4_a4i7k"]
+[ext_resource type="Texture2D" uid="uid://caiwykggikuff" path="res://Core/Content/Units/Soldier/Assets/RedSoldier/Warrior_Attack1.png" id="5_wm5rq"]
+[ext_resource type="Script" uid="uid://bc2xq8b7msrkv" path="res://Entities/Units/Abilities/Ability.cs" id="6_wcd40"]
+
+[sub_resource type="Resource" id="Resource_l4a23"]
+script = ExtResource("1_63na2")
+metadata/_custom_type_script = "uid://dqpieu0uvgg8d"
+
+[sub_resource type="Resource" id="Resource_078hk"]
+script = ExtResource("4_a4i7k")
+SummonedUnit = ExtResource("2_mkr1c")
+SummonedUnitStats = ExtResource("3_0y36g")
+EffectPattern = SubResource("Resource_l4a23")
+EffectAtlasCoords = 2
+metadata/_custom_type_script = "uid://c5p6dks07705g"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ruhs7"]
+atlas = ExtResource("5_wm5rq")
+region = Rect2(426, 50, 122, 105)
+
+[resource]
+script = ExtResource("6_wcd40")
+Icon = SubResource("AtlasTexture_ruhs7")
+Name = &"SummonSoldier"
+Description = &"Summons a Soldier"
+ReachAtlasCoords = 3
+Effects = [SubResource("Resource_078hk")]
+PoolName = &""
+metadata/_custom_type_script = "uid://bc2xq8b7msrkv"

@@ -3,7 +3,7 @@ using AKidsDream.Abilities.Effects;
 using AKidsDream.Core.Managers.Audio;
 using Godot;
 using Serilog;
-using TweenComp.Resources.Blueprint;
+using Addons.TweenComp.Resources.Blueprint;
 
 namespace AKidsDream.Abilities.EffectActions;
 

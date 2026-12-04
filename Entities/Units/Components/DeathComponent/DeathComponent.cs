@@ -4,7 +4,7 @@ using AKidsDream.Managers.SaveSystems;
 using AKidsDream.Utilities.Logging;
 using Serilog;
 
-namespace TweenComp.Resources.Blueprint;
+namespace Addons.TweenComp.Resources.Blueprint;
 
 [GlobalClass]
 [Icon("res://Entities/Units/Components/DeathComponent/Skull.png")]
