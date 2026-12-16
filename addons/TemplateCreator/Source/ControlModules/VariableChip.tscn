@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bljt5isnx6o0q"]
+
+[ext_resource type="Script" uid="uid://csvogip1ay8fu" path="res://addons/TemplateCreator/Source/ControlModules/VariableChip.cs" id="1_bpu17"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chip"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+bg_color = Color(1, 0.72, 0.25, 0.12)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.72, 0.25, 0.55)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 5
+
+[node name="VariableChip" type="PanelContainer" unique_id=1808499193 node_paths=PackedStringArray("NameLabel")]
+theme_override_styles/panel = SubResource("StyleBoxFlat_chip")
+script = ExtResource("1_bpu17")
+NameLabel = NodePath("Row/NameLabel")
+
+[node name="Row" type="HBoxContainer" parent="." unique_id=955970995]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="OpenBrace" type="Label" parent="Row" unique_id=134608530]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.25, 1)
+text = "{"
+
+[node name="NameLabel" type="Label" parent="Row" unique_id=1748789997]
+unique_name_in_owner = true
+layout_mode = 2
+text = "VarName"
+
+[node name="CloseBrace" type="Label" parent="Row" unique_id=1843809495]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.25, 1)
+text = "}"

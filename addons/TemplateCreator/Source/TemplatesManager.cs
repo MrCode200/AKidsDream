@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -11,20 +11,27 @@ public static class TemplatesManager
 {
     public static string[] GetAllTemplateNames()
     {
-        return Directory.EnumerateFiles(Constants.TemplateSavePath, "*.tres")
+        return Directory.EnumerateFiles(Constants.TemplateSavePathGlobal, "*.tres")
+            .Select(path => ProjectSettings.LocalizePath(path))
             .Select(Utils.Utils.TemplateSavePathToName)
             .ToArray();
     }
 
-    public static TemplateData LoadTemplateFromName(string templateName)
+    public static TemplateData GetTemplateFromName(string templateName)
     {
-        var templatePath = Path.Join(Constants.TemplateSavePath, Utils.Utils.TemplateNameToSaveFileName(templateName));
-        return LoadTemplate(templatePath);
+        var templatePath = Path.Join(
+            Constants.TemplateSavePath, 
+            Utils.Utils.TemplateNameToSaveFileName(templateName)
+            );
+        
+        return GetTemplate(templatePath);
     }
     
-    public static TemplateData LoadTemplate(string templatePath)
+    public static TemplateData GetTemplate(string templatePath)
     {
-        var template = ResourceLoader.Load<TemplateData>(templatePath);
+        var template = ResourceLoader.Load<TemplateData>(
+            templatePath
+            );
         
         if (template == null)
             GD.PushError($"Failed to load template from Path: {templatePath}");
@@ -32,27 +39,43 @@ public static class TemplatesManager
         return template;
     }
     
-    public static void SaveTemplate(TemplateData templateData)
+    public static void ValidateTemplates()
     {
-        var savePath = Path.Join(Constants.TemplateSavePath, Utils.Utils.TemplateNameToSaveFileName(templateData.Name));
-        var status = ResourceSaver.Save(templateData, savePath);
-        if (status != Error.Ok)
+        foreach (var templatePath in Directory.EnumerateFiles(Constants.TemplateSavePathGlobal, "*.tres"))
         {
-            GD.PushError($"Failed to save template to Path: {Constants.TemplateSavePath}. Error: {status}");
+            var godotPath = ProjectSettings.LocalizePath(templatePath);
+            var template = GetTemplate(godotPath);
+            if (template.Name != Utils.Utils.TemplateSavePathToName(godotPath))
+            {
+                GD.PushError($"Template name mismatch: {template.Name} != {Utils.Utils.TemplateSavePathToName(godotPath)}." +
+                             $"Rename File to {Utils.Utils.TemplateNameToSaveFileName(template.Name)} Or " +
+                             $"Template Name to {Utils.Utils.TemplateSavePathToName(godotPath)}");
+            }
         }
     }
     
-    public static void ValidateTemplates()
+    public static bool DeleteTemplate(string templateName)
     {
-        foreach (var templatePath in Directory.EnumerateFiles(Constants.TemplateSavePath, "*.tres"))
+        var templatePath = Path.Join(Constants.TemplateSavePathGlobal, Utils.Utils.TemplateNameToSaveFileName(templateName));
+        if (!File.Exists(templatePath))
         {
-            var template = LoadTemplate(templatePath);
-            if (template.Name != Utils.Utils.TemplateSavePathToName(templatePath))
-            {
-                GD.PushError($"Template name mismatch: {template.Name} != {Utils.Utils.TemplateSavePathToName(templatePath)}." +
-                             $"Rename File to {Utils.Utils.TemplateNameToSaveFileName(template.Name)} Or " +
-                             $"Template Name to {Utils.Utils.TemplateSavePathToName(templatePath)}");
-            }
+            GD.PushError($"Template {templateName} does not exist.");
+            return false;
         }
+        
+        File.Delete(templatePath);
+        return true;
+    }
+    
+    public static bool LoadTemplate(string templateName, string path, Dictionary<string, string> nameVarMap)
+    {
+        var template = GetTemplateFromName(templateName);
+        return LoadTemplate(template, path, nameVarMap);
+    }
+    
+    public static bool LoadTemplate(TemplateData templateData, string path, Dictionary<string, string> nameVarMap)
+    {
+        templateData.Root.CreateFile(path, nameVarMap);
+        return true;
     }
 }

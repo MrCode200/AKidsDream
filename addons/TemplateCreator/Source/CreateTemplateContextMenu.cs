@@ -1,4 +1,5 @@
 #if TOOLS
+using System.IO;
 using Godot;
 
 namespace Addons.TemplateCreator.Source;
@@ -7,47 +8,48 @@ namespace Addons.TemplateCreator.Source;
 public partial class CreateTemplateContextMenu : EditorContextMenuPlugin
 {
     private PopupMenu _popupMenuTemplateOptions;
+    private string _selectedPath;
     
     public override void _PopupMenu(string[] paths)
     {
+        _selectedPath = paths.Length > 0 ? paths[0] : "";
+        _selectedPath = ProjectSettings.GlobalizePath(_selectedPath);
+        
         // Load Template
         _popupMenuTemplateOptions = new PopupMenu();
         foreach (var name in TemplatesManager.GetAllTemplateNames())
         {
             _popupMenuTemplateOptions.AddItem(name);
         }
-        _popupMenuTemplateOptions.AddSeparator();
+        if (_popupMenuTemplateOptions.GetItemCount() > 0)
+            _popupMenuTemplateOptions.AddSeparator();
+        
         _popupMenuTemplateOptions.AddItem(Constants.ShowAllTemplatesOption);
 
         _popupMenuTemplateOptions.IdPressed += OnMenuTemplateOptionsIdPressed;
         
-        AddContextSubmenuItem("Load Template", _popupMenuTemplateOptions);
+        var loadTemplateIcon = GD.Load<Texture2D>(Constants.LoadTemplateIconPath);
+        AddContextSubmenuItem("Load Template", _popupMenuTemplateOptions, loadTemplateIcon);
         
         // Create new Template
         var createTemplateIcon = GD.Load<Texture2D>(Constants.CreateTemplateIconPath);
-        AddContextMenuItem("Create New Template", 
-            Callable.From(OpenCreateNewTemplateWindow), createTemplateIcon);
+        AddContextMenuItem("Create New Template", Callable.From((string[] _) => 
+            Utils.Utils.LoadWindow<CreateTemplateWindow>(Constants.CreateTemplateScenePath)), createTemplateIcon);
     }
 
     private void OnMenuTemplateOptionsIdPressed(long id)
     {
         var requestedOption = _popupMenuTemplateOptions.GetItemText((int)id);
-        if (requestedOption == Constants.ShowAllTemplatesOption)
+    
+        var window = Utils.Utils.LoadWindow<LoadTemplateWindow>(Constants.LoadTemplateScenePath);
+
+        if (requestedOption != Constants.ShowAllTemplatesOption)
         {
-            LoadWindow(Constants.LoadTemplateScenePath);
-            return;
+            window.SelectTemplate(requestedOption);
         }
         
-        TemplatesManager.LoadTemplate(requestedOption);
-    }
-
-    private void OpenCreateNewTemplateWindow() => LoadWindow(Constants.CreateTemplateScenePath);
-
-    private void LoadWindow(string windowScenePath)
-    {
-        var scene = GD.Load<PackedScene>(windowScenePath);
-        var window = scene.Instantiate<CreateTemplateWindow>();
-        EditorInterface.Singleton.PopupDialogCentered(window);
+        var loadPath = Directory.Exists(_selectedPath) ? _selectedPath : Path.GetDirectoryName(_selectedPath);
+        window.SetSelectedPath(loadPath);
     }
 }
 #endif

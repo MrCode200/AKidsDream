@@ -1,0 +1,267 @@
+[gd_scene format=3 uid="uid://b8xk2m3n4p5q6"]
+
+[ext_resource type="Script" uid="uid://bmxvrm7tgdakt" path="res://addons/TemplateCreator/Source/Windows/FileSelectionWindow.cs" id="1_fileselect"]
+
+[sub_resource type="StyleBoxFlat" id="sb_btn_hover"]
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+bg_color = Color(0.26, 0.272, 0.31, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.34, 0.35, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_btn"]
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+bg_color = Color(0.215, 0.225, 0.255, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.29, 0.3, 0.34, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_btn_pressed"]
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+bg_color = Color(0.18, 0.19, 0.215, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.26, 0.27, 0.31, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_input_focus"]
+content_margin_left = 10.0
+content_margin_top = 7.0
+content_margin_right = 10.0
+content_margin_bottom = 7.0
+bg_color = Color(0.102, 0.106, 0.122, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.31, 0.56, 0.97, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_input"]
+content_margin_left = 10.0
+content_margin_top = 7.0
+content_margin_right = 10.0
+content_margin_bottom = 7.0
+bg_color = Color(0.102, 0.106, 0.122, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.22, 0.231, 0.267, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_pri_hover"]
+content_margin_left = 18.0
+content_margin_top = 7.0
+content_margin_right = 18.0
+content_margin_bottom = 7.0
+bg_color = Color(0.4, 0.64, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_pri"]
+content_margin_left = 18.0
+content_margin_top = 7.0
+content_margin_right = 18.0
+content_margin_bottom = 7.0
+bg_color = Color(0.31, 0.56, 0.97, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_pri_pressed"]
+content_margin_left = 18.0
+content_margin_top = 7.0
+content_margin_right = 18.0
+content_margin_bottom = 7.0
+bg_color = Color(0.24, 0.47, 0.86, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="Theme" id="Theme_fileselect"]
+Button/colors/font_color = Color(0.9, 0.91, 0.94, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/styles/hover = SubResource("sb_btn_hover")
+Button/styles/normal = SubResource("sb_btn")
+Button/styles/pressed = SubResource("sb_btn_pressed")
+LineEdit/colors/caret_color = Color(0.31, 0.56, 0.97, 1)
+LineEdit/colors/font_color = Color(0.9, 0.91, 0.94, 1)
+LineEdit/colors/font_placeholder_color = Color(0.45, 0.47, 0.53, 1)
+LineEdit/colors/selection_color = Color(0.31, 0.56, 0.97, 0.4)
+LineEdit/styles/focus = SubResource("sb_input_focus")
+LineEdit/styles/normal = SubResource("sb_input")
+PrimaryButton/base_type = &"Button"
+PrimaryButton/colors/font_color = Color(1, 1, 1, 1)
+PrimaryButton/colors/font_hover_color = Color(1, 1, 1, 1)
+PrimaryButton/colors/font_pressed_color = Color(1, 1, 1, 1)
+PrimaryButton/styles/hover = SubResource("sb_pri_hover")
+PrimaryButton/styles/normal = SubResource("sb_pri")
+PrimaryButton/styles/pressed = SubResource("sb_pri_pressed")
+
+[sub_resource type="StyleBoxFlat" id="sb_bg"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.137, 0.141, 0.157, 1)
+
+[node name="FileSelectionWindow" type="Window" unique_id=609467415 node_paths=PackedStringArray("FilePathEdit", "BrowseFileButton", "FileDialog", "FileNameEdit", "ExtensionEdit", "ConfirmButton", "CancelButton")]
+oversampling_override = 1.0
+title = "Select or Create File"
+initial_position = 4
+size = Vector2i(500, 280)
+min_size = Vector2i(400, 200)
+theme = SubResource("Theme_fileselect")
+script = ExtResource("1_fileselect")
+FilePathEdit = NodePath("Background/Margin/Root/Content/FileSelectionRow/FilePathEdit")
+BrowseFileButton = NodePath("Background/Margin/Root/Content/FileSelectionRow/BrowseFileButton")
+FileDialog = NodePath("Background/Margin/Root/Content/FileSelectionRow/BrowseFileButton/FileDialog")
+FileNameEdit = NodePath("Background/Margin/Root/Content/FileDetailsRow/FileNameEdit")
+ExtensionEdit = NodePath("Background/Margin/Root/Content/FileDetailsRow/ExtensionEdit")
+ConfirmButton = NodePath("Background/Margin/Root/Footer/ConfirmButton")
+CancelButton = NodePath("Background/Margin/Root/Footer/CancelButton")
+
+[node name="Background" type="PanelContainer" parent="." unique_id=241832688]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("sb_bg")
+
+[node name="Margin" type="MarginContainer" parent="Background" unique_id=1663283964]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Root" type="VBoxContainer" parent="Background/Margin" unique_id=85386295]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Content" type="VBoxContainer" parent="Background/Margin/Root" unique_id=617889852]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="FileSelectionRow" type="HBoxContainer" parent="Background/Margin/Root/Content" unique_id=2035872029]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="FilePathEdit" type="LineEdit" parent="Background/Margin/Root/Content/FileSelectionRow" unique_id=1684423532]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "C://..."
+editable = false
+
+[node name="BrowseFileButton" type="Button" parent="Background/Margin/Root/Content/FileSelectionRow" unique_id=796300409]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Browse..."
+
+[node name="FileDialog" type="EditorFileDialog" parent="Background/Margin/Root/Content/FileSelectionRow/BrowseFileButton" unique_id=1014502276]
+unique_name_in_owner = true
+title = "Open a File"
+size = Vector2i(1200, 600)
+file_mode = 0
+
+[node name="FileDetailsRow" type="HBoxContainer" parent="Background/Margin/Root/Content" unique_id=2054974540]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="FileNameLabel" type="Label" parent="Background/Margin/Root/Content/FileDetailsRow" unique_id=391039765]
+layout_mode = 2
+text = "Name:"
+vertical_alignment = 1
+
+[node name="FileNameEdit" type="LineEdit" parent="Background/Margin/Root/Content/FileDetailsRow" unique_id=2107993351]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "filename"
+
+[node name="ExtensionLabel" type="Label" parent="Background/Margin/Root/Content/FileDetailsRow" unique_id=1975728609]
+layout_mode = 2
+text = "Ext:"
+vertical_alignment = 1
+
+[node name="ExtensionEdit" type="LineEdit" parent="Background/Margin/Root/Content/FileDetailsRow" unique_id=1369567599]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+placeholder_text = ".any"
+
+[node name="Label" type="Label" parent="Background/Margin/Root/Content" unique_id=1614892474]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "
+If no file is selected creates empty file.
+Content creation is path based. 
+=> if selected file is deleted, file is created empty"
+
+[node name="Footer" type="HBoxContainer" parent="Background/Margin/Root" unique_id=1132288513]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Spacer" type="Control" parent="Background/Margin/Root/Footer" unique_id=495449150]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CancelButton" type="Button" parent="Background/Margin/Root/Footer" unique_id=1071075423]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Cancel"
+
+[node name="ConfirmButton" type="Button" parent="Background/Margin/Root/Footer" unique_id=140751842]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Confirm"

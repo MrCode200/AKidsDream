@@ -1,0 +1,970 @@
+[gd_scene format=3 uid="uid://cxlaankqv06lw"]
+
+[ext_resource type="Script" uid="uid://balmubiqkl61a" path="res://addons/TemplateCreator/Source/Windows/LoadTemplateWindow.cs" id="1_88l22"]
+[ext_resource type="PackedScene" uid="uid://con6p2fx3xxk0" path="res://addons/TemplateCreator/Source/ControlModules/VariableInput.tscn" id="2_e4wa6"]
+[ext_resource type="Script" uid="uid://dop0q8s5g7pj7" path="res://addons/TemplateCreator/Source/ControlModules/TemplateDisplayTree.cs" id="3_e4wa6"]
+
+[sub_resource type="StyleBoxFlat" id="sb_btn_disabled"]
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+bg_color = Color(0.16, 0.166, 0.186, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.21, 0.24, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_focus_ring"]
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.31, 0.56, 0.97, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_btn_hover"]
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+bg_color = Color(0.26, 0.272, 0.31, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.34, 0.35, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_btn"]
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+bg_color = Color(0.215, 0.225, 0.255, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.29, 0.3, 0.34, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_btn_pressed"]
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+bg_color = Color(0.18, 0.19, 0.215, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.26, 0.27, 0.31, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_card"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+bg_color = Color(0.173, 0.18, 0.204, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.235, 0.247, 0.286, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_card_compact"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.173, 0.18, 0.204, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.235, 0.247, 0.286, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_ghost_disabled"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.21, 0.24, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_ghost_hover"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 1, 1, 0.07)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.38, 0.4, 0.46, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_ghost"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.31, 0.36, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_ghost_pressed"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 1, 1, 0.03)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.31, 0.36, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_input_error_focus"]
+content_margin_left = 10.0
+content_margin_top = 7.0
+content_margin_right = 10.0
+content_margin_bottom = 7.0
+bg_color = Color(0.102, 0.106, 0.122, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.36, 0.36, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_input_error"]
+content_margin_left = 10.0
+content_margin_top = 7.0
+content_margin_right = 10.0
+content_margin_bottom = 7.0
+bg_color = Color(0.102, 0.106, 0.122, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.92, 0.36, 0.36, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_input_ok_focus"]
+content_margin_left = 10.0
+content_margin_top = 7.0
+content_margin_right = 10.0
+content_margin_bottom = 7.0
+bg_color = Color(0.102, 0.106, 0.122, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.36, 0.74, 0.5, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_input_ok"]
+content_margin_left = 10.0
+content_margin_top = 7.0
+content_margin_right = 10.0
+content_margin_bottom = 7.0
+bg_color = Color(0.102, 0.106, 0.122, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36, 0.74, 0.5, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_input_warn_focus"]
+content_margin_left = 10.0
+content_margin_top = 7.0
+content_margin_right = 10.0
+content_margin_bottom = 7.0
+bg_color = Color(0.102, 0.106, 0.122, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.96, 0.66, 0.26, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_input_warn"]
+content_margin_left = 10.0
+content_margin_top = 7.0
+content_margin_right = 10.0
+content_margin_bottom = 7.0
+bg_color = Color(0.102, 0.106, 0.122, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.96, 0.66, 0.26, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxEmpty" id="sb_empty"]
+
+[sub_resource type="StyleBoxFlat" id="sb_hover"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 1, 1, 0.06)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_panel"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.102, 0.106, 0.122, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.22, 0.231, 0.267, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_sel"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0.31, 0.56, 0.97, 0.28)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_sel_focus"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0.31, 0.56, 0.97, 0.4)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_input_focus"]
+content_margin_left = 10.0
+content_margin_top = 7.0
+content_margin_right = 10.0
+content_margin_bottom = 7.0
+bg_color = Color(0.102, 0.106, 0.122, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.31, 0.56, 0.97, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_input"]
+content_margin_left = 10.0
+content_margin_top = 7.0
+content_margin_right = 10.0
+content_margin_bottom = 7.0
+bg_color = Color(0.102, 0.106, 0.122, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.22, 0.231, 0.267, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_input_ro"]
+content_margin_left = 10.0
+content_margin_top = 7.0
+content_margin_right = 10.0
+content_margin_bottom = 7.0
+bg_color = Color(0.145, 0.15, 0.17, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.21, 0.24, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_pri_disabled"]
+content_margin_left = 18.0
+content_margin_top = 7.0
+content_margin_right = 18.0
+content_margin_bottom = 7.0
+bg_color = Color(0.26, 0.31, 0.41, 0.7)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_pri_hover"]
+content_margin_left = 18.0
+content_margin_top = 7.0
+content_margin_right = 18.0
+content_margin_bottom = 7.0
+bg_color = Color(0.4, 0.64, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_pri"]
+content_margin_left = 18.0
+content_margin_top = 7.0
+content_margin_right = 18.0
+content_margin_bottom = 7.0
+bg_color = Color(0.31, 0.56, 0.97, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_pri_pressed"]
+content_margin_left = 18.0
+content_margin_top = 7.0
+content_margin_right = 18.0
+content_margin_bottom = 7.0
+bg_color = Color(0.24, 0.47, 0.86, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_progress_bg"]
+bg_color = Color(1, 1, 1, 0.08)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_progress_fill"]
+bg_color = Color(0.31, 0.56, 0.97, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_panel_focus"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.102, 0.106, 0.122, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.31, 0.56, 0.97, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="Theme" id="Theme_tc"]
+Button/colors/font_color = Color(0.9, 0.91, 0.94, 1)
+Button/colors/font_disabled_color = Color(0.45, 0.47, 0.53, 1)
+Button/colors/font_focus_color = Color(0.9, 0.91, 0.94, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/styles/disabled = SubResource("sb_btn_disabled")
+Button/styles/focus = SubResource("sb_focus_ring")
+Button/styles/hover = SubResource("sb_btn_hover")
+Button/styles/normal = SubResource("sb_btn")
+Button/styles/pressed = SubResource("sb_btn_pressed")
+Card/base_type = &"PanelContainer"
+Card/styles/panel = SubResource("sb_card")
+CardCompact/base_type = &"PanelContainer"
+CardCompact/styles/panel = SubResource("sb_card_compact")
+CardTitle/base_type = &"Label"
+CardTitle/colors/font_color = Color(1, 1, 1, 1)
+CardTitle/font_sizes/font_size = 15
+DimLabel/base_type = &"Label"
+DimLabel/colors/font_color = Color(0.62, 0.64, 0.7, 1)
+GhostButton/base_type = &"Button"
+GhostButton/styles/disabled = SubResource("sb_ghost_disabled")
+GhostButton/styles/hover = SubResource("sb_ghost_hover")
+GhostButton/styles/normal = SubResource("sb_ghost")
+GhostButton/styles/pressed = SubResource("sb_ghost_pressed")
+HSplitContainer/constants/separation = 14
+HeaderLabel/base_type = &"Label"
+HeaderLabel/colors/font_color = Color(1, 1, 1, 1)
+HeaderLabel/font_sizes/font_size = 22
+InputError/base_type = &"LineEdit"
+InputError/styles/focus = SubResource("sb_input_error_focus")
+InputError/styles/normal = SubResource("sb_input_error")
+InputValid/base_type = &"LineEdit"
+InputValid/styles/focus = SubResource("sb_input_ok_focus")
+InputValid/styles/normal = SubResource("sb_input_ok")
+InputWarning/base_type = &"LineEdit"
+InputWarning/styles/focus = SubResource("sb_input_warn_focus")
+InputWarning/styles/normal = SubResource("sb_input_warn")
+ItemList/colors/font_color = Color(0.9, 0.91, 0.94, 1)
+ItemList/colors/font_selected_color = Color(1, 1, 1, 1)
+ItemList/constants/v_separation = 6
+ItemList/styles/cursor = SubResource("sb_empty")
+ItemList/styles/cursor_unfocused = SubResource("sb_empty")
+ItemList/styles/focus = SubResource("sb_empty")
+ItemList/styles/hovered = SubResource("sb_hover")
+ItemList/styles/panel = SubResource("sb_panel")
+ItemList/styles/selected = SubResource("sb_sel")
+ItemList/styles/selected_focus = SubResource("sb_sel_focus")
+LineEdit/colors/caret_color = Color(0.31, 0.56, 0.97, 1)
+LineEdit/colors/font_color = Color(0.9, 0.91, 0.94, 1)
+LineEdit/colors/font_placeholder_color = Color(0.45, 0.47, 0.53, 1)
+LineEdit/colors/font_uneditable_color = Color(0.62, 0.64, 0.7, 1)
+LineEdit/colors/selection_color = Color(0.31, 0.56, 0.97, 0.4)
+LineEdit/styles/focus = SubResource("sb_input_focus")
+LineEdit/styles/normal = SubResource("sb_input")
+LineEdit/styles/read_only = SubResource("sb_input_ro")
+PopupMenu/styles/hover = SubResource("sb_sel")
+PrimaryButton/base_type = &"Button"
+PrimaryButton/colors/font_color = Color(1, 1, 1, 1)
+PrimaryButton/colors/font_disabled_color = Color(0.7, 0.74, 0.82, 0.7)
+PrimaryButton/colors/font_hover_color = Color(1, 1, 1, 1)
+PrimaryButton/colors/font_pressed_color = Color(1, 1, 1, 1)
+PrimaryButton/styles/disabled = SubResource("sb_pri_disabled")
+PrimaryButton/styles/hover = SubResource("sb_pri_hover")
+PrimaryButton/styles/normal = SubResource("sb_pri")
+PrimaryButton/styles/pressed = SubResource("sb_pri_pressed")
+ProgressBar/styles/background = SubResource("sb_progress_bg")
+ProgressBar/styles/fill = SubResource("sb_progress_fill")
+SectionLabel/base_type = &"Label"
+SectionLabel/colors/font_color = Color(0.62, 0.64, 0.7, 1)
+SectionLabel/font_sizes/font_size = 12
+TextEdit/colors/background_color = Color(0, 0, 0, 0)
+TextEdit/colors/caret_color = Color(0.31, 0.56, 0.97, 1)
+TextEdit/colors/current_line_color = Color(1, 1, 1, 0.04)
+TextEdit/colors/line_number_color = Color(1, 1, 1, 0.25)
+TextEdit/colors/selection_color = Color(0.31, 0.56, 0.97, 0.4)
+TextEdit/styles/focus = SubResource("sb_panel_focus")
+TextEdit/styles/normal = SubResource("sb_panel")
+TextEdit/styles/read_only = SubResource("sb_panel")
+Tree/colors/font_color = Color(0.9, 0.91, 0.94, 1)
+Tree/colors/font_selected_color = Color(1, 1, 1, 1)
+Tree/colors/guide_color = Color(1, 1, 1, 0.05)
+Tree/constants/v_separation = 6
+Tree/styles/cursor = SubResource("sb_empty")
+Tree/styles/cursor_unfocused = SubResource("sb_empty")
+Tree/styles/focus = SubResource("sb_empty")
+Tree/styles/hovered = SubResource("sb_hover")
+Tree/styles/panel = SubResource("sb_panel")
+Tree/styles/selected = SubResource("sb_sel")
+Tree/styles/selected_focus = SubResource("sb_sel_focus")
+VSplitContainer/constants/separation = 12
+
+[sub_resource type="StyleBoxFlat" id="sb_bg"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.137, 0.141, 0.157, 1)
+
+[sub_resource type="CodeHighlighter" id="CodeHighlighter_vars"]
+color_regions = {
+"{ }": Color(1, 0.72, 0.25, 1)
+}
+
+[sub_resource type="StyleBoxFlat" id="sb_badge"]
+content_margin_left = 7.0
+content_margin_top = 0.0
+content_margin_right = 7.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 0.72, 0.25, 0.18)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_delete_btn"]
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+bg_color = Color(0.75, 0.25, 0.25, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.18, 0.18, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_delete_btn_disabled"]
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+bg_color = Color(0.5, 0.25, 0.25, 0.7)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4, 0.18, 0.18, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[node name="LoadTemplateWindow" type="Window" unique_id=873227142 node_paths=PackedStringArray("TemplateNameLabel", "ErrorNotificationLabel", "SearchEdit", "TemplateList", "TemplateTree", "FilledColorBadge", "VarFilledCountLabel", "ClearAllVariablesButton", "FilledVariableProgressBar", "VariableRowContainer", "NoVariablesLabel", "SavePathEdit", "BrowseSavePathButton", "SavePathDialog", "DeleteTemplateButton", "DeleteConfirmationDialog", "CreateNewButton", "EditCloneTemplateButton", "LoadTemplateButton", "LoadConfirmationDialog", "CancelButton")]
+oversampling_override = 1.0
+title = "Load Template"
+initial_position = 4
+size = Vector2i(1120, 720)
+min_size = Vector2i(860, 560)
+theme = SubResource("Theme_tc")
+script = ExtResource("1_88l22")
+TemplateNameLabel = NodePath("Background/Margin/Root/MainSplit/RightPanel/HeaderRow/TemplateNameLabel")
+ErrorNotificationLabel = NodePath("Background/Margin/Root/MainSplit/RightPanel/ErrorNotificationLabel")
+SearchEdit = NodePath("Background/Margin/Root/MainSplit/TemplatesCard/TemplatesPanel/SearchEdit")
+TemplateList = NodePath("Background/Margin/Root/MainSplit/TemplatesCard/TemplatesPanel/TemplateList")
+TemplateTree = NodePath("Background/Margin/Root/MainSplit/RightPanel/ContentSplit/PreviewCard/PreviewPanel/PreviewSplit/PreviewTree")
+FilledColorBadge = NodePath("Background/Margin/Root/MainSplit/RightPanel/ContentSplit/VariablesCard/VariablesPanel/VariablesHeader/FilledColorBadge")
+VarFilledCountLabel = NodePath("Background/Margin/Root/MainSplit/RightPanel/ContentSplit/VariablesCard/VariablesPanel/VariablesHeader/FilledColorBadge/FilledCountLabel")
+ClearAllVariablesButton = NodePath("Background/Margin/Root/MainSplit/RightPanel/ContentSplit/VariablesCard/VariablesPanel/VariablesHeader/ClearAllButton")
+FilledVariableProgressBar = NodePath("Background/Margin/Root/MainSplit/RightPanel/ContentSplit/VariablesCard/VariablesPanel/FilledProgress")
+VariableRowContainer = NodePath("Background/Margin/Root/MainSplit/RightPanel/ContentSplit/VariablesCard/VariablesPanel/VariablesScroll/VariableRows")
+NoVariablesLabel = NodePath("Background/Margin/Root/MainSplit/RightPanel/ContentSplit/VariablesCard/VariablesPanel/NoVariablesLabel")
+VariableInputContainer = ExtResource("2_e4wa6")
+SavePathEdit = NodePath("Background/Margin/Root/PathRow/PathEdit")
+BrowseSavePathButton = NodePath("Background/Margin/Root/PathRow/BrowseSavePathButton")
+SavePathDialog = NodePath("Background/Margin/Root/PathRow/EditorFileDialog")
+DeleteTemplateButton = NodePath("Background/Margin/Root/Footer/DeleteButton")
+DeleteConfirmationDialog = NodePath("Background/Margin/Root/Footer/DeleteButton/DeleteConfirmationDialog")
+CreateNewButton = NodePath("Background/Margin/Root/MainSplit/RightPanel/HeaderRow/NewTemplateButton")
+EditCloneTemplateButton = NodePath("Background/Margin/Root/MainSplit/RightPanel/HeaderRow/EditCloneTemplateButton")
+LoadTemplateButton = NodePath("Background/Margin/Root/Footer/LoadButton")
+LoadConfirmationDialog = NodePath("Background/Margin/Root/Footer/LoadButton/LoadConfirmationDialog")
+CancelButton = NodePath("Background/Margin/Root/Footer/CancelButton")
+
+[node name="Background" type="PanelContainer" parent="." unique_id=1626395102]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("sb_bg")
+
+[node name="Margin" type="MarginContainer" parent="Background" unique_id=1472059019]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 20
+
+[node name="Root" type="VBoxContainer" parent="Background/Margin" unique_id=41690010]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="VBoxContainer" parent="Background/Margin/Root" unique_id=190145189]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="TitleLabel" type="Label" parent="Background/Margin/Root/Header" unique_id=41404845]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "Load Template"
+
+[node name="SubtitleLabel" type="Label" parent="Background/Margin/Root/Header" unique_id=832067893]
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+text = "Pick a template, fill in its variables and create it in the selected folder."
+
+[node name="MainSplit" type="HSplitContainer" parent="Background/Margin/Root" unique_id=1864960967]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TemplatesCard" type="PanelContainer" parent="Background/Margin/Root/MainSplit" unique_id=1812956097]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Card"
+
+[node name="TemplatesPanel" type="VBoxContainer" parent="Background/Margin/Root/MainSplit/TemplatesCard" unique_id=844420355]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TemplatesLabel" type="Label" parent="Background/Margin/Root/MainSplit/TemplatesCard/TemplatesPanel" unique_id=1277916919]
+layout_mode = 2
+theme_type_variation = &"CardTitle"
+text = "Templates"
+
+[node name="SearchEdit" type="LineEdit" parent="Background/Margin/Root/MainSplit/TemplatesCard/TemplatesPanel" unique_id=306367779]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Search templates..."
+clear_button_enabled = true
+
+[node name="TemplateList" type="ItemList" parent="Background/Margin/Root/MainSplit/TemplatesCard/TemplatesPanel" unique_id=910447047]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+item_count = 2
+item_0/text = "UnitTemplate"
+item_1/text = "UnitTemplate2"
+
+[node name="RightPanel" type="VBoxContainer" parent="Background/Margin/Root/MainSplit" unique_id=1713599764]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 4.0
+theme_override_constants/separation = 12
+
+[node name="HeaderRow" type="HBoxContainer" parent="Background/Margin/Root/MainSplit/RightPanel" unique_id=1010810888]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TemplateNameLabel" type="Label" parent="Background/Margin/Root/MainSplit/RightPanel/HeaderRow" unique_id=440836855]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardTitle"
+theme_override_font_sizes/font_size = 18
+text = "No template selected"
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="NewTemplateButton" type="Button" parent="Background/Margin/Root/MainSplit/RightPanel/HeaderRow" unique_id=106933512]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Open this template in the editor window"
+theme_type_variation = &"GhostButton"
+text = "Create New..."
+
+[node name="EditCloneTemplateButton" type="Button" parent="Background/Margin/Root/MainSplit/RightPanel/HeaderRow" unique_id=570194329]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Open this template in the create window (overwrite of template only done if contains same name)"
+theme_type_variation = &"GhostButton"
+disabled = true
+text = "Edit / Clone ..."
+
+[node name="ErrorNotificationLabel" type="Label" parent="Background/Margin/Root/MainSplit/RightPanel" unique_id=1739159522]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.20999998, 0.20999998, 1)
+text = "Error Notification"
+
+[node name="ContentSplit" type="HSplitContainer" parent="Background/Margin/Root/MainSplit/RightPanel" unique_id=1134929468]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PreviewCard" type="PanelContainer" parent="Background/Margin/Root/MainSplit/RightPanel/ContentSplit" unique_id=2005021291]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+theme_type_variation = &"Card"
+
+[node name="PreviewPanel" type="VBoxContainer" parent="Background/Margin/Root/MainSplit/RightPanel/ContentSplit/PreviewCard" unique_id=1977262266]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PreviewLabel" type="Label" parent="Background/Margin/Root/MainSplit/RightPanel/ContentSplit/PreviewCard/PreviewPanel" unique_id=1199168248]
+layout_mode = 2
+theme_type_variation = &"CardTitle"
+text = "Preview"
+
+[node name="PreviewSplit" type="VSplitContainer" parent="Background/Margin/Root/MainSplit/RightPanel/ContentSplit/PreviewCard/PreviewPanel" unique_id=583238167]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PreviewTree" type="Tree" parent="Background/Margin/Root/MainSplit/RightPanel/ContentSplit/PreviewCard/PreviewPanel/PreviewSplit" unique_id=480946838]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+size_flags_vertical = 3
+hide_root = true
+script = ExtResource("3_e4wa6")
+
+[node name="ContentPreviewBox" type="VBoxContainer" parent="Background/Margin/Root/MainSplit/RightPanel/ContentSplit/PreviewCard/PreviewPanel/PreviewSplit" unique_id=58145955]
+visible = false
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="ContentPreviewLabel" type="Label" parent="Background/Margin/Root/MainSplit/RightPanel/ContentSplit/PreviewCard/PreviewPanel/PreviewSplit/ContentPreviewBox" unique_id=1742314810]
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+text = "Selected file"
+
+[node name="ContentPreviewEdit" type="CodeEdit" parent="Background/Margin/Root/MainSplit/RightPanel/ContentSplit/PreviewCard/PreviewPanel/PreviewSplit/ContentPreviewBox" unique_id=397818986]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+placeholder_text = "Select a file to preview its content
+WIP: can't be used..
+throw new NotImplementedInfo();"
+editable = false
+syntax_highlighter = SubResource("CodeHighlighter_vars")
+draw_tabs = true
+gutters_draw_line_numbers = true
+
+[node name="VariablesCard" type="PanelContainer" parent="Background/Margin/Root/MainSplit/RightPanel/ContentSplit" unique_id=1153414200]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+theme_type_variation = &"Card"
+
+[node name="VariablesPanel" type="VBoxContainer" parent="Background/Margin/Root/MainSplit/RightPanel/ContentSplit/VariablesCard" unique_id=678556769]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="VariablesHeader" type="HBoxContainer" parent="Background/Margin/Root/MainSplit/RightPanel/ContentSplit/VariablesCard/VariablesPanel" unique_id=762869241]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="VariablesLabel" type="Label" parent="Background/Margin/Root/MainSplit/RightPanel/ContentSplit/VariablesCard/VariablesPanel/VariablesHeader" unique_id=1017042902]
+layout_mode = 2
+theme_type_variation = &"CardTitle"
+text = "Variables"
+
+[node name="FilledColorBadge" type="PanelContainer" parent="Background/Margin/Root/MainSplit/RightPanel/ContentSplit/VariablesCard/VariablesPanel/VariablesHeader" unique_id=202130786]
+layout_mode = 2
+theme_override_styles/panel = SubResource("sb_badge")
+
+[node name="FilledCountLabel" type="Label" parent="Background/Margin/Root/MainSplit/RightPanel/ContentSplit/VariablesCard/VariablesPanel/VariablesHeader/FilledColorBadge" unique_id=388664973]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.25, 1)
+theme_override_font_sizes/font_size = 12
+text = "0 / 0"
+
+[node name="HeaderSpacer" type="Control" parent="Background/Margin/Root/MainSplit/RightPanel/ContentSplit/VariablesCard/VariablesPanel/VariablesHeader" unique_id=102943601]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ClearAllButton" type="Button" parent="Background/Margin/Root/MainSplit/RightPanel/ContentSplit/VariablesCard/VariablesPanel/VariablesHeader" unique_id=746503717]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Clear all values"
+theme_type_variation = &"GhostButton"
+text = "Clear"
+
+[node name="FilledProgress" type="ProgressBar" parent="Background/Margin/Root/MainSplit/RightPanel/ContentSplit/VariablesCard/VariablesPanel" unique_id=1205955917]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+show_percentage = false
+
+[node name="NoVariablesLabel" type="Label" parent="Background/Margin/Root/MainSplit/RightPanel/ContentSplit/VariablesCard/VariablesPanel" unique_id=23552913]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+text = "This template has no variables."
+autowrap_mode = 3
+
+[node name="VariablesScroll" type="ScrollContainer" parent="Background/Margin/Root/MainSplit/RightPanel/ContentSplit/VariablesCard/VariablesPanel" unique_id=1798555087]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="VariableRows" type="VBoxContainer" parent="Background/Margin/Root/MainSplit/RightPanel/ContentSplit/VariablesCard/VariablesPanel/VariablesScroll" unique_id=2096853414]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="PathRow" type="HBoxContainer" parent="Background/Margin/Root" unique_id=584189830]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PathLabel" type="Label" parent="Background/Margin/Root/PathRow" unique_id=1726789077]
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+text = "Create in"
+vertical_alignment = 1
+
+[node name="PathEdit" type="LineEdit" parent="Background/Margin/Root/PathRow" unique_id=1279557862]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Where the template will be created (display only)"
+placeholder_text = "res://"
+editable = false
+context_menu_enabled = false
+
+[node name="BrowseSavePathButton" type="Button" parent="Background/Margin/Root/PathRow" unique_id=1488757085]
+layout_mode = 2
+text = "Browse..."
+
+[node name="EditorFileDialog" type="EditorFileDialog" parent="Background/Margin/Root/PathRow" unique_id=520750494]
+oversampling_override = 1.0
+title = "Open a Directory"
+size = Vector2i(1200, 600)
+file_mode = 2
+access = 2
+
+[node name="Footer" type="HBoxContainer" parent="Background/Margin/Root" unique_id=635685654]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DeleteButton" type="Button" parent="Background/Margin/Root/Footer" unique_id=267034531]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("sb_delete_btn")
+theme_override_styles/disabled = SubResource("sb_delete_btn_disabled")
+disabled = true
+text = "Delete"
+
+[node name="DeleteConfirmationDialog" type="ConfirmationDialog" parent="Background/Margin/Root/Footer/DeleteButton" unique_id=1689460613]
+size = Vector2i(200, 150)
+ok_button_text = "Yes"
+dialog_text = "Delete {TemplateNameHere}?
+(Cannot be undone)"
+dialog_autowrap = true
+cancel_button_text = "No"
+
+[node name="StatusLabel" type="Label" parent="Background/Margin/Root/Footer" unique_id=465020319]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DimLabel"
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="CancelButton" type="Button" parent="Background/Margin/Root/Footer" unique_id=1074356165]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Cancel"
+
+[node name="LoadButton" type="Button" parent="Background/Margin/Root/Footer" unique_id=1242241237]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+disabled = true
+text = "Load Template"
+
+[node name="LoadConfirmationDialog" type="ConfirmationDialog" parent="Background/Margin/Root/Footer/LoadButton" unique_id=49481489]
+ok_button_text = "Load"

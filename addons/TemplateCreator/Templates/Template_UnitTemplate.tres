@@ -1,0 +1,97 @@
+[gd_resource type="Resource" script_class="TemplateData" format=3 uid="uid://cbk22tpr6vojw"]
+
+[ext_resource type="Script" uid="uid://ig66h8tf8jl6" path="res://addons/TemplateCreator/Source/Resources/TemplateObjectTypes/TemplateObjectType.cs" id="1_2pl0f"]
+[ext_resource type="Texture2D" uid="uid://br6ahkttq21jx" path="res://addons/TemplateCreator/Assets/file_box.svg" id="2_5qmio"]
+[ext_resource type="Script" uid="uid://bc2xq8b7msrkv" path="res://Entities/Units/Abilities/Ability.cs" id="3_i5gb6"]
+[ext_resource type="Script" uid="uid://dyirk3c55rpis" path="res://addons/TemplateCreator/Source/Resources/TemplateObjectTypes/TemplateResource.cs" id="4_gm1uq"]
+[ext_resource type="Texture2D" uid="uid://cllk32x5uqk51" path="res://addons/TemplateCreator/Assets/FolderIcon.png" id="5_g3b2m"]
+[ext_resource type="Script" uid="uid://d24q4buv0exmy" path="res://addons/TemplateCreator/Source/Resources/TemplateObjectTypes/TemplateDirectory.cs" id="6_64sof"]
+[ext_resource type="Script" uid="uid://cwvfcr5urb3ha" path="res://Entities/Cards/AbilityCardData.cs" id="7_e2bwt"]
+[ext_resource type="Script" uid="uid://8ujfv88riuka" path="res://Entities/Units/Resources/UnitStatsData.cs" id="8_dquyy"]
+[ext_resource type="Script" uid="uid://c65vkv66tuob2" path="res://addons/TemplateCreator/Source/Resources/TemplateObjectTypes/TemplateRoot.cs" id="9_oyppd"]
+[ext_resource type="Script" uid="uid://cu46rhdoe6ieo" path="res://addons/TemplateCreator/Source/Resources/TemplateData.cs" id="10_r4w58"]
+
+[sub_resource type="Resource" id="Resource_berqo"]
+script = ExtResource("4_gm1uq")
+ResourceScript = ExtResource("3_i5gb6")
+Name = "{AbilityName}Ability"
+ItemIcon = ExtResource("2_5qmio")
+metadata/_custom_type_script = "uid://dyirk3c55rpis"
+
+[sub_resource type="Resource" id="Resource_gbexx"]
+script = ExtResource("6_64sof")
+Content = Array[ExtResource("1_2pl0f")]([SubResource("Resource_berqo")])
+Name = "Abilities"
+ItemIcon = ExtResource("5_g3b2m")
+metadata/_custom_type_script = "uid://d24q4buv0exmy"
+
+[sub_resource type="Resource" id="Resource_u371y"]
+script = ExtResource("6_64sof")
+Name = "Red{UnitName}"
+ItemIcon = ExtResource("5_g3b2m")
+metadata/_custom_type_script = "uid://d24q4buv0exmy"
+
+[sub_resource type="Resource" id="Resource_6h4kk"]
+script = ExtResource("6_64sof")
+Name = "Blue{UnitName}"
+ItemIcon = ExtResource("5_g3b2m")
+metadata/_custom_type_script = "uid://d24q4buv0exmy"
+
+[sub_resource type="Resource" id="Resource_ussse"]
+script = ExtResource("6_64sof")
+Content = Array[ExtResource("1_2pl0f")]([SubResource("Resource_u371y"), SubResource("Resource_6h4kk")])
+Name = "Assets"
+ItemIcon = ExtResource("5_g3b2m")
+metadata/_custom_type_script = "uid://d24q4buv0exmy"
+
+[sub_resource type="Resource" id="Resource_x1lgw"]
+script = ExtResource("4_gm1uq")
+ResourceScript = ExtResource("7_e2bwt")
+Name = "{UnitName}CardData"
+ItemIcon = ExtResource("2_5qmio")
+metadata/_custom_type_script = "uid://dyirk3c55rpis"
+
+[sub_resource type="Resource" id="Resource_2320y"]
+script = ExtResource("4_gm1uq")
+ResourceScript = ExtResource("3_i5gb6")
+Name = "Summoning{UnitName}Ability"
+ItemIcon = ExtResource("2_5qmio")
+metadata/_custom_type_script = "uid://dyirk3c55rpis"
+
+[sub_resource type="Resource" id="Resource_uyr1x"]
+script = ExtResource("6_64sof")
+Content = Array[ExtResource("1_2pl0f")]([SubResource("Resource_x1lgw"), SubResource("Resource_2320y")])
+Name = "SummoningCard"
+ItemIcon = ExtResource("5_g3b2m")
+metadata/_custom_type_script = "uid://d24q4buv0exmy"
+
+[sub_resource type="Resource" id="Resource_4iww7"]
+script = ExtResource("6_64sof")
+Content = Array[ExtResource("1_2pl0f")]([SubResource("Resource_uyr1x")])
+Name = "Cards"
+ItemIcon = ExtResource("5_g3b2m")
+metadata/_custom_type_script = "uid://d24q4buv0exmy"
+
+[sub_resource type="Resource" id="Resource_8wtri"]
+script = ExtResource("4_gm1uq")
+ResourceScript = ExtResource("8_dquyy")
+Name = "{UnitName}Stats"
+ItemIcon = ExtResource("2_5qmio")
+metadata/_custom_type_script = "uid://dyirk3c55rpis"
+
+[sub_resource type="Resource" id="Resource_d7sji"]
+script = ExtResource("6_64sof")
+Content = Array[ExtResource("1_2pl0f")]([SubResource("Resource_gbexx"), SubResource("Resource_ussse"), SubResource("Resource_4iww7"), SubResource("Resource_8wtri")])
+Name = "{UnitName}"
+ItemIcon = ExtResource("5_g3b2m")
+metadata/_custom_type_script = "uid://d24q4buv0exmy"
+
+[sub_resource type="Resource" id="Resource_hlyxc"]
+script = ExtResource("9_oyppd")
+Content = Array[ExtResource("1_2pl0f")]([SubResource("Resource_d7sji")])
+
+[resource]
+script = ExtResource("10_r4w58")
+Name = "UnitTemplate"
+Vars = PackedStringArray("UnitName", "AbilityName")
+Root = SubResource("Resource_hlyxc")

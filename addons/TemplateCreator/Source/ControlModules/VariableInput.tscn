@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://con6p2fx3xxk0"]
+
+[ext_resource type="Script" uid="uid://chg11buoyvlpj" path="res://addons/TemplateCreator/Source/ControlModules/VariableInput.cs" id="1_f6grs"]
+
+[node name="VariableInputRow" type="VBoxContainer" unique_id=885708538 node_paths=PackedStringArray("NameEdit", "UsageLabel", "ValueEdit", "ErrorLabel")]
+theme_override_constants/separation = 5
+script = ExtResource("1_f6grs")
+NameEdit = NodePath("HeaderRow/NameBox/NameLabel")
+UsageLabel = NodePath("HeaderRow/UsageLabel")
+ValueEdit = NodePath("ValueEdit")
+ErrorLabel = NodePath("ErrorLabel")
+
+[node name="HeaderRow" type="HBoxContainer" parent="." unique_id=62165436]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NameBox" type="HBoxContainer" parent="HeaderRow" unique_id=476207479]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="OpenBrace" type="Label" parent="HeaderRow/NameBox" unique_id=1016929823]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.25, 1)
+text = "{"
+
+[node name="NameLabel" type="Label" parent="HeaderRow/NameBox" unique_id=579548314]
+unique_name_in_owner = true
+layout_mode = 2
+text = "VarName"
+
+[node name="CloseBrace" type="Label" parent="HeaderRow/NameBox" unique_id=512752891]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.25, 1)
+text = "}"
+
+[node name="UsageLabel" type="Label" parent="HeaderRow" unique_id=2045882826]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.64, 0.7, 1)
+theme_override_font_sizes/font_size = 11
+text = "0 uses"
+
+[node name="ValueEdit" type="LineEdit" parent="." unique_id=2012361033]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Enter value..."
+editable = false
+clear_button_enabled = true
+
+[node name="ErrorLabel" type="Label" parent="." unique_id=95207641]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(100, 1)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.45, 0.45, 1)
+theme_override_font_sizes/font_size = 11
+text = "Invalid value"
+autowrap_mode = 3

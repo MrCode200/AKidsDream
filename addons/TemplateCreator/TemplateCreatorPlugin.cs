@@ -1,4 +1,5 @@
 ﻿#if TOOLS
+using System.IO;
 using Addons.TemplateCreator.Source;
 using Godot;
 
@@ -11,6 +12,12 @@ public partial class TemplateCreatorPlugin : EditorPlugin
     
     public override void _EnterTree()
     {
+        if (!Directory.Exists(Constants.TemplateSavePathGlobal))
+        {
+            Directory.CreateDirectory(Constants.TemplateSavePathGlobal);
+            return;
+        }
+        
         _menu = new CreateTemplateContextMenu();
         AddContextMenuPlugin(EditorContextMenuPlugin.ContextMenuSlot.Filesystem, _menu);
     }
