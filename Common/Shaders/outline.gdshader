@@ -31,7 +31,7 @@ float check(sampler2D tex, vec2 from, vec2 size) {
 }
 
 void fragment() {
-    float outline = check(TEXTURE, UV, TEXTURE_PIXEL_SIZE) * (1.0 - gtz(COLOR.a));
+	float outline = check(TEXTURE, UV, TEXTURE_PIXEL_SIZE) * (1.0 - gtz(COLOR.a));
 	
 	float flicker = mix(
 		minimal_flickering_alpha,

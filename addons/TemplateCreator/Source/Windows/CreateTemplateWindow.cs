@@ -4,12 +4,12 @@ using System.IO;
 using System.Linq;
 using Addons.TemplateCreator.Resources;
 using Addons.TemplateCreator.Resources.TemplateObjectType;
+using Addons.TemplateCreator.Source.Common;
 using Godot;
 
 namespace Addons.TemplateCreator.Source;
 
 
-// TODO: CHECK: AutoIncrement File Name if FileName already exists in tree
 [Tool]
 public partial class CreateTemplateWindow : Window
 {
@@ -49,6 +49,7 @@ public partial class CreateTemplateWindow : Window
 	private TreeItem _lastSelectedTreeItem;
 	
 	private TemplateData _pendingSaveTemplateData;
+	private DuplicateTracker _duplicateTracker;
 	
 	private const string TemplateNameAlreadyExistsError = 
 		"Template name '{TemplateName}' already exists. Overwrite Template? (This CANNOT be undone)";
@@ -59,6 +60,8 @@ public partial class CreateTemplateWindow : Window
 	{
 		Utils.Utils.ApplyEditorTheme(FirstControlNode);
 		
+		_duplicateTracker = new DuplicateTracker(null, null);
+		
 		TemplateTree.SetColumnTitle(0, "Tree Preview");
 		TemplateTree.SetColumnTitleAlignment(0, HorizontalAlignment.Center);
 		
@@ -66,7 +69,7 @@ public partial class CreateTemplateWindow : Window
 		
 		TemplateTree.GuiInput += OnStructureTreeGuiInput;
 		TemplateTree.ItemSelected += OnStructureTreeItemSelected;
-		TemplateTree.DraggedItem += () => { _hasUnsavedChanges = true; };
+		TemplateTree.DraggedItem += OnDraggedItem;
 		
 		ItemNameEdit.TextChanged += OnItemNameEditTextChanged;
 		
@@ -137,6 +140,12 @@ public partial class CreateTemplateWindow : Window
 	}
 
 	//------ TREE OPERATIONS ------
+	private void OnDraggedItem()
+	{
+		_hasUnsavedChanges = true;
+		CheckAndDisplayDuplicateConflicts();
+	}
+
 	private void OnStructureTreeGuiInput(InputEvent @event)
 	{
 		if (@event is InputEventMouseButton mouseButton && mouseButton.ButtonIndex == MouseButton.Right && mouseButton.Pressed)
@@ -197,6 +206,9 @@ public partial class CreateTemplateWindow : Window
 				return;
 			}
 			
+			// Auto-increment name if duplicate exists
+			newInstance.Name = _duplicateTracker.GetUniqueName(newInstance.Name, parentDirectory);
+			
 			// Modification only done if Configuration successful
 			parentDirectory.AddChild(newInstance);
 			var newItem = selectedItem.CreateChild();
@@ -246,6 +258,9 @@ public partial class CreateTemplateWindow : Window
 		
 		UpdateVariableList();
 		_hasUnsavedChanges = true;
+		
+		// Revalidate conflicts after removal to clear error if item was causing conflict
+		CheckAndDisplayDuplicateConflicts();
 	}
 
 	private void RemoveAllChildrenFromMap(TreeItem item)
@@ -275,6 +290,9 @@ public partial class CreateTemplateWindow : Window
 		
 		templateObject.Name = newText;
 		selectedItem.SetText(0, newText + templateObject.FileExtension);
+		
+		// Check for rename conflicts
+		CheckAndDisplayDuplicateConflicts();
 		
 		UpdateVariableList();
 		_hasUnsavedChanges = true;
@@ -329,6 +347,19 @@ public partial class CreateTemplateWindow : Window
 				CollectVariablesFromTemplate(child, variables, visited);
 			}
 		}
+	}
+
+	//------ VALIDATION HELPERS ------
+	private bool CheckAndDisplayDuplicateConflicts()
+	{
+		if (_duplicateTracker.ValidateDuplicateInternalFileNames(TemplateTree, out var duplicateFilePaths))
+		{
+			ClearError();
+			return true;
+		}
+		
+		DisplayError($"Duplicate internal file names found: {string.Join(", ", duplicateFilePaths)}");
+		return false;
 	}
 
 	//------ SAVE & VALIDATION ------
@@ -420,6 +451,12 @@ public partial class CreateTemplateWindow : Window
 			error = "Template must contain at least one item";
 			return false;
 		}
+		
+		if (!_duplicateTracker.ValidateDuplicateInternalFileNames(TemplateTree, out var duplicateFilePaths))
+		{
+			error = $"Template has duplicate filenames: {string.Join(", ", duplicateFilePaths)}. Resolve rename conflicts before saving.";
+			return false;
+		}
     
 		error = "";
 		return true;
@@ -430,6 +467,11 @@ public partial class CreateTemplateWindow : Window
 		ErrorNotificationLabel.AddThemeColorOverride("font_color", Colors.Red);
 		ErrorNotificationLabel.Visible = true;
 		ErrorNotificationLabel.Text = error;
+	}
+	
+	private void ClearError()
+	{
+		ErrorNotificationLabel.Visible = false;
 	}
 	
 	private void DisplaySuccess(string message)

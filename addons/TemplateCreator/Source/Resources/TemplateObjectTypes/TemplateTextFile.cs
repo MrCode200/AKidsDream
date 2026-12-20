@@ -31,6 +31,11 @@ public partial class TemplateTextFile : TemplateObjectType
         
         return null;
     }
+    
+    public override string GetFileNameWithExtension(Dictionary<string, string> nameVarMap = null) 
+        => nameVarMap is not null 
+            ? InterpolateVarNames(Name + FileExtension, nameVarMap) 
+            : Name + FileExtension;
 
     public override string[] GetVarNames()
     {

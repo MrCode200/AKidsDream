@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using Addons.TemplateCreator.Resources;
 using Addons.TemplateCreator.Resources.TemplateObjectType;
+using Addons.TemplateCreator.Source.Common;
 using Godot;
 using Godot.Collections;
 
@@ -45,6 +46,7 @@ public partial class LoadTemplateWindow : Window
 
     private TemplateData _selectedTemplate;
     private readonly System.Collections.Generic.Dictionary<string, string> _filledVarNameMap = [];
+    private DuplicateTracker _duplicateTracker;
 
     private const string DeleteTemplateConfirmationText 
         = "Are you sure you want to delete the selected Template: '{templateName}' (´･ω･`)?";
@@ -52,6 +54,8 @@ public partial class LoadTemplateWindow : Window
     //------ LIFECYCLE ------
     public override void _Ready()
     {
+        _duplicateTracker = new DuplicateTracker(DisplayError, ClearError);
+        
         FillTemplateList();
 
         SearchEdit.TextChanged += OnSearchTextChanged;
@@ -82,6 +86,11 @@ public partial class LoadTemplateWindow : Window
         ErrorNotificationLabel.AddThemeColorOverride("font_color", Colors.Red);
         ErrorNotificationLabel.Visible = true;
         ErrorNotificationLabel.Text = error;
+    }
+    
+    private void ClearError()
+    {
+        ErrorNotificationLabel.Visible = false;
     }
 
     private void DisplaySuccess(string message)
@@ -156,8 +165,10 @@ public partial class LoadTemplateWindow : Window
     {
         foreach (var child in VariableRowContainer.GetChildren())
             child.QueueFree();
+        
+        var vars = templateData.Vars ?? [];
 
-        foreach (var varName in templateData.Vars)
+        foreach (var varName in vars)
         {
             var varInput = VariableInputContainer.Instantiate<VariableInput>();
             varInput.Init(varName);
@@ -165,7 +176,7 @@ public partial class LoadTemplateWindow : Window
             VariableRowContainer.AddChild(varInput);
         }
 
-        UpdateVariablesUI(0, templateData.Vars.Length);
+        UpdateVariablesUI(0, vars.Length);
         _filledVarNameMap.Clear();
     }
 
@@ -281,7 +292,7 @@ public partial class LoadTemplateWindow : Window
         if (!Path.Exists(ProjectSettings.GlobalizePath(SavePathEdit.Text)))
             errors.Add("Save path does not exist. Select a valid path. >:(");
             
-        var dups = ValidateDuplicateFiles();
+        var dups = _duplicateTracker.ValidateInstantiationConflicts(TemplateTree, SavePathEdit.Text, _filledVarNameMap);
         if (dups.Length > 0)
             errors.Add($"Duplicate files/directories found: {string.Join(", ", dups)}");
         
@@ -315,31 +326,6 @@ public partial class LoadTemplateWindow : Window
         
         DisplaySuccess($"Loaded Template '{_selectedTemplate.Name}' successfully!:)");
         EditorInterface.Singleton.GetResourceFilesystem().Scan();
-    }
-    
-    private string[] ValidateDuplicateFiles()
-    {
-        var globalPath = SavePathEdit.Text;
-
-        var existingFiles = new HashSet<string>();
-        CollectDuplicateFiles(_selectedTemplate.Root.Content, globalPath, existingFiles);
-
-        return [.. existingFiles];
-    }
-
-    private void CollectDuplicateFiles(Array<TemplateObjectType> templateObjects, string basePath, HashSet<string> existingFiles)
-    {
-        foreach (var templObj in templateObjects)
-        {
-            var fileName = templObj.GetFileNameWithExtension(true, _filledVarNameMap);
-            var fullPath = Path.Join(basePath, fileName);
-
-            if (Path.Exists(fullPath))
-                existingFiles.Add(fileName); // CHECK: Why prints here without .tres ?
-
-            if (templObj is TemplateDirectory templDir)
-                CollectDuplicateFiles(templDir.Content, fullPath, existingFiles);
-        }
     }
     
     // ------ UTILS -------

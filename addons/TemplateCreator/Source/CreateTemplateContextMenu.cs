@@ -1,6 +1,7 @@
 #if TOOLS
 using System.IO;
 using Godot;
+using Godot.Collections;
 
 namespace Addons.TemplateCreator.Source;
 
@@ -10,8 +11,10 @@ public partial class CreateTemplateContextMenu : EditorContextMenuPlugin
     private PopupMenu _popupMenuTemplateOptions;
     private string _selectedPath;
     
-    public override void _PopupMenu(string[] paths)
+    public override void _GetMenuOptions(Dictionary<StringName, Variant> data)
     {
+        var paths = (string[])data["selected_files"];
+        
         _selectedPath = paths.Length > 0 ? paths[0] : "";
         _selectedPath = ProjectSettings.GlobalizePath(_selectedPath);
         
@@ -20,7 +23,10 @@ public partial class CreateTemplateContextMenu : EditorContextMenuPlugin
         foreach (var name in TemplatesManager.GetAllTemplateNames())
         {
             _popupMenuTemplateOptions.AddItem(name);
+            if (_popupMenuTemplateOptions.GetItemCount() > Constants.MaxTemplatePopupMenuOptions)
+                break;
         }
+        
         if (_popupMenuTemplateOptions.GetItemCount() > 0)
             _popupMenuTemplateOptions.AddSeparator();
         

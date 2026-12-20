@@ -18,8 +18,8 @@ public abstract partial class TemplateObjectType : Resource
     public virtual string? Configure(Action onComplete = null) { onComplete?.Invoke(); return null; }
     public abstract void CreateFile(string parentDirPath, Dictionary<string, string> nameVarMap);
     
-    public string GetFileNameWithExtension(bool interpolated = false, Dictionary<string, string> nameVarMap = null) 
-        => $"{(interpolated ? InterpolateVarNames(Name, nameVarMap) : Name)}.{FileExtension}";
+    public virtual string GetFileNameWithExtension(Dictionary<string, string> nameVarMap = null) 
+        => $"{(nameVarMap is not null ? InterpolateVarNames(Name, nameVarMap) : Name)}.{FileExtension}";
 
     public virtual TemplateObjectType CreateInstance()
     {
