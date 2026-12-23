@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Ability" format=3 uid="uid://dy1qncgk1r3s1"]
+
+[ext_resource type="Script" uid="uid://bc2xq8b7msrkv" path="res://Entities/Units/Abilities/Ability.cs" id="1_ap7xm"]
+
+[resource]
+script = ExtResource("1_ap7xm")
+Description = null
+PoolName = null

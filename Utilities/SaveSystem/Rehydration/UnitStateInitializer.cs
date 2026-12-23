@@ -52,12 +52,12 @@ public static class UnitStateInitializer
 
         Log.Here()
             .Debug("Attempting to create unit '{UnitName}' at {TileLocation}",
-                state.UnitNamespacedKey, state.TileLocation);
+                state.UnitKey, state.TileLocation);
 
         if (!UnitOwnershipResolver.TryResolve(state, playerTeamRegistry, out var ownership))
             return false;
 
-        var unitKey = state.UnitNamespacedKey;
+        var unitKey = state.UnitKey;
         var unitScene = LoadUnitScene(unitKey);
         if (unitScene == null)
             return false;

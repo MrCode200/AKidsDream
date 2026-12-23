@@ -75,9 +75,11 @@ public partial class KingSlayerGameMode : Node, IGameMode
 
     private void SpawnKings(Board board, Node entityLayer)
     {
+        var kingPrefab = ResourceLoader.Load<PackedScene>(UnitPaths.KingScene);
+        
         foreach (var player in _playerTeamRegistry.GetAllPlayers())
         {
-            var newKing = Units.KingScene.Instantiate<Unit>();
+            var newKing = kingPrefab.Instantiate<Unit>();
             newKing.Init(
                 player,
                 player.OwnedOriginTile,

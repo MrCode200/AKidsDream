@@ -24,6 +24,7 @@ public partial class TemplateDisplayTree : Tree
         System.Collections.Generic.Dictionary<string, string> filledVarNameMap)
     {
         Clear();
+        _rootTemplate = templateData.Root;
         var rootItem = CreateItem();
         templateData.Root.ConfigureItem(this, rootItem, filledVarNameMap);
 

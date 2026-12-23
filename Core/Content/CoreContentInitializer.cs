@@ -25,21 +25,21 @@ public static class CoreContentInitializer
             DisplayName: "Soldier",
             Description: "Standard melee warrior",
             Icon: null,
-            Prefab: ResourceLoader.Load<PackedScene>("res://Core/Content/Units/Soldier/Soldier.tscn"),
-            DefaultStats: ResourceLoader.Load<UnitStatsData>("res://Core/Content/Units/Soldier/SoldierStats.tres")
+            Prefab: ResourceLoader.Load<PackedScene>(UnitPaths.SoldierScene),
+            DefaultStats: ResourceLoader.Load<UnitStatsData>(UnitPaths.SoldierStats)
         ));
 
         // Register core cards
-        var soldierCardData = ResourceLoader.Load<AbilityCardData>("res://Core/Content/Units/Soldier/SummonCard/SoldierCardData.tres");
+        var soldierCardData = ResourceLoader.Load<AbilityCardData>(CardPaths.SoldierCardData);
         if (soldierCardData != null)
         {
-            registrar.RegisterCard("spawn_soldier", new CardDefinition(
+            registrar.RegisterCard(CardIds.SpawnSoldier, new CardDefinition(
                 CardData: soldierCardData
             ));
         }
 
         // Register core game modes
-        registrar.RegisterGameMode("kingslayer", new GameModeDefinition(
+        registrar.RegisterGameMode(GameModeIds.KingSlayer, new GameModeDefinition(
             DisplayName: "King Slayer",
             Description: "Defeat the enemy king to win",
             Factory: ctx => new KingSlayerGameMode()
@@ -54,7 +54,7 @@ public static class CoreContentInitializer
         ));
 
         // Register core console commands
-        registrar.RegisterConsoleCommand("crud_unit_command", new ConsoleCommandDefinition(
+        registrar.RegisterConsoleCommand(CommandIds.CrudUnitCommand, new ConsoleCommandDefinition(
             Command: new UnitCrudConsoleCommands()
         ));
         

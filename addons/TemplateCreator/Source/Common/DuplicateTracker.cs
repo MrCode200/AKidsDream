@@ -26,7 +26,7 @@ public class DuplicateTracker(
     )
     {
         var duplicatePaths = new HashSet<string>();
-        CheckConflictsRecursive(templateTree.GetRootTemplate(), duplicatePaths);
+        CheckConflictsRecursive(templateTree.GetRootTemplate(), duplicatePaths, "", nameVarMap);
         
         if (duplicatePaths.Count <= 0)
         {

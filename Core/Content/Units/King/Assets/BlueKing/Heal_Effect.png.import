@@ -2,21 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtdt11kw1q4rd"
-path="res://.godot/imported/Heal.png-f8e3c01338d243f417a087b4088dc561.ctex"
+uid="uid://syalf6nf5smr"
+path="res://.godot/imported/Heal_Effect.png-db3e2cfc5fe6a3b769bf62e7fca485b6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Red Units/Monk/Heal.png"
-dest_files=["res://.godot/imported/Heal.png-f8e3c01338d243f417a087b4088dc561.ctex"]
+source_file="res://Core/Content/Units/King/Assets/BlueKing/Heal_Effect.png"
+dest_files=["res://.godot/imported/Heal_Effect.png-db3e2cfc5fe6a3b769bf62e7fca485b6.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

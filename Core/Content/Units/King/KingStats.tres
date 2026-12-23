@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="UnitStatsData" format=3 uid="uid://dwara8b3hk5rj"]
+
+[ext_resource type="Script" uid="uid://8ujfv88riuka" path="res://Entities/Units/Resources/UnitStatsData.cs" id="1_82s1a"]
+
+[resource]
+script = ExtResource("1_82s1a")

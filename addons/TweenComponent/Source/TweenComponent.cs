@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -405,7 +405,7 @@ public partial class TweenComponent : Node
 			try
 			{
 				BuildTween(blueprintToPlay);
-				EmitSignal(SignalName.StartedPlayingTween);
+				EmitSignal(SignalName.StartedPlayingTween, blueprintToPlay);
 				return ActiveTween;
 			}
 			catch (Exception e)
@@ -502,7 +502,7 @@ public partial class TweenComponent : Node
 	{
 		if (ActiveTween == null || !ActiveTween.IsRunning())
 		{
-			EmitSignal(SignalName.FinishedPlayingTween);
+			EmitSignal(SignalName.FinishedPlayingTween, ActiveTweenBlueprint);
 			return;
 		}		
 		ActiveTween.Stop();
@@ -519,7 +519,7 @@ public partial class TweenComponent : Node
 				break;
 		}
 		
-		EmitSignal(SignalName.FinishedPlayingTween);
+		EmitSignal(SignalName.FinishedPlayingTween, ActiveTweenBlueprint);
 		ActiveTween?.Kill();
 		ActiveTween = null; 
 		ActiveTweenBlueprint = null;

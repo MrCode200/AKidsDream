@@ -53,7 +53,7 @@ public partial class UnitCrudConsoleCommands : ConsoleCommandBase
         {
             UnitId = 0,
             OwnerId = playerIdInt,
-            UnitNamespacedKey = unitKey,
+            UnitKey = unitKey,
             TileLocation = new Vector2I(tileXInt, tileYInt),
             UnitStats = GD.Load<UnitStatsData>($"res://Entities//Units//{unitKey}//{unitKey}Stats.tres")
         };

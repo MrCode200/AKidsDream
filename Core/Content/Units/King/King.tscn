@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://dne4d5p1bi35h"]
+
+[ext_resource type="PackedScene" uid="uid://cmiql00ctnb8s" path="res://Entities/Units/BaseUnit/UnitBase.tscn" id="1_iiuhg"]
+[ext_resource type="Script" uid="uid://b14gay7t266tc" path="res://UI/PoolBar/Resources/PoolData.cs" id="2_van22"]
+[ext_resource type="Resource" uid="uid://bav7k5klltty6" path="res://Core/Content/Units/CommonAbilities/MovePool.tres" id="3_mf755"]
+[ext_resource type="Script" uid="uid://bc2xq8b7msrkv" path="res://Entities/Units/Abilities/Ability.cs" id="4_x3g7m"]
+[ext_resource type="Resource" uid="uid://dwt54bx28ktgy" path="res://Core/Content/Units/CommonAbilities/SquareMoveAbility.tres" id="5_o3t01"]
+[ext_resource type="Texture2D" uid="uid://dqx5y6k8u0bbo" path="res://Core/Content/Units/King/Assets/BlueKing/Idle.png" id="6_x3g7m"]
+[ext_resource type="Texture2D" uid="uid://d3qhn0kr0o0rw" path="res://Core/Content/Units/King/Assets/RedKing/Idle.png" id="7_o3t01"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swfk2"]
+atlas = ExtResource("6_x3g7m")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uurse"]
+atlas = ExtResource("6_x3g7m")
+region = Rect2(192, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c065a"]
+atlas = ExtResource("6_x3g7m")
+region = Rect2(384, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nuxus"]
+atlas = ExtResource("6_x3g7m")
+region = Rect2(576, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3a3me"]
+atlas = ExtResource("6_x3g7m")
+region = Rect2(768, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_owjmh"]
+atlas = ExtResource("6_x3g7m")
+region = Rect2(960, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7t8v0"]
+atlas = ExtResource("7_o3t01")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p2r8g"]
+atlas = ExtResource("7_o3t01")
+region = Rect2(192, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kd4qc"]
+atlas = ExtResource("7_o3t01")
+region = Rect2(384, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6yxya"]
+atlas = ExtResource("7_o3t01")
+region = Rect2(576, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kytp5"]
+atlas = ExtResource("7_o3t01")
+region = Rect2(768, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t14vw"]
+atlas = ExtResource("7_o3t01")
+region = Rect2(960, 0, 192, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_swfk2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swfk2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uurse")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c065a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nuxus")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3a3me")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owjmh")
+}],
+"loop": 1,
+"name": &"BlueIdle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7t8v0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2r8g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kd4qc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6yxya")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kytp5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t14vw")
+}],
+"loop": 1,
+"name": &"RedIdle",
+"speed": 5.0
+}]
+
+[node name="King" unique_id=1080513067 instance=ExtResource("1_iiuhg")]
+
+[node name="AbilityComponent" parent="." index="3" unique_id=509071314]
+InitialPoolDatas = Array[ExtResource("2_van22")]([ExtResource("3_mf755")])
+InitialAbilityDatas = Array[ExtResource("4_x3g7m")]([ExtResource("5_o3t01")])
+
+[node name="AnimatedSprite2D" parent="." index="5" unique_id=452479933]
+sprite_frames = SubResource("SpriteFrames_swfk2")
+animation = &"RedIdle"

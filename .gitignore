@@ -70,3 +70,7 @@ _ReSharper*/
 *.suo
 *.userosscache
 *.sln.docstates
+
+# Addons to exclude
+addons/at-icons/
+addons/ziva_agent/

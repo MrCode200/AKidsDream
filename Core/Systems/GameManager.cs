@@ -354,7 +354,7 @@ public partial class GameManager : Node2D
         InitializeRegistries(gcp.Players, gcp.Teams, gcp.TeamRelations);
         InitializeNewBoard(gcp);
         InitializeControllers(gcp.Players);
-        GameModeLoader.Init(gcp.GameMode, _gameContext);
+        GameModeLoader.Init(gcp.GameMode, _gameContext, true);
 
         _log.Here().Debug("New game created successfully");
     }

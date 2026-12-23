@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="TemplateData" format=3 uid="uid://cdhgdxgms7tof"]
+
+[ext_resource type="Script" uid="uid://ig66h8tf8jl6" path="res://addons/TemplateCreator/Source/Resources/TemplateObjectTypes/TemplateObjectType.cs" id="1_2qriy"]
+[ext_resource type="Texture2D" uid="uid://dw76hqj2wywp3" path="res://addons/TemplateCreator/Assets/file.svg" id="2_7nu8x"]
+[ext_resource type="Script" uid="uid://bx5cc722m0oht" path="res://addons/TemplateCreator/Source/Resources/TemplateObjectTypes/TemplateTextFile.cs" id="3_3oke8"]
+[ext_resource type="Texture2D" uid="uid://cllk32x5uqk51" path="res://addons/TemplateCreator/Assets/FolderIcon.png" id="4_36d3f"]
+[ext_resource type="Script" uid="uid://d24q4buv0exmy" path="res://addons/TemplateCreator/Source/Resources/TemplateObjectTypes/TemplateDirectory.cs" id="5_e4utc"]
+[ext_resource type="Script" uid="uid://c65vkv66tuob2" path="res://addons/TemplateCreator/Source/Resources/TemplateObjectTypes/TemplateRoot.cs" id="6_eabxl"]
+[ext_resource type="Script" uid="uid://cu46rhdoe6ieo" path="res://addons/TemplateCreator/Source/Resources/TemplateData.cs" id="7_wnppe"]
+
+[sub_resource type="Resource" id="Resource_2qriy"]
+script = ExtResource("3_3oke8")
+SelectedFileExtension = ".txt"
+Name = "{f}"
+ItemIcon = ExtResource("2_7nu8x")
+metadata/_custom_type_script = "uid://bx5cc722m0oht"
+
+[sub_resource type="Resource" id="Resource_7nu8x"]
+script = ExtResource("5_e4utc")
+Name = "{o}"
+ItemIcon = ExtResource("4_36d3f")
+metadata/_custom_type_script = "uid://d24q4buv0exmy"
+
+[sub_resource type="Resource" id="Resource_3oke8"]
+script = ExtResource("5_e4utc")
+Name = "{f}"
+ItemIcon = ExtResource("4_36d3f")
+metadata/_custom_type_script = "uid://d24q4buv0exmy"
+
+[sub_resource type="Resource" id="Resource_36d3f"]
+script = ExtResource("3_3oke8")
+SelectedFileExtension = ".txt"
+Name = "{o}"
+ItemIcon = ExtResource("2_7nu8x")
+metadata/_custom_type_script = "uid://bx5cc722m0oht"
+
+[sub_resource type="Resource" id="Resource_e4utc"]
+script = ExtResource("5_e4utc")
+Content = Array[ExtResource("1_2qriy")]([SubResource("Resource_2qriy"), SubResource("Resource_7nu8x"), SubResource("Resource_3oke8"), SubResource("Resource_36d3f")])
+Name = "test"
+ItemIcon = ExtResource("4_36d3f")
+metadata/_custom_type_script = "uid://d24q4buv0exmy"
+
+[sub_resource type="Resource" id="Resource_eabxl"]
+script = ExtResource("6_eabxl")
+Content = Array[ExtResource("1_2qriy")]([SubResource("Resource_e4utc")])
+
+[resource]
+script = ExtResource("7_wnppe")
+Name = "sdf"
+Vars = PackedStringArray("f", "o")
+Root = SubResource("Resource_eabxl")

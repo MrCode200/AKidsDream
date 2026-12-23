@@ -2,21 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://l2tebtcmt4wd"
-path="res://.godot/imported/Run.png-e01e22a9842bbb996981b1916fd27fd2.ctex"
+uid="uid://d3qhn0kr0o0rw"
+path="res://.godot/imported/Idle.png-f052d5d361d5f7a99d6f431a8ca4a21a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Blue Units/Monk/Run.png"
-dest_files=["res://.godot/imported/Run.png-e01e22a9842bbb996981b1916fd27fd2.ctex"]
+source_file="res://Core/Content/Units/King/Assets/RedKing/Idle.png"
+dest_files=["res://.godot/imported/Idle.png-f052d5d361d5f7a99d6f431a8ca4a21a.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0
