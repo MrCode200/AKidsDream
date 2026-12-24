@@ -1,5 +1,6 @@
 using System;
 using AKidsDream.Commands;
+using AKidsDream.Core.Content;
 using AKidsDream.Utilities.Logging;
 using AKidsDream.Managers.SaveSystems;
 using Godot;
@@ -15,15 +16,15 @@ public interface IGameMode
 
 public partial class GameModeLoader : Node
 {
-    private string _gameModeName;
     private Node _gameModeNode;
     private IGameMode _gameMode;
-    private readonly ILogger _logger = GameLogger.For(typeof(GameModeLoader));
-
-
+    private GameModeDefinition _gameModeDefinition;
+    
     public Node GameModeNode => _gameModeNode;
     public IGameMode GameMode => _gameMode;
-    public string GameModeName => _gameModeName;
+    public string GameModeName => _gameModeDefinition.DisplayName;
+    public GameModeDefinition GameModeDefinition => _gameModeDefinition;
+
     public void Init(string mode, GameContext ctx, bool isNewGame = false)
     {
         var gameModeDef = Global.GameModeRegistry.Get(mode);
@@ -36,9 +37,9 @@ public partial class GameModeLoader : Node
             throw new Exception($"Game mode {mode} is not of type node");
         
         AddChild(node);
-        
+
+        _gameModeDefinition = gameModeDef;
         _gameModeNode = node;
         _gameMode = gameMode;
-        _gameModeName = mode;
     }
 }

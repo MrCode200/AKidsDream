@@ -15,28 +15,30 @@ namespace AKidsDream.Util.Identifiers.Commands;
 
 public partial class UnitCrudConsoleCommands : ConsoleCommandBase<UnitCrudConsoleCommands>
 {
-    private static readonly string[] ValidUnitNames = Global.UnitRegistry.GetAllKeys().Select(u => u.ToString()).ToArray();
-    
+    private static readonly string[] ValidUnitNames =
+        Global.UnitRegistry.GetAllKeys().Select(u => u.ToString()).ToArray();
+
     private GameContext _context = null!;
 
-    public override void Init(GameContext context)
+    public override void Init(GameContext context, ConsoleRegistrar registrar)
     {
         _context = context;
-        
-        LimboConsole.RegisterCommand(new Callable(this, nameof(CreateUnit)),
+
+        registrar.RegisterCommand(new Callable(this, nameof(CreateUnit)),
             "unit create", "Creates a unit at a specified tile location");
-        LimboConsole.AddArgumentAutocompleteSource("unit create", 0, 
+        registrar.AddArgumentAutocompleteSource("unit create", 0,
             Callable.From(() => ValidUnitNames));
-        LimboConsole.AddArgumentAutocompleteSource("unit create", 1, 
+        registrar.AddArgumentAutocompleteSource("unit create", 1,
             Callable.From(() => _context.PlayerTeamRegistry
                 .GetAllPlayers()
                 .Select(p => p.PlayerId.Value)
-                .ToArray()));
+                .ToArray())
+        );
     }
 
-    public override void Exit()
+    public override void Exit(ConsoleRegistrar registrar)
     {
-        LimboConsole.UnregisterCommand("unit create");
+        registrar.UnregisterCommand("unit create");
     }
 
     // -- Console Commands --
@@ -58,7 +60,7 @@ public partial class UnitCrudConsoleCommands : ConsoleCommandBase<UnitCrudConsol
             UnitId = 0,
             OwnerId = playerIdInt,
             UnitKey = unitKey,
-            TileLocation = new Vector2I(tileX, tileY),  
+            TileLocation = new Vector2I(tileX, tileY),
             UnitStats = unitDefinition.DefaultStats
         };
 
@@ -79,7 +81,8 @@ public partial class UnitCrudConsoleCommands : ConsoleCommandBase<UnitCrudConsol
         }
         else
         {
-            Log.Here().Err("Failed to create unit. CreatedUnits.Count == 0, unitStateData: {UnitStateData}", unitStateData);
+            Log.Here().Err("Failed to create unit. CreatedUnits.Count == 0, unitStateData: {UnitStateData}",
+                unitStateData);
             LimboConsole.Error("Failed to create unit");
         }
     }

@@ -16,8 +16,8 @@ public abstract partial class ConsoleCommandBase<T> : GodotObject, IConsoleComma
 {
     protected static readonly ILogger Log = GameLogger.For(typeof(T));
 
-    public abstract void Init(GameContext context);
-    public abstract void Exit();
+    public abstract void Init(GameContext context, ConsoleRegistrar registrar);
+    public abstract void Exit(ConsoleRegistrar registrar);
     
     // --- Print Methods ---
     private static void PrintError(string raw, Type finalType, string error)

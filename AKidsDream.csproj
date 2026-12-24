@@ -15,6 +15,44 @@
         <PackageReference Include="LimboConsole.Sharp" Version="0.0.1-beta-010" />
     </ItemGroup>
     <ItemGroup>
+        <Content Include="addons\limbo_console\ascii_art.gd" />
+        <Content Include="addons\limbo_console\ascii_art.gd.uid" />
+        <Content Include="addons\limbo_console\builtin_commands.gd" />
+        <Content Include="addons\limbo_console\builtin_commands.gd.uid" />
+        <Content Include="addons\limbo_console\command_entry.gd" />
+        <Content Include="addons\limbo_console\command_entry.gd.uid" />
+        <Content Include="addons\limbo_console\command_history.gd" />
+        <Content Include="addons\limbo_console\command_history.gd.uid" />
+        <Content Include="addons\limbo_console\config_mapper.gd" />
+        <Content Include="addons\limbo_console\config_mapper.gd.uid" />
+        <Content Include="addons\limbo_console\console_options.gd" />
+        <Content Include="addons\limbo_console\console_options.gd.uid" />
+        <Content Include="addons\limbo_console\CONTRIBUTING.md" />
+        <Content Include="addons\limbo_console\export_plugin.gd" />
+        <Content Include="addons\limbo_console\export_plugin.gd.uid" />
+        <Content Include="addons\limbo_console\history_gui.gd" />
+        <Content Include="addons\limbo_console\history_gui.gd.uid" />
+        <Content Include="addons\limbo_console\LICENSE.md" />
+        <Content Include="addons\limbo_console\limbo_console.gd" />
+        <Content Include="addons\limbo_console\limbo_console.gd.uid" />
+        <Content Include="addons\limbo_console\plugin.cfg" />
+        <Content Include="addons\limbo_console\plugin.gd" />
+        <Content Include="addons\limbo_console\plugin.gd.uid" />
+        <Content Include="addons\limbo_console\README.md" />
+        <Content Include="addons\limbo_console\res\default_theme.tres" />
+        <Content Include="addons\limbo_console\res\fonts\LICENSE.md" />
+        <Content Include="addons\limbo_console\res\fonts\monaspace_argon_bold.otf" />
+        <Content Include="addons\limbo_console\res\fonts\monaspace_argon_bold.otf.import" />
+        <Content Include="addons\limbo_console\res\fonts\monaspace_argon_bold_italic.otf" />
+        <Content Include="addons\limbo_console\res\fonts\monaspace_argon_bold_italic.otf.import" />
+        <Content Include="addons\limbo_console\res\fonts\monaspace_argon_italic.otf" />
+        <Content Include="addons\limbo_console\res\fonts\monaspace_argon_italic.otf.import" />
+        <Content Include="addons\limbo_console\res\fonts\monaspace_argon_medium.otf" />
+        <Content Include="addons\limbo_console\res\fonts\monaspace_argon_medium.otf.import" />
+        <Content Include="addons\limbo_console\res\fonts\monaspace_argon_regular.otf" />
+        <Content Include="addons\limbo_console\res\fonts\monaspace_argon_regular.otf.import" />
+        <Content Include="addons\limbo_console\util.gd" />
+        <Content Include="addons\limbo_console\util.gd.uid" />
         <Content Include="addons\TemplateCreator\Assets\CreateTemplateIcon.svg" />
         <Content Include="addons\TemplateCreator\Assets\CreateTemplateIconBig.svg" />
         <Content Include="addons\TemplateCreator\Assets\FolderIcon.png" />
