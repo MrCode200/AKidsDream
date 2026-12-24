@@ -36,6 +36,7 @@ metadata/_custom_type_script = "uid://8ujfv88riuka"
 [node name="GameManager" type="Node2D" unique_id=402806751 node_paths=PackedStringArray("ControllerFactory", "GameBoard", "CommandExecutor", "AbilityVisualizer", "ConsoleManager", "EntityLayer", "GameLoopManager", "BlockingManager", "CardManager", "PlayerHand", "GameModeLoader")]
 script = ExtResource("1_ypqj4")
 LoadFileName = "NewSave.tres"
+SaveOnExit = false
 ControllerFactory = NodePath("SystemsLayer/ControllerFactory")
 GameBoard = NodePath("SystemsLayer/Board")
 CommandExecutor = NodePath("SystemsLayer/CommandExecutor")

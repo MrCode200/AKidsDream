@@ -10,31 +10,34 @@ public partial class GameModeConsoleCommands : ConsoleCommandBase<GameModeConsol
 {
     private GameContext _context = null!;
     
-    public override void Init(GameContext context)
+    public override void Init(GameContext context, ConsoleRegistrar registrar)
     {
         _context = context;
         
-        LimboConsole.AddAlias("gm", "game_mode");
-        LimboConsole.AddAlias("ong", "on_new_game");
+        registrar.AddAlias("gm", "game_mode");
+        registrar.AddAlias("ong", "on_new_game");
         
-        LimboConsole.RegisterCommand(new Callable(this, nameof(GetGameMode)), "game_mode get", 
+        registrar.RegisterCommand(new Callable(this, nameof(GetGameMode)), "game_mode get", 
             "Returns the current active game mode.");
-        LimboConsole.RegisterCommand(new Callable(this, nameof(OnNewGame)), "game_mode on_new_game", 
+        registrar.RegisterCommand(new Callable(this, nameof(OnNewGame)), "game_mode on_new_game", 
             "Runs the the OnNewGame function of the GameMode.");
     }
 
-    public override void Exit()
+    public override void Exit(ConsoleRegistrar registrar)
     {
-        LimboConsole.RemoveAlias("gm");
-        LimboConsole.RemoveAlias("ong");
-        LimboConsole.UnregisterCommand("game_mode get");
-        LimboConsole.UnregisterCommand("game_mode on_new_game");
+        registrar.RemoveAlias("gm");
+        registrar.RemoveAlias("ong");
+        registrar.UnregisterCommand("game_mode get");
+        registrar.UnregisterCommand("game_mode on_new_game");
     }
     
     public void GetGameMode()
     {
-        LimboConsole.Info($"GameMode: {_context.GameModeLoader.GameModeName}");
         LimboConsole.PrintBoxed(_context.GameModeLoader.GameModeName);
+        
+        LimboConsole.Info($"GameMode: {_context.GameModeLoader.GameModeDefinition.DisplayName}");
+        LimboConsole.Info($"ID: {_context.GameModeLoader.GameModeDefinition.Id}");
+        LimboConsole.Info($"Description:" + _context.GameModeLoader.GameModeDefinition.Description);
     }
 
     public void OnNewGame()

@@ -43,7 +43,7 @@ public static class CoreContentInitializer
         {
             registrar.RegisterCard(CardIds.SpawnSoldier, new CardDefinition(
                 CardData: soldierCardData
-            ));
+                ));
         }
         
         // Register core game modes
