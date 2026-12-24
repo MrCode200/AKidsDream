@@ -5,12 +5,14 @@
         <LangVersion>14.0</LangVersion>
     </PropertyGroup>
     <ItemGroup>
+        <PackageReference Include="LimboConsole.Sharp" Version="0.0.1-beta-010" />
         <PackageReference Include="Serilog" Version="4.4.0" />
         <PackageReference Include="Serilog.Enrichers.CallerInfo" Version="1.0.6" />
         <PackageReference Include="Serilog.Expressions" Version="5.0.0" />
         <PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
         <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
         <PackageReference Include="Serilog.Sinks.GodotConsole" Version="1.2.0" />
+        <PackageReference Include="LimboConsole.Sharp" Version="0.0.1-beta-010" />
     </ItemGroup>
     <ItemGroup>
         <Content Include="addons\TemplateCreator\Assets\CreateTemplateIcon.svg" />

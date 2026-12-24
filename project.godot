@@ -23,9 +23,9 @@ buses/default_bus_layout="uid://clcin2ukd0ry1"
 [autoload]
 
 EventBus="*uid://bjmcgayj4xwls"
-Console="*uid://ouiu5xh1cs8n"
 ConsoleCS="*uid://bdi2oxut3dsra"
 AudioManager="*uid://dqlar4v0j4515"
+LimboConsole="*res://addons/limbo_console/limbo_console.gd"
 
 [display]
 
@@ -38,7 +38,7 @@ project/assembly_name="AKidsDream"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/TemplateCreator/plugin.cfg", "res://addons/TweenComponent/plugin.cfg", "res://addons/console/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg")
+enabled=PackedStringArray("res://addons/TemplateCreator/plugin.cfg", "res://addons/TweenComponent/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg", "res://addons/limbo_console/plugin.cfg")
 
 [input]
 
@@ -211,6 +211,69 @@ CameraZoomOut={
 "canceled": false,
 "pressed": false,
 "double_click": false,
+"script": null
+)]
+}
+limbo_console_toggle={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": 16,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 96,
+"physical_keycode": 0,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+limbo_auto_complete_reverse={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": 16,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": true,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 4194306,
+"physical_keycode": 0,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+limbo_console_search_history={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": 16,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": true,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 82,
+"physical_keycode": 0,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
 "script": null
 )]
 }

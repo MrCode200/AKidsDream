@@ -25,6 +25,7 @@ public partial class Unit : CharacterBody2D, IAbilityCaster
 	public string CasterName => UnitTypeName.ToString(); // IAbilityCaster interface
 
 	[Export] public StringName UnitTypeName;
+	public string DisplayName { get; private set; }
 
 	[Export] public int TeamIdInt;
 	[Export] public int OwnerIdInt;
@@ -69,7 +70,8 @@ public partial class Unit : CharacterBody2D, IAbilityCaster
 		Vector2I tileLocation,
 		Board board,
 		UnitStatsData? unitStats = null,
-		UnitId? unitId = null
+		UnitId? unitId = null,
+		string? displayName = null
 	)
 	{
 		UnitId = unitId ?? UnitId.GetNextId();
@@ -79,6 +81,7 @@ public partial class Unit : CharacterBody2D, IAbilityCaster
 		OwnerIdInt = ownerPlayerData.PlayerId.Value;
 		TeamIdInt = ownerPlayerData.TeamId.Value;
 		TileLocation = tileLocation;
+		DisplayName = displayName ?? UnitTypeName.ToString();
 		Position = Board.TileToWorldPosition(TileLocation);
 
 		if (unitStats is not null)

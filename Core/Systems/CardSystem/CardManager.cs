@@ -281,6 +281,7 @@ public partial class CardManager : Node2D, IBlockable
 
         var mousePos = GetGlobalMousePosition();
         var mouseTile = Board.WorldPositionToTilePosition(mousePos);
+        GD.Print("Mouse tile: ", mouseTile);
 
         if (_lastTargetTile.HasValue && _lastTargetTile.Value == mouseTile) return;
 

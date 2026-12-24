@@ -1,4 +1,5 @@
 #nullable enable
+using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using AKidsDream.Utilities.Logging;
@@ -324,9 +325,10 @@ public partial class Board : Node2D
     /// <returns>Vector2I from the specified world position.</returns>
     public static Vector2I WorldPositionToTilePosition(Vector2 worldPosition)
     {
+        // Math.Floor cuz else rounds towards 0 not -inf, creating 2 rows/columns where its 0 ~
         var tilePosition = new Vector2I(
-            (int)(worldPosition.X / Global.TileSize),
-            (int)(worldPosition.Y / Global.TileSize)
+            (int)Math.Floor(worldPosition.X / Global.TileSize),
+            (int)Math.Floor(worldPosition.Y / Global.TileSize)
         );
 
         return tilePosition;

@@ -67,85 +67,126 @@ public class GameCreationPayload
 
 	public static string testingFile = """
 									   [gd_resource type="Resource" format=3]
-
+									   
 									   [ext_resource type="Script" path="res://Entities/Board/Resources/BoardState.cs" id="1_vp3i7"]
 									   [ext_resource type="Script" path="res://Core/Systems/TeamSystem/Resources/PlayerData.cs" id="2_ucnw2"]
 									   [ext_resource type="Script" path="res://Core/Systems/TeamSystem/Resources/TeamData.cs" id="3_4n8g7"]
+									   [ext_resource type="Script" path="res://Entities/Units/Abilities/Patterns/RectPattern.cs" id="3_ucnw2"]
 									   [ext_resource type="Script" path="res://Utilities/SaveSystem/Resources/UnitStateData.cs" id="4_dm7om"]
 									   [ext_resource type="Script" path="res://Entities/Units/Resources/UnitStatsData.cs" id="5_jsx6i"]
 									   [ext_resource type="Script" path="res://Utilities/SaveSystem/Resources/GameStateData.cs" id="6_nptp8"]
 									   
-									   [sub_resource type="Resource" id="Resource_e3xci"]
+									   [sub_resource type="Resource" id="Resource_4n8g7"]
 									   script = ExtResource("1_vp3i7")
-									   Width = 12
-
+									   
+									   [sub_resource type="Resource" id="Resource_dm7om"]
+									   script = ExtResource("3_ucnw2")
+									   Size = Vector2i(9, 2)
+									   FromCenter = true
+									   
 									   [sub_resource type="Resource" id="Resource_r6a1v"]
 									   script = ExtResource("2_ucnw2")
 									   PlayerIdInt = 1
 									   Name = "MrMagic"
 									   TeamIdInt = 1
 									   ControllerKey = "core:player_interaction_controller"
+									   OwnedOriginTile = Vector2i(4, 8)
+									   OwnedAreaPatter = SubResource("Resource_dm7om")
+									   PlayerHand = Array[String](["", "", ""])
 									   Mana = 10
-
+									   
+									   [sub_resource type="Resource" id="Resource_jsx6i"]
+									   script = ExtResource("3_ucnw2")
+									   Size = Vector2i(9, 4)
+									   FromCenter = true
+									   
 									   [sub_resource type="Resource" id="Resource_ojjb5"]
 									   script = ExtResource("2_ucnw2")
 									   PlayerIdInt = 2
 									   Name = "MrSorceress"
 									   TeamIdInt = 2
-									   ControllerKey = "core:player_interaction_controller"
 									   UnitColor = 1
+									   ControllerKey = "core:player_interaction_controller"
+									   OwnedOriginTile = Vector2i(4, 0)
+									   OwnedAreaPatter = SubResource("Resource_jsx6i")
 									   Mana = 10
-
+									   
 									   [sub_resource type="Resource" id="Resource_xurp1"]
 									   script = ExtResource("3_4n8g7")
 									   TeamIdInt = 1
-
+									   
 									   [sub_resource type="Resource" id="Resource_lnyo5"]
 									   script = ExtResource("3_4n8g7")
 									   TeamIdInt = 2
-
-									   [sub_resource type="Resource" id="Resource_vp3i7"]
+									   
+									   [sub_resource type="Resource" id="Resource_nptp8"]
 									   script = ExtResource("5_jsx6i")
 									   MaxHealth = 2
 									   Health = 2
 									   metadata/_custom_type_script = "uid://8ujfv88riuka"
-
-									   [sub_resource type="Resource" id="Resource_ucnw2"]
+									   
+									   [sub_resource type="Resource" id="Resource_e3xci"]
 									   script = ExtResource("4_dm7om")
 									   UnitId = 1
 									   OwnerId = 1
 									   UnitKey = "core:soldier"
 									   TileLocation = Vector2i(5, 6)
-									   UnitStats = SubResource("Resource_vp3i7")
-
-									   [sub_resource type="Resource" id="Resource_4n8g7"]
+									   UnitStats = SubResource("Resource_nptp8")
+									   
+									   [sub_resource type="Resource" id="Resource_5tyxt"]
 									   script = ExtResource("5_jsx6i")
 									   MaxHealth = 2
 									   Health = 2
 									   metadata/_custom_type_script = "uid://8ujfv88riuka"
-
-									   [sub_resource type="Resource" id="Resource_dm7om"]
+									   
+									   [sub_resource type="Resource" id="Resource_rt0el"]
 									   script = ExtResource("4_dm7om")
 									   UnitId = 2
 									   OwnerId = 2
 									   UnitKey = "core:soldier"
 									   TileLocation = Vector2i(4, 5)
-									   UnitStats = SubResource("Resource_4n8g7")
-
-									   [sub_resource type="Resource" id="Resource_jsx6i"]
+									   UnitStats = SubResource("Resource_5tyxt")
+									   
+									   [sub_resource type="Resource" id="Resource_d285m"]
 									   script = ExtResource("5_jsx6i")
 									   MaxHealth = 2
 									   Health = 2
 									   metadata/_custom_type_script = "uid://8ujfv88riuka"
-
-									   [sub_resource type="Resource" id="Resource_nptp8"]
+									   
+									   [sub_resource type="Resource" id="Resource_ilc51"]
 									   script = ExtResource("4_dm7om")
 									   UnitId = 3
 									   OwnerId = 1
 									   UnitKey = "core:soldier"
 									   TileLocation = Vector2i(6, 6)
-									   UnitStats = SubResource("Resource_jsx6i")
-
+									   UnitStats = SubResource("Resource_d285m")
+									   
+									   [sub_resource type="Resource" id="Resource_3lsa7"]
+									   resource_local_to_scene = true
+									   script = ExtResource("5_jsx6i")
+									   metadata/_custom_type_script = "uid://8ujfv88riuka"
+									   
+									   [sub_resource type="Resource" id="Resource_ha7qj"]
+									   script = ExtResource("4_dm7om")
+									   UnitId = 4
+									   OwnerId = 1
+									   UnitKey = "King"
+									   TileLocation = Vector2i(4, 8)
+									   UnitStats = SubResource("Resource_3lsa7")
+									   
+									   [sub_resource type="Resource" id="Resource_4mw67"]
+									   resource_local_to_scene = true
+									   script = ExtResource("5_jsx6i")
+									   metadata/_custom_type_script = "uid://8ujfv88riuka"
+									   
+									   [sub_resource type="Resource" id="Resource_ka16e"]
+									   script = ExtResource("4_dm7om")
+									   UnitId = 5
+									   OwnerId = 2
+									   UnitKey = "King"
+									   TileLocation = Vector2i(4, 0)
+									   UnitStats = SubResource("Resource_4mw67")
+									   
 									   [resource]
 									   script = ExtResource("6_nptp8")
 									   GameMode = "KingSlayer"
@@ -155,21 +196,23 @@ public class GameCreationPayload
 									   2: SubResource("Resource_ojjb5")
 									   })
 									   ActivePlayerIdInt = 1
-									   BoardStateData = SubResource("Resource_e3xci")
+									   BoardState = SubResource("Resource_4n8g7")
 									   PlayerData = Array[ExtResource("2_ucnw2")]([SubResource("Resource_r6a1v"), SubResource("Resource_ojjb5")])
 									   TeamData = Array[ExtResource("3_4n8g7")]([SubResource("Resource_xurp1"), SubResource("Resource_lnyo5")])
 									   _teamRelations = Dictionary[Vector2i, int]({
 									   Vector2i(1, 2): 1,
 									   Vector2i(2, 1): 1
 									   })
-									   UnitStateResources = Array[ExtResource("4_dm7om")]([SubResource("Resource_ucnw2"), SubResource("Resource_dm7om"), SubResource("Resource_nptp8")])
-
+									   UnitStateResources = Array[ExtResource("4_dm7om")]([SubResource("Resource_e3xci"), SubResource("Resource_rt0el"), SubResource("Resource_ilc51"), SubResource("Resource_ha7qj"), SubResource("Resource_ka16e")])
+									   
 									   """;
 }
 
 // TODO:
 // Make its processing happen first, over all other nodes... as it may be called through Instance etc...
 // SOLUTION: use await ToSignal() in _Ready() (not ideal or good enough?)
+
+// TODO: Drawing/(Ability)Visualization should be handled externally through signals (such that ability casting / card selection and co do not call for draw operations)
 
 // TODO: Make OnAbilitySelectedState handle failure of cast (what to do with tiles...) (stay selected, later add back key/btn to ability tiles?)
 
@@ -229,6 +272,7 @@ public partial class GameManager : Node2D
             GameBoard,
             EventBus.Instance,
             GameLoopManager,
+            GameModeLoader,
             AbilityVisualizer,
             AudioManager,
             BlockingManager,

@@ -21,7 +21,7 @@ public partial class UnitStateData : Resource
         {
             UnitId = unit.UnitId.Value,
             OwnerId = unit.OwnerIdInt,
-            UnitKey = unit.ToString(),
+            UnitKey = unit.UnitTypeName.ToString(),
             TileLocation = unit.TileLocation,
             UnitStats = (UnitStatsData)unit.UnitStats.Duplicate()
         };

@@ -80,7 +80,7 @@ public static class SaveLoadManager
         
         var state = new GameStateData
         {
-            GameMode = gameModeLoader.GetCurrentGameMode(),
+            GameMode = gameModeLoader.GameModeName,
             GameRound = gameLoopManager.CurrentRound,
             PlayerTurnOrder = gameLoopManager.PlayerTurnOrder(),
             ActivePlayerIdInt = gameLoopManager.ActivePlayerId.Value,

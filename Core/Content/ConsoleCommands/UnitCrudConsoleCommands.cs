@@ -8,13 +8,13 @@ using Godot.Collections;
 using AKidsDream.Utilities;
 using AKidsDream.Managers.SaveSystems;
 using AKidsDream.Managers.SaveSystems.Rehydration;
+using Limbo.Console.Sharp;
 using Serilog;
 
 namespace AKidsDream.Util.Identifiers.Commands;
 
-public partial class UnitCrudConsoleCommands : ConsoleCommandBase
+public partial class UnitCrudConsoleCommands : ConsoleCommandBase<UnitCrudConsoleCommands>
 {
-    private static readonly ILogger Log = GameLogger.For(typeof(UnitCrudConsoleCommands));
     private static readonly string[] ValidUnitNames = Global.UnitRegistry.GetAllKeys().Select(u => u.ToString()).ToArray();
     
     private GameContext _context = null!;
@@ -23,46 +23,49 @@ public partial class UnitCrudConsoleCommands : ConsoleCommandBase
     {
         _context = context;
         
-        Console.AddCommand("create_unit", new Callable(this, nameof(CreateUnit)),
-            ["unitName", "playerId", "teamId", "tileX", "tileY"],
-            5, "Create a unit at specified tile location");
-        Console.AddCommandAutocompleteList("create_unit", ValidUnitNames);
-        Log.Here().Debug("Registered command 'create_unit'");
+        LimboConsole.RegisterCommand(new Callable(this, nameof(CreateUnit)),
+            "unit create", "Creates a unit at a specified tile location");
+        LimboConsole.AddArgumentAutocompleteSource("unit create", 0, 
+            Callable.From(() => ValidUnitNames));
+        LimboConsole.AddArgumentAutocompleteSource("unit create", 1, 
+            Callable.From(() => _context.PlayerTeamRegistry
+                .GetAllPlayers()
+                .Select(p => p.PlayerId.Value)
+                .ToArray()));
     }
 
     public override void Exit()
     {
-        Console.RemoveCommand("create_unit");
-        Log.Here().Debug("Unregistered command 'create_unit'");
+        LimboConsole.UnregisterCommand("unit create");
     }
 
     // -- Console Commands --
 
-    private void CreateUnit(string unitKey, string playerId, string tileX, string tileY)
+    private void CreateUnit(string unitKey, string playerId, int tileX, int tileY)
     {
         var ok = true;
         ok &= TryInt(playerId, "playerId", out var playerIdInt,
             allowedValues: [.. _context.PlayerTeamRegistry.GetAllPlayers().Select(p => p.PlayerId.Value)]);
-        ok &= TryInt(tileX, "tileX", out var tileXInt, min: 0, max: _context.Board.State.Width);
-        ok &= TryInt(tileY, "tileY", out var tileYInt, min: 0, max: _context.Board.State.Height);
+        ok &= ValidateInt(tileX, min: 0, max: _context.Board.State.Width);
+        ok &= ValidateInt(tileY, min: 0, max: _context.Board.State.Height);
         ok &= StringIn(unitKey, ValidUnitNames);
 
         if (!ok) return;
 
+        var unitDefinition = Global.UnitRegistry.Get(unitKey);
         var unitStateData = new UnitStateData
         {
             UnitId = 0,
             OwnerId = playerIdInt,
             UnitKey = unitKey,
-            TileLocation = new Vector2I(tileXInt, tileYInt),
-            UnitStats = GD.Load<UnitStatsData>($"res://Entities//Units//{unitKey}//{unitKey}Stats.tres")
+            TileLocation = new Vector2I(tileX, tileY),  
+            UnitStats = unitDefinition.DefaultStats
         };
 
-        var unitsArray = new Array<UnitStateData> { unitStateData };
         var createdUnits =
             UnitStateInitializer.InitializeUnits(
                 _context.EntityLayer,
-                unitsArray,
+                [unitStateData],
                 _context.PlayerTeamRegistry,
                 _context.Board
             );
@@ -70,14 +73,14 @@ public partial class UnitCrudConsoleCommands : ConsoleCommandBase
         if (createdUnits.Count > 0)
         {
             Log.Here().Info("Creating unit {UnitName}:{UnitId} at ({TileX}, {TileY}) for player {PlayerId}",
-                unitKey, createdUnits[0].UnitId, tileXInt, tileYInt, playerIdInt);
-            Console.PrintLine(
-                $"Created unit {unitKey} at tile ({tileXInt}, {tileYInt}) for player {playerIdInt}");
+                unitKey, createdUnits[0].UnitId, tileX, tileY, playerIdInt);
+            LimboConsole.Info(
+                $"Created unit {unitKey} at tile ({tileX}, {tileY}) for player {playerIdInt}");
         }
         else
         {
             Log.Here().Err("Failed to create unit. CreatedUnits.Count == 0, unitStateData: {UnitStateData}", unitStateData);
-            Console.PrintError("Failed to create unit");
+            LimboConsole.Error("Failed to create unit");
         }
     }
 }

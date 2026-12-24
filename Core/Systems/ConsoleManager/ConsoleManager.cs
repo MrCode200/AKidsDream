@@ -34,6 +34,7 @@ public partial class ConsoleManager : Node
 		{
 			try {
 				cmdDef.Command.Exit();
+				Log.Here().Debug("Unregistered console command {NamespacedKey}", key);
 			} catch (Exception e) {
 				Log.Here().Err(e, "Failed to initialize console command {NamespacedKey}", key);
 			}
@@ -46,6 +47,7 @@ public partial class ConsoleManager : Node
 		{
 			try {
 				cmdDef.Command.Init(_context!);
+				Log.Here().Debug("Registered console command {NamespacedKey}", key);
 			} catch (Exception e) {
 				Log.Here().Err(e, "Failed to initialize console command {NamespacedKey}", key);
 			}

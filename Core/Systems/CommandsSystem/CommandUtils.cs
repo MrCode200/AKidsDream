@@ -4,6 +4,7 @@ using AKidsDream.Utilities.Errors;
 using AKidsDream.Utilities.Results;
 using AKidsDream.Core.Managers;
 using AKidsDream.Core.Managers.Audio;
+using AKidsDream.Core.Managers.GameModeManager;
 using AKidsDream.Core.Teams;
 using AKidsDream.Entities.Cards;
 using AKidsDream.GameBoard;
@@ -41,6 +42,7 @@ public sealed class GameContext(
     Board board,
     EventBus eventBus,
     GameLoopManager gameLoopManager,
+    GameModeLoader gameModeLoader,
     AbilityVisualizer abilityVisualizer,
     AudioManager audioManager,
     BlockingManager blockingManager,
@@ -53,6 +55,7 @@ public sealed class GameContext(
     public Board Board { get; } = board;
     public EventBus EventBus { get; } = eventBus;
     public GameLoopManager GameLoopManager { get; } = gameLoopManager;
+    public GameModeLoader GameModeLoader { get; } = gameModeLoader;
     public AbilityVisualizer AbilityVisualizer { get; } = abilityVisualizer;
     public AudioManager AudioManager { get; } = audioManager;
     public BlockingManager BlockingManager { get; } = blockingManager;

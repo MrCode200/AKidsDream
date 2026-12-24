@@ -97,7 +97,7 @@ public partial class UnitInfoBar : Control, IBlockable
 	{  
 		_selectedUnit = newUnit;
 
-		UnitNameLabel.Text = newUnit.UnitTypeName;
+		UnitNameLabel.Text = newUnit.DisplayName;
 		UnitHealthLabel.Text = newUnit.UnitStats.Health.ToString();
 
 		// Update ability buttons using ZipLongest to handle additions/removals/updates

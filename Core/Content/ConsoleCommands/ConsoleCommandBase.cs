@@ -7,13 +7,14 @@ using AKidsDream.Utilities.ArgumentUtils;
 using AKidsDream.Utilities.Logging;
 using AKidsDream.Utilities.TypeExtensions;
 using Godot;
+using Limbo.Console.Sharp;
 using Serilog;
 
 namespace AKidsDream.Util.Identifiers.Commands;
 
-public abstract partial class ConsoleCommandBase : GodotObject, IConsoleCommand
+public abstract partial class ConsoleCommandBase<T> : GodotObject, IConsoleCommand where T : ConsoleCommandBase<T>
 {
-    private static readonly ILogger Log = GameLogger.For(typeof(ConsoleCommandBase));
+    protected static readonly ILogger Log = GameLogger.For(typeof(T));
 
     public abstract void Init(GameContext context);
     public abstract void Exit();
@@ -21,7 +22,7 @@ public abstract partial class ConsoleCommandBase : GodotObject, IConsoleCommand
     // --- Print Methods ---
     private static void PrintError(string raw, Type finalType, string error)
     {
-        Console.PrintError(error);
+        LimboConsole.Error(error);
         Log.Here().Err("Parsing of '{RawInput}' to type {TargetType} failed: {ErrorMessage}",
             raw, finalType, error);
     }
@@ -57,12 +58,24 @@ public abstract partial class ConsoleCommandBase : GodotObject, IConsoleCommand
             return false;
         }
 
-        if (!ArgValidator.ValidateInt(result, out var validationErrors, min, max, allowedValues))
+        if (!ValidateInt(result, min, max, allowedValues))
+            return false;
+
+        return true;
+    }
+
+    protected static bool ValidateInt(       
+        int value,
+        int? min = null,
+        int? max = null,
+        int[]? allowedValues = null)
+    {
+        if (!ArgValidator.ValidateInt(value, out var validationErrors, min, max, allowedValues))
         {
-            PrintError(raw, typeof(int), validationErrors);
+            PrintError(value.ToString(), typeof(int), validationErrors);
             return false;
         }
-
+        
         return true;
     }
 

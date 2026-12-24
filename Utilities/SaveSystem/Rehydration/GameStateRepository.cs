@@ -58,11 +58,5 @@ public class GameStateRepository
         }
         
         ResourceIO.Save(state, path);
- 
-        Log.ForContext("StateFileName", stateFileName)
-            .ForContext("UnitCount", state.UnitStateResources.Count)
-            .Here()
-            .Info("Saved game state to '{StateFileName}' with {UnitCount} units",
-                stateFileName, state.UnitStateResources.Count);
     }
 }

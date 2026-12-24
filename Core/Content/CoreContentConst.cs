@@ -33,9 +33,10 @@ public static class GameModeIds
     public const string KingSlayer = "kingslayer";
 }
 
-public static class CommandIds
+public static class ConsoleCommandIds
 {
-    public const string CrudUnitCommand = "crud_unit_command";
+    public const string CrudUnitConsoleCommand = "crud_unit_command";
+    public const string GameModeConsoleCommand = "game_mode_command";
 }
 
 public static class CardIds

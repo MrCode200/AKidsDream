@@ -10,16 +10,9 @@
 [ext_resource type="Resource" uid="uid://bav7k5klltty6" path="res://Core/Content/Units/CommonAbilities/MovePool.tres" id="5_0e3ej"]
 [ext_resource type="Texture2D" uid="uid://bl0kjlyecdhol" path="res://Core/Content/Units/Soldier/Assets/BlueSoldier/Warrior_Idle.png" id="5_6jrt0"]
 [ext_resource type="Script" uid="uid://bc2xq8b7msrkv" path="res://Entities/Units/Abilities/Ability.cs" id="6_ebvun"]
-[ext_resource type="Script" uid="uid://dqpieu0uvgg8d" path="res://Entities/Units/Abilities/Patterns/OneTilePattern.cs" id="7_7b777"]
 [ext_resource type="Texture2D" uid="uid://caiwykggikuff" path="res://Core/Content/Units/Soldier/Assets/RedSoldier/Warrior_Attack1.png" id="7_07yln"]
+[ext_resource type="Resource" uid="uid://disl4r0w0w27p" path="res://Core/Content/Units/Soldier/Abilities/SoldierAttackAbility.tres" id="8_0e3ej"]
 [ext_resource type="Resource" uid="uid://dwt54bx28ktgy" path="res://Core/Content/Units/CommonAbilities/SquareMoveAbility.tres" id="8_cg4ql"]
-[ext_resource type="Script" uid="uid://dhvd240usb7uu" path="res://Entities/Units/Abilities/EffectTriggers/AnimatedSprite2DTrigger.cs" id="8_l0ujh"]
-[ext_resource type="Script" uid="uid://jao32lju3uac" path="res://Entities/Units/Abilities/EffectActions/PlayAudioAction.cs" id="9_k0ibe"]
-[ext_resource type="Script" uid="uid://dtbmdrjahegx5" path="res://Entities/Units/Abilities/EffectActions/FlipSpriteAction.cs" id="10_k8vwv"]
-[ext_resource type="Script" uid="uid://bbj2wmdqpo8ay" path="res://Entities/Units/Abilities/EffectActions/PlaySpriteAnimationAction.cs" id="11_lsr6i"]
-[ext_resource type="Script" uid="uid://ccpad80gncajp" path="res://Entities/Units/Abilities/Effects/DamageEffect.cs" id="12_653b0"]
-[ext_resource type="Texture2D" uid="uid://drcdhjji3p528" path="res://Entities/Units/Abilities/Assets/AbilityIcons/Icon_05.png" id="13_ill86"]
-[ext_resource type="Script" uid="uid://thbe6n87osxo" path="res://Entities/Units/Abilities/Patterns/AdjacentPattern.cs" id="14_282x8"]
 
 [sub_resource type="Resource" id="Resource_0x67l"]
 resource_local_to_scene = true
@@ -27,65 +20,6 @@ script = ExtResource("2_35v56")
 MaxHealth = 2
 Health = 2
 metadata/_custom_type_script = "uid://8ujfv88riuka"
-
-[sub_resource type="Resource" id="Resource_h4qxv"]
-script = ExtResource("7_7b777")
-AllowedTargets = 13
-metadata/_custom_type_script = "uid://dqpieu0uvgg8d"
-
-[sub_resource type="Resource" id="Resource_7b777"]
-resource_local_to_scene = true
-script = ExtResource("8_l0ujh")
-AnimationComponentPath = NodePath("AnimationComponent")
-TriggerValue = 2
-metadata/_custom_type_script = "uid://dhvd240usb7uu"
-
-[sub_resource type="Resource" id="Resource_uewhv"]
-script = ExtResource("9_k0ibe")
-AudioType = 5
-PlaySound2D = true
-ThrowIfCannotPlaySound2D = true
-metadata/_custom_type_script = "uid://jao32lju3uac"
-
-[sub_resource type="Resource" id="Resource_ebvun"]
-script = ExtResource("10_k8vwv")
-SpritePath = NodePath("AnimatedSprite2D")
-metadata/_custom_type_script = "uid://dtbmdrjahegx5"
-
-[sub_resource type="Resource" id="Resource_l0ujh"]
-resource_local_to_scene = true
-script = ExtResource("11_lsr6i")
-AnimationComponentPath = NodePath("AnimationComponent")
-AnimationName = &"Attack"
-ReplayIfAlreadyPlaying = true
-metadata/_custom_type_script = "uid://bbj2wmdqpo8ay"
-
-[sub_resource type="Resource" id="Resource_k0ibe"]
-resource_local_to_scene = true
-script = ExtResource("12_653b0")
-EffectPattern = SubResource("Resource_h4qxv")
-EffectAtlasCoords = 4
-PreTriggerActions = [SubResource("Resource_ebvun"), SubResource("Resource_l0ujh")]
-PreEffectActions = [SubResource("Resource_uewhv")]
-EffectTrigger = SubResource("Resource_7b777")
-metadata/_custom_type_script = "uid://ccpad80gncajp"
-
-[sub_resource type="Resource" id="Resource_qf1xv"]
-script = ExtResource("14_282x8")
-AllowedTargets = 8
-metadata/_custom_type_script = "uid://thbe6n87osxo"
-
-[sub_resource type="Resource" id="Resource_k8vwv"]
-resource_local_to_scene = true
-script = ExtResource("6_ebvun")
-Icon = ExtResource("13_ill86")
-Name = &"Attack"
-Description = &"Attack 1 Unit dealing 1 Damage"
-ReachPattern = SubResource("Resource_qf1xv")
-ReachAtlasCoords = 4
-Effects = [SubResource("Resource_k0ibe")]
-PoolName = &"Combat"
-metadata/_custom_type_script = "uid://bc2xq8b7msrkv"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3pasa"]
 shader = ExtResource("4_e8lk0")
@@ -356,8 +290,8 @@ HoverIndicator = NodePath("SelectionIndicatorSprite")
 position = Vector2(-0.421875, 0.25)
 
 [node name="AbilityComponent" parent="." index="3" unique_id=509071314]
-InitialPoolDatas = Array[ExtResource("3_0e3ej")]([ExtResource("4_cg4ql"), ExtResource("5_0e3ej")])
-InitialAbilityDatas = Array[ExtResource("6_ebvun")]([SubResource("Resource_k8vwv"), ExtResource("8_cg4ql")])
+InitialPoolDatas = Array[ExtResource("3_0e3ej")]([ExtResource("5_0e3ej"), ExtResource("4_cg4ql")])
+InitialAbilityDatas = Array[ExtResource("6_ebvun")]([ExtResource("8_cg4ql"), ExtResource("8_0e3ej")])
 
 [node name="AnimatedSprite2D" parent="." index="5" unique_id=452479933]
 material = SubResource("ShaderMaterial_3pasa")

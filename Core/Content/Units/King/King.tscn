@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dne4d5p1bi35h"]
 
 [ext_resource type="PackedScene" uid="uid://cmiql00ctnb8s" path="res://Entities/Units/BaseUnit/UnitBase.tscn" id="1_iiuhg"]
-[ext_resource type="Script" uid="uid://b14gay7t266tc" path="res://UI/PoolBar/Resources/PoolData.cs" id="2_van22"]
-[ext_resource type="Resource" uid="uid://bav7k5klltty6" path="res://Core/Content/Units/CommonAbilities/MovePool.tres" id="3_mf755"]
-[ext_resource type="Script" uid="uid://bc2xq8b7msrkv" path="res://Entities/Units/Abilities/Ability.cs" id="4_x3g7m"]
-[ext_resource type="Resource" uid="uid://dwt54bx28ktgy" path="res://Core/Content/Units/CommonAbilities/SquareMoveAbility.tres" id="5_o3t01"]
+[ext_resource type="Script" uid="uid://b14gay7t266tc" path="res://UI/PoolBar/Resources/PoolData.cs" id="2_x3g7m"]
+[ext_resource type="Resource" uid="uid://bav7k5klltty6" path="res://Core/Content/Units/CommonAbilities/MovePool.tres" id="3_o3t01"]
+[ext_resource type="Script" uid="uid://bc2xq8b7msrkv" path="res://Entities/Units/Abilities/Ability.cs" id="4_swfk2"]
+[ext_resource type="Resource" uid="uid://dwt54bx28ktgy" path="res://Core/Content/Units/CommonAbilities/SquareMoveAbility.tres" id="5_uurse"]
 [ext_resource type="Texture2D" uid="uid://dqx5y6k8u0bbo" path="res://Core/Content/Units/King/Assets/BlueKing/Idle.png" id="6_x3g7m"]
 [ext_resource type="Texture2D" uid="uid://d3qhn0kr0o0rw" path="res://Core/Content/Units/King/Assets/RedKing/Idle.png" id="7_o3t01"]
 
@@ -106,11 +106,13 @@ animations = [{
 }]
 
 [node name="King" unique_id=1080513067 instance=ExtResource("1_iiuhg")]
+UnitTypeName = &"King"
 
 [node name="AbilityComponent" parent="." index="3" unique_id=509071314]
-InitialPoolDatas = Array[ExtResource("2_van22")]([ExtResource("3_mf755")])
-InitialAbilityDatas = Array[ExtResource("4_x3g7m")]([ExtResource("5_o3t01")])
+InitialPoolDatas = Array[ExtResource("2_x3g7m")]([ExtResource("3_o3t01")])
+InitialAbilityDatas = Array[ExtResource("4_swfk2")]([ExtResource("5_uurse")])
 
 [node name="AnimatedSprite2D" parent="." index="5" unique_id=452479933]
 sprite_frames = SubResource("SpriteFrames_swfk2")
-animation = &"RedIdle"
+animation = &"BlueIdle"
+frame_progress = 0.8607749

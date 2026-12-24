@@ -9,6 +9,8 @@ using AKidsDream.Utilities.Registries;
 using Godot;
 using Serilog;
 
+// TODO: make Commands be registered through command registries, suhc that name conflicts are handled through NamespacedKeys
+
 namespace AKidsDream.Core.Managers.ModManager;
 
 public interface IContentRegistrar

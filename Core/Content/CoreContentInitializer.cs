@@ -28,6 +28,14 @@ public static class CoreContentInitializer
             Prefab: ResourceLoader.Load<PackedScene>(UnitPaths.SoldierScene),
             DefaultStats: ResourceLoader.Load<UnitStatsData>(UnitPaths.SoldierStats)
         ));
+        
+        registrar.RegisterUnit("king", new UnitDefinition(
+            DisplayName: "King",
+            Description: "The one and only son of the dead King. Not quite bright but i mean he has a title. Do you?",
+            Icon: null,
+            Prefab: ResourceLoader.Load<PackedScene>(UnitPaths.KingScene),
+            DefaultStats: ResourceLoader.Load<UnitStatsData>(UnitPaths.KingStats)
+        ));
 
         // Register core cards
         var soldierCardData = ResourceLoader.Load<AbilityCardData>(CardPaths.SoldierCardData);
@@ -37,7 +45,7 @@ public static class CoreContentInitializer
                 CardData: soldierCardData
             ));
         }
-
+        
         // Register core game modes
         registrar.RegisterGameMode(GameModeIds.KingSlayer, new GameModeDefinition(
             DisplayName: "King Slayer",
@@ -54,8 +62,11 @@ public static class CoreContentInitializer
         ));
 
         // Register core console commands
-        registrar.RegisterConsoleCommand(CommandIds.CrudUnitCommand, new ConsoleCommandDefinition(
+        registrar.RegisterConsoleCommand(ConsoleCommandIds.CrudUnitConsoleCommand, new ConsoleCommandDefinition(
             Command: new UnitCrudConsoleCommands()
+        ));
+        registrar.RegisterConsoleCommand(ConsoleCommandIds.GameModeConsoleCommand, new ConsoleCommandDefinition(
+            Command: new GameModeConsoleCommands()
         ));
         
         Log.Here().Info("Core content registered");

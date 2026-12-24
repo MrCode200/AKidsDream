@@ -22,17 +22,17 @@ public static class UnitStateInitializer
 
     public static Array<Unit> InitializeUnits(
         Node parent,
-        Array<UnitStateData>? savedUnits,
+        Array<UnitStateData> units,
         PlayerTeamRegistry playerTeamRegistry,
         Board board
     )
     {
         var initializedUnits = new Array<Unit>();
 
-        if (savedUnits == null)
+        if (units == null)
             return initializedUnits;
         
-        foreach (var state in savedUnits)
+        foreach (var state in units)
         {
             if (TryCreateUnit(parent, state, playerTeamRegistry, board, out var unit))
                 initializedUnits.Add(unit);
@@ -64,13 +64,16 @@ public static class UnitStateInitializer
 
         UnitId? unitId = state.UnitId >= 1 ? new UnitId(state.UnitId) : null;
         var newUnit = unitScene.Instantiate<Unit>();
+        newUnit.UnitTypeName = unitKey;
+        var unitDefinition = Global.UnitRegistry.Get(unitKey);
 
         newUnit.Init(
             ownership.Value.PlayerData,
             state.TileLocation,
             board,
             state.UnitStats,
-            unitId
+            unitId,
+            displayName: unitDefinition?.DisplayName
         );
 
         // Set position directly (rather than via movement) to skip the signal emission
